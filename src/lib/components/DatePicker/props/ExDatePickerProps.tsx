@@ -23,6 +23,11 @@ export interface ExDatePickerProps extends ExFormFieldProps<HTMLInputElement> {
   leftIcon?: ReactNode;
   rightIcon?: ReactNode;
   format?: "DD-MM-YYYY" | "YYYY-MM-DD";
+  /**
+   * Allow typing the date. Digits are masked to `format`, and a value is applied only
+   * once it is a complete date inside the limits; otherwise it reverts on blur. Default true.
+   */
+  typeable?: boolean;
   disabledDate?: string[];
   startDate?: string;
   endDate?: string;

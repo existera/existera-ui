@@ -9,27 +9,27 @@ export const StepSizeClass: Record<ExStepSize, { diameter: string; indicator: st
 
 export const StepColorClass: Record<ExStepColor, { completed: string; active: string; connector: string }> = {
   primary: {
-    completed: "border-primary bg-primary-solid text-white",
+    completed: "border-primary bg-primary-solid text-primary-foreground",
     active: "border-primary bg-surface text-primary ring-primary/15",
     connector: "bg-primary-solid",
   },
   secondary: {
-    completed: "border-foreground bg-foreground text-white dark:text-black",
+    completed: "border-foreground bg-foreground text-background",
     active: "border-foreground bg-surface text-foreground ring-foreground/10",
     connector: "bg-foreground",
   },
   success: {
-    completed: "border-success bg-success-solid text-white",
+    completed: "border-success bg-success-solid text-success-foreground",
     active: "border-success bg-surface text-success ring-success/15",
     connector: "bg-success-solid",
   },
   warning: {
-    completed: "border-warning bg-warning-solid text-white",
+    completed: "border-warning bg-warning-solid text-warning-foreground",
     active: "border-warning bg-surface text-warning ring-warning/15",
     connector: "bg-warning-solid",
   },
   danger: {
-    completed: "border-danger bg-danger-solid text-white",
+    completed: "border-danger bg-danger-solid text-danger-foreground",
     active: "border-danger bg-surface text-danger ring-danger/15",
     connector: "bg-danger-solid",
   },

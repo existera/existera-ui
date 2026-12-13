@@ -302,7 +302,7 @@ export default function ExCalendar({
                             onClick={() => showDay(day)}
                             className={cn(
                               "flex size-6 items-center justify-center rounded-full text-xs",
-                              sameDay(day, now) ? "bg-primary-solid font-semibold text-white" : "hover:bg-surface-3",
+                              sameDay(day, now) ? "bg-primary-solid font-semibold text-primary-foreground" : "hover:bg-surface-3",
                               day.getMonth() !== current.getMonth() && "text-muted",
                             )}>
                             {day.getDate()}
@@ -342,7 +342,7 @@ export default function ExCalendar({
                     <span
                       className={cn(
                         "flex size-5 items-center justify-center rounded-full text-lg font-semibold p-4 mt-2",
-                        sameDay(day, now) && "bg-primary-solid text-white",
+                        sameDay(day, now) && "bg-primary-solid text-primary-foreground",
                       )}>
                       {day.getDate()}
                     </span>

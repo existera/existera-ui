@@ -176,7 +176,7 @@ const ExRadio = forwardRef<HTMLInputElement, ExRadioProps>(
                   animate={{ scale: 1, opacity: 1 }}
                   exit={{ scale: 0, opacity: 0 }}
                   transition={{ type: "spring", stiffness: 500, damping: 25 }}
-                  className={clsx(styles.dot, "rounded-full bg-white")}
+                  className={clsx(styles.dot, "rounded-full", error ? "bg-danger-foreground" : "bg-primary-foreground")}
                 />
               )}
             </AnimatePresence>

@@ -1,6 +1,8 @@
 "use client";
 import { usePickerKeyboard } from "../../hooks/usePickerKeyboard";
 import { useNativeField } from "../../hooks/useNativeField";
+import { isDateAllowed, TYPED_DATE_LENGTH, useTypedDate } from "../../hooks/useTypedDate";
+import { parseDate } from "../DatePicker/utils/parseDate";
 
 import type { CompoundDateRange } from "./types/ExDateRangeType";
 import Prefix from "../Prefix/ExPrefix";
@@ -35,10 +37,11 @@ const ExDateRange: CompoundDateRange = (props) => {
     rightIcon,
     size = "md",
     radius = "default",
-    state = "default",
+    state: stateProp = "default",
     clearable = false,
     loading = false,
     format = "DD-MM-YYYY",
+    typeable = true,
     debounce = 0,
     startDate,
     endDate,
@@ -135,6 +138,46 @@ const ExDateRange: CompoundDateRange = (props) => {
   };
   const updateStart = (next: string) => updateRange({ startDate: next, endDate: endValue }, next);
   const updateEnd = (next: string) => updateRange({ startDate: startValue, endDate: next }, next);
+
+  // Typed dates remount the calendar on the typed month.
+  const [calendarView, setCalendarView] = useState({ key: 0, date: "" });
+  const showMonth = (date: string) => setCalendarView((prev) => ({ key: prev.key + 1, date }));
+  const limits = { format, startDate, endDate, disabledDate };
+  const typingEnabled = typeable && !disabled && !readOnly;
+  const typedStart = useTypedDate({
+    value: startValue,
+    format,
+    enabled: typingEnabled,
+    isValid: (next) => isDateAllowed(next, limits),
+    onCommit: (next) => {
+      const start = parseDate(next, format);
+      const end = parseDate(endValue, format);
+      // A start after the current end starts a new range.
+      updateRange({ startDate: next, endDate: start && end && end < start ? "" : endValue }, next);
+      if (next) showMonth(next);
+    },
+  });
+  const typedEnd = useTypedDate({
+    value: endValue,
+    format,
+    enabled: typingEnabled,
+    isValid: (next) => {
+      if (!isDateAllowed(next, limits)) return false;
+      const start = parseDate(startValue, format);
+      const end = parseDate(next, format);
+      return !start || !end || end >= start;
+    },
+    onCommit: (next) => {
+      updateEnd(next);
+      if (next) showMonth(next);
+    },
+  });
+  const state = typedStart.invalid || typedEnd.invalid ? "error" : stateProp;
+  const typedKeyDown = (typed: typeof typedStart) => (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (typed.onKeyDown(e)) { setOpen(false); return; }
+    if (typeable && e.key === " ") { e.preventDefault(); return; }
+    picker.onTriggerKeyDown(e);
+  };
   const handleClear = () => {
     if (disabled || readOnly) return;
     if (debounceRef.current) clearTimeout(debounceRef.current);
@@ -201,18 +244,21 @@ const ExDateRange: CompoundDateRange = (props) => {
               ref={startInputRef}
               name={startName ?? (name ? `${name}.startDate` : undefined)}
               aria-label={nativeProps["aria-label"] ? `${nativeProps["aria-label"]} start` : startDatePlaceholder}
-              readOnly
+              readOnly={!typeable || readOnly}
               disabled={disabled}
               placeholder={startDatePlaceholder}
-              value={startValue ?? ""}
-              onChange={(e) => updateStart(e.target.value)}
+              value={typedStart.value}
+              onChange={typedStart.onChange}
+              inputMode={typeable ? "numeric" : undefined}
+              autoComplete="off"
+              maxLength={typeable ? TYPED_DATE_LENGTH : undefined}
               role="combobox"
               aria-haspopup="dialog"
               aria-invalid={nativeProps["aria-invalid"] ?? (state === "error" || undefined)}
               aria-busy={loading || undefined}
               aria-expanded={open}
               aria-controls={open ? picker.popupId : undefined}
-              onKeyDown={(e) => { picker.onTriggerKeyDown(e); }}
+              onKeyDown={typedKeyDown(typedStart)}
               onClick={() => { if (!disabled && !readOnly) setOpen(true); }}
               onFocus={(e) => {
                 nativeProps.onFocus?.(e);
@@ -225,6 +271,7 @@ const ExDateRange: CompoundDateRange = (props) => {
               onBlur={(e) => {
                 nativeProps.onBlur?.(e);
                 setFocused(false);
+                typedStart.revert();
 
                 const next = e.relatedTarget as Node | null;
 
@@ -250,18 +297,21 @@ const ExDateRange: CompoundDateRange = (props) => {
               ref={endInputRef}
               name={endName ?? (name ? `${name}.endDate` : undefined)}
               aria-label={nativeProps["aria-label"] ? `${nativeProps["aria-label"]} end` : endDatePlaceholder}
-              readOnly
+              readOnly={!typeable || readOnly}
               disabled={disabled}
               placeholder={endDatePlaceholder}
-              value={endValue ?? ""}
-              onChange={(e) => updateEnd(e.target.value)}
+              value={typedEnd.value}
+              onChange={typedEnd.onChange}
+              inputMode={typeable ? "numeric" : undefined}
+              autoComplete="off"
+              maxLength={typeable ? TYPED_DATE_LENGTH : undefined}
               role="combobox"
               aria-haspopup="dialog"
               aria-invalid={nativeProps["aria-invalid"] ?? (state === "error" || undefined)}
               aria-busy={loading || undefined}
               aria-expanded={open}
               aria-controls={open ? picker.popupId : undefined}
-              onKeyDown={(e) => { picker.onTriggerKeyDown(e); }}
+              onKeyDown={typedKeyDown(typedEnd)}
               onClick={() => { if (!disabled && !readOnly) setOpen(true); }}
               onFocus={(e) => {
                 nativeProps.onFocus?.(e);
@@ -274,6 +324,7 @@ const ExDateRange: CompoundDateRange = (props) => {
               onBlur={(e) => {
                 nativeProps.onBlur?.(e);
                 setFocused(false);
+                typedEnd.revert();
 
                 const next = e.relatedTarget as Node | null;
 
@@ -331,6 +382,8 @@ const ExDateRange: CompoundDateRange = (props) => {
 
       {open && !disabled && !readOnly && (
         <ExDateRangeCalendar popupId={picker.popupId} onPopupKeyDown={picker.onPopupKeyDown}
+          key={calendarView.key}
+          initialViewDate={calendarView.date || undefined}
           open={open}
           triggerRef={triggerRef}
           contentRef={contentRef}

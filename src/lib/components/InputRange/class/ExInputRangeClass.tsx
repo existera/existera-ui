@@ -34,26 +34,31 @@ export const sizeInputRangeStyles = {
 export const colorInputRangeStyles = {
   primary: {
     fill: "bg-[var(--color-primary)]",
+    marker: "bg-primary-foreground",
     text: "text-[var(--color-primary)]",
     ring: "focus-visible:ring-[var(--color-primary)]",
   },
   secondary: {
     fill: "bg-[var(--color-secondary)]",
+    marker: "bg-secondary-foreground",
     text: "text-[var(--color-secondary)]",
     ring: "focus-visible:ring-[var(--color-secondary)]",
   },
   success: {
     fill: "bg-[var(--color-success)]",
+    marker: "bg-success-foreground",
     text: "text-[var(--color-success)]",
     ring: "focus-visible:ring-[var(--color-success)]",
   },
   warning: {
     fill: "bg-[var(--color-warning)]",
+    marker: "bg-warning-foreground",
     text: "text-[var(--color-warning)]",
     ring: "focus-visible:ring-[var(--color-warning)]",
   },
   danger: {
     fill: "bg-[var(--color-danger)]",
+    marker: "bg-danger-foreground",
     text: "text-[var(--color-danger)]",
     ring: "focus-visible:ring-[var(--color-danger)]",
   },

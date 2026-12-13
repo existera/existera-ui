@@ -88,6 +88,31 @@ The documentation loads Geist separately; the package does not download fonts.
 To activate the included dark palette, set `data-theme="dark"` on the root
 `<html>` element, or use the exported `useExTheme` hook.
 
+### Neutral (black and white) palette
+
+Set `data-palette="neutral"` to replace the blue brand colors with a monochrome
+palette: black accents in light mode and white accents in dark mode. It combines
+with `data-theme` and `data-contrast="more"`, and can also be scoped to a subtree.
+
+```html
+<html data-theme="dark" data-palette="neutral">
+```
+
+Setting the attribute in the server-rendered HTML avoids a flash of the brand
+palette. To switch at runtime, use the exported `useExPalette` hook alongside
+`useExTheme`:
+
+```tsx
+import { useExPalette, useExTheme } from "@existera/ui";
+
+const { palette, setPalette } = useExPalette("neutral"); // default when unset
+const { theme, setTheme } = useExTheme();
+```
+
+Success, warning, and danger keep their colors so states remain recognizable.
+Text and icons on filled colors use the `--color-{primary,secondary,success,warning,danger}-foreground`
+tokens, so a custom palette stays readable when it overrides a brand color with a light value.
+
 ---
 
 ## Requirements

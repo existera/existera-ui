@@ -67,6 +67,7 @@
   --color-primary: #3478f6;
   --color-primary-hover: #2568e8;
   --color-primary-soft: #e8f1ff;
+  --color-primary-foreground: #ffffff;
 
   --color-secondary: #475569;
   --color-secondary-foreground: #ffffff;
@@ -74,12 +75,15 @@
 
   --color-success: #25b17b;
   --color-success-soft: #eaf9f2;
+  --color-success-foreground: #ffffff;
 
   --color-warning: #d68a18;
   --color-warning-soft: #fff6de;
+  --color-warning-foreground: #ffffff;
 
   --color-danger: #e0345b;
   --color-danger-soft: #ffe9ee;
+  --color-danger-foreground: #ffffff;
 
   --color-ring: rgba(52, 120, 246, 0.35);
 }
@@ -127,6 +131,7 @@
 
   --color-warning: #f8c24a;
   --color-warning-soft: #2a1c05;
+  --color-warning-foreground: #1c1403;
 
   --color-danger: #fb5c7b;
   --color-danger-soft: #2b0d15;
@@ -203,7 +208,101 @@
   --color-success-soft: #0d241d;
   --color-warning: #f4c568;
   --color-warning-soft: #2a1c05;
+  --color-warning-foreground: #ffffff;
   --color-danger: #ff8da5;
   --color-danger-soft: #2b0d15;
   --color-ring: #8bb6ff;
+}
+
+/*
+ * Neutral palette: monochrome brand colors (black on light, white on dark).
+ * Opt in with data-palette="neutral" on <html> (or any subtree), combined with
+ * data-theme. Status colors (success, warning, danger) keep their hue so states
+ * stay recognizable. Aliases that reference other tokens are redeclared because
+ * custom properties resolve where they are declared.
+ */
+[data-palette="neutral"] {
+  --color-background: #ffffff;
+
+  --color-surface: #fafafa;
+  --color-surface-2: #f5f5f5;
+  --color-surface-3: #ededed;
+  --color-surface-4: #e5e5e5;
+
+  --color-foreground: #0a0a0a;
+  --color-muted: #737373;
+
+  --color-border: #e5e5e5;
+
+  --color-field: #ffffff;
+  --color-field-border: #d4d4d4;
+  --color-field-hover: #a3a3a3;
+  --color-field-focus: var(--color-primary);
+
+  --color-primary-solid: var(--color-primary);
+  --color-secondary-solid: var(--color-secondary);
+
+  --color-primary: #171717;
+  --color-primary-hover: #262626;
+  --color-primary-soft: #f0f0f0;
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #525252;
+  --color-secondary-foreground: #ffffff;
+  --color-secondary-soft: #e5e5e5;
+
+  --color-ring: rgba(10, 10, 10, 0.25);
+  --color-muted-foreground: var(--color-muted);
+}
+
+[data-theme="dark"][data-palette="neutral"],
+[data-theme="dark"] [data-palette="neutral"] {
+  --color-background: #0a0a0a;
+
+  --color-surface: #111111;
+  --color-surface-2: #171717;
+  --color-surface-3: #212121;
+  --color-surface-4: #2a2a2a;
+
+  --color-foreground: #fafafa;
+  --color-muted: #a3a3a3;
+
+  --color-border: rgba(255, 255, 255, 0.08);
+
+  --color-field: #171717;
+  --color-field-border: #2e2e2e;
+  --color-field-hover: #737373;
+  --color-field-focus: var(--color-primary);
+
+  --color-primary-solid: var(--color-primary);
+  --color-secondary-solid: var(--color-secondary);
+
+  --color-primary: #fafafa;
+  --color-primary-hover: #e5e5e5;
+  --color-primary-soft: #262626;
+  --color-primary-foreground: #0a0a0a;
+
+  --color-secondary: #737373;
+  --color-secondary-foreground: #ffffff;
+  --color-secondary-soft: #262626;
+
+  --color-ring: rgba(250, 250, 250, 0.4);
+  --color-muted-foreground: var(--color-muted);
+}
+
+/* Neutral palette with the audited contrast option. */
+[data-palette="neutral"][data-contrast="more"],
+[data-contrast="more"] [data-palette="neutral"] {
+  --color-muted: #595959;
+  --color-field-border: #767676;
+  --color-field-hover: #5c5c5c;
+  --color-ring: #171717;
+}
+
+[data-theme="dark"][data-palette="neutral"][data-contrast="more"],
+[data-theme="dark"][data-contrast="more"] [data-palette="neutral"] {
+  --color-muted: #b3b3b3;
+  --color-field-border: #737373;
+  --color-field-hover: #8c8c8c;
+  --color-ring: #fafafa;
 }

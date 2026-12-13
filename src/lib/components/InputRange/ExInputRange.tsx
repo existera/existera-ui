@@ -173,7 +173,7 @@ export default function ExInputRange({
                 className={`pointer-events-none absolute z-10 box-border rounded-full transition-all duration-150 ${
                   isVertical ? "left-1/2 -translate-x-1/2 -translate-y-1/2" : "top-1/2 -translate-x-1/2 -translate-y-1/2"
                 } ${currentSize.marker} ${
-                  percentage >= marker ? "border-transparent bg-white shadow-sm dark:bg-white" : "bg-gray-400 dark:bg-gray-500"
+                  percentage >= marker ? `border-transparent shadow-sm ${currentColor.marker}` : "bg-gray-400 dark:bg-gray-500"
                 }`}
                 style={
                   isVertical ? { top: `calc(${100 - marker}% - ${markerOffset}px)` } : { left: `calc(${marker}% + ${markerOffset}px)` }

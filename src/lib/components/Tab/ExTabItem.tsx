@@ -66,7 +66,7 @@ export default function ExTabItem({ value, disabled = false, children, icon, bad
           className={cn(
             "ml-1 flex items-center justify-center text-[10px] px-1.5 py-1 rounded-md leading-none transition-all duration-200",
             disabled && "bg-muted/30 text-muted-foreground",
-            !disabled && isActive && "bg-primary-solid text-white",
+            !disabled && isActive && "bg-primary-solid text-primary-foreground",
             !disabled && !isActive && "bg-muted/20 text-muted-foreground group-hover:bg-muted/30",
           )}>
           {badge}

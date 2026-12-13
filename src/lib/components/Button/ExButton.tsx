@@ -7,6 +7,7 @@ import type { ExButtonLinkProps, ExButtonNativeProps, ExButtonRouterProps, ExBut
 
 import {
   ButtonBaseClass,
+  ButtonCounterColorClass,
   ButtonCounterSizeClass,
   ButtonIconOnlyClass,
   ButtonLoadingClass,
@@ -30,9 +31,9 @@ type RouterRuntimeProps = ExButtonStyleProps &
     type?: never;
   };
 
-export default function ExButton<C extends ElementType>(props: ExButtonRouterProps<C>): ReactElement;
-export default function ExButton(props: ExButtonNativeProps | ExButtonLinkProps): ReactElement;
-export default function ExButton({
+function ExButton<C extends ElementType>(props: ExButtonRouterProps<C>): ReactElement;
+function ExButton(props: ExButtonNativeProps | ExButtonLinkProps): ReactElement;
+function ExButton({
   as: Component,
   id,
   variant = "solid",
@@ -85,7 +86,7 @@ export default function ExButton({
           aria-hidden="true"
           className={cn(
             "inline-flex shrink-0 items-center justify-center rounded-full bg-surface-4 font-medium leading-none tabular-nums",
-            variant === "solid" ? `bg-white text-${color}` : `bg-${color} text-white`,
+            ButtonCounterColorClass[color][variant === "solid" ? "solid" : "other"],
             ButtonCounterSizeClass[size],
           )}>
           <span className="sr-only">Total: </span>
@@ -157,3 +158,5 @@ export default function ExButton({
     </button>
   );
 }
+
+export default ExButton;

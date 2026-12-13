@@ -5,35 +5,35 @@ export const BadgeBaseClass = "inline-flex w-fit items-center justify-center whi
 
 export const BadgeColorClass = {
   primary: {
-    text: "text-white",
+    text: "text-primary-foreground",
     softText: "text-primary",
     bg: "bg-primary-solid",
     softBg: "bg-primary/20",
     border: "border-primary",
   },
   secondary: {
-    text: "text-white",
+    text: "text-secondary-foreground",
     softText: "text-foreground",
     bg: "bg-secondary-solid",
     softBg: "bg-secondary/20",
     border: "border-secondary",
   },
   success: {
-    text: "text-white",
+    text: "text-success-foreground",
     softText: "text-success",
     bg: "bg-success-solid",
     softBg: "bg-success/20",
     border: "border-success",
   },
   warning: {
-    text: "text-white",
+    text: "text-warning-foreground",
     softText: "text-warning",
     bg: "bg-warning-solid",
     softBg: "bg-warning/20",
     border: "border-warning",
   },
   danger: {
-    text: "text-white",
+    text: "text-danger-foreground",
     softText: "text-danger",
     bg: "bg-danger-solid",
     softBg: "bg-danger/20",

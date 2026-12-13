@@ -625,7 +625,7 @@ function VideoReader({
                 size="lg"
                 aria-label={ended ? "Replay video" : "Play video"}
                 onClick={() => void play()}
-                className="absolute flex size-16 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/50 text-white shadow-xl backdrop-blur-md transition-colors hover:bg-primary-solid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:size-20">
+                className="absolute flex size-16 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-black/50 text-primary-foreground shadow-xl backdrop-blur-md transition-colors hover:bg-primary-solid focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:size-20">
                 {ended ? <RotateCcw size={26} /> : <Play size={28} className="ml-1 fill-current" />}
               </ExButton>
             )}
@@ -640,7 +640,7 @@ function VideoReader({
                 </div>
                 <ExButton
                   onClick={retry}
-                  className="mt-1 inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-[var(--radius-md)] bg-primary-solid px-4 text-sm font-medium text-white hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                  className="mt-1 inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-[var(--radius-md)] bg-primary-solid px-4 text-sm font-medium text-primary-foreground hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
                   <RotateCcw size={15} />
                   Retry playback
                 </ExButton>

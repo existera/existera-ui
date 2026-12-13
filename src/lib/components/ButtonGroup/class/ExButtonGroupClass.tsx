@@ -45,27 +45,27 @@ export const ButtonGroupLoadingClass: Record<ButtonGroupSize, string> = {
 
 export const ButtonGroupActiveTextClass: Record<ButtonGroupColor, Record<ButtonGroupVariant, string>> = {
   primary: {
-    solid: "text-white",
+    solid: "text-primary-foreground",
     soft: "text-primary",
     outline: "text-primary",
   },
   secondary: {
-    solid: "text-white",
+    solid: "text-secondary-foreground",
     soft: "text-foreground",
     outline: "text-foreground",
   },
   danger: {
-    solid: "text-white",
+    solid: "text-danger-foreground",
     soft: "text-danger",
     outline: "text-danger",
   },
   success: {
-    solid: "text-white",
+    solid: "text-success-foreground",
     soft: "text-success",
     outline: "text-success",
   },
   warning: {
-    solid: "text-white",
+    solid: "text-warning-foreground",
     soft: "text-warning",
     outline: "text-warning",
   },
