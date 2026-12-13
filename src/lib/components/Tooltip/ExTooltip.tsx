@@ -5,6 +5,18 @@ import { createPortal } from "react-dom";
 import { cn, usePrefersReducedMotion } from "../../utils/Utils";
 import type { ExTooltipProps } from "./props/ExTooltipProps";
 
+// Focus that follows Tab navigation shows the tooltip; focus restored by a closing
+// flyout or modal (after Escape, Enter or a click) does not.
+let focusFromNavigation = false;
+let navigationTracking = false;
+
+function trackNavigation() {
+  if (navigationTracking || typeof document === "undefined") return;
+  navigationTracking = true;
+  document.addEventListener("keydown", (e) => { focusFromNavigation = e.key === "Tab"; }, true);
+  document.addEventListener("pointerdown", () => { focusFromNavigation = false; }, true);
+}
+
 export default function ExTooltip({
   content,
   children,
@@ -28,6 +40,59 @@ export default function ExTooltip({
   const tooltipRef = useRef<HTMLDivElement | null>(null);
 
   const prefersReducedMotion = usePrefersReducedMotion();
+
+  useEffect(trackNavigation, []);
+
+  // After a press on the trigger the tooltip stays hidden until the pointer leaves it,
+  // so clicking a button (for example one that opens a flyout) does not bring it back.
+  const suppressedRef = useRef(false);
+
+  const clearTimer = () => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
+  };
+
+  const hide = useCallback(() => {
+    if (timeoutRef.current) {
+      clearTimeout(timeoutRef.current);
+      timeoutRef.current = null;
+    }
+    setOpen(false);
+  }, []);
+
+  // Watches the pointer while suppressed. Position is used instead of mouseleave because an
+  // overlay covering the trigger fires mouseleave although the pointer has not moved.
+  const releaseRef = useRef<(() => void) | null>(null);
+  const suppress = () => {
+    suppressedRef.current = true;
+    if (releaseRef.current) return;
+    const onMove = (e: PointerEvent) => {
+      const rect = wrapperRef.current?.getBoundingClientRect();
+      const inside = rect && e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
+      if (inside) return;
+      suppressedRef.current = false;
+      releaseRef.current?.();
+    };
+    document.addEventListener("pointermove", onMove, true);
+    releaseRef.current = () => {
+      document.removeEventListener("pointermove", onMove, true);
+      releaseRef.current = null;
+    };
+  };
+  useEffect(() => () => releaseRef.current?.(), []);
+
+  /** Keyboard focus keeps the tooltip open; focus left behind by a mouse click does not. */
+  const hasKeyboardFocus = () => {
+    const active = document.activeElement;
+    if (!(active instanceof HTMLElement) || !wrapperRef.current?.contains(active)) return false;
+    try {
+      return active.matches(":focus-visible");
+    } catch {
+      return true;
+    }
+  };
 
   const updatePosition = useCallback(() => {
     if (!wrapperRef.current) return;
@@ -79,12 +144,18 @@ export default function ExTooltip({
     if (prefersReducedMotion) return;
 
     const loop = () => {
+      const trigger = wrapperRef.current;
+      // Close when the trigger is removed or hidden (for example by a route change).
+      if (!trigger?.isConnected || trigger.getClientRects().length === 0) {
+        hide();
+        return;
+      }
       updatePosition();
       rafRef.current = requestAnimationFrame(loop);
     };
 
     rafRef.current = requestAnimationFrame(loop);
-  }, [updatePosition, prefersReducedMotion]);
+  }, [updatePosition, prefersReducedMotion, hide]);
 
   const stopLoop = useCallback(() => {
     if (rafRef.current) {
@@ -94,7 +165,7 @@ export default function ExTooltip({
   }, []);
 
   const show = () => {
-    if (clickable) return;
+    if (clickable || suppressedRef.current) return;
 
     if (timeoutRef.current) {
       clearTimeout(timeoutRef.current);
@@ -132,24 +203,32 @@ export default function ExTooltip({
   }, [open, startLoop, stopLoop]);
 
   useEffect(() => {
-    if (!clickable || !open) return;
+    if (!open) return;
 
-    const handleClickOutside = (e: MouseEvent) => {
+    const handlePointerDown = (e: PointerEvent) => {
       const target = e.target as Node;
 
-      if (wrapperRef.current?.contains(target) || tooltipRef.current?.contains(target)) {
-        return;
-      }
+      if (tooltipRef.current?.contains(target)) return;
+      // A press on the trigger is handled by the trigger itself (toggle or suppress).
+      if (wrapperRef.current?.contains(target)) return;
 
-      setOpen(false);
+      hide();
+    };
+    // Escape dismisses the tooltip wherever focus is (WCAG 1.4.13).
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") hide();
     };
 
-    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("pointerdown", handlePointerDown, true);
+    document.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("blur", hide);
 
     return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
+      document.removeEventListener("pointerdown", handlePointerDown, true);
+      document.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("blur", hide);
     };
-  }, [clickable, open]);
+  }, [open, hide]);
 
   const transform =
     position === "top"
@@ -214,12 +293,22 @@ export default function ExTooltip({
         )}
         onMouseEnter={show}
         onMouseLeave={() => {
-          if (clickable || wrapperRef.current?.contains(document.activeElement)) return;
-          if (timeoutRef.current) clearTimeout(timeoutRef.current);
+          if (clickable || hasKeyboardFocus()) return;
+          clearTimer();
           timeoutRef.current = setTimeout(() => setOpen(false), 150);
         }}
-        onFocus={() => { if (!clickable) { if (timeoutRef.current) clearTimeout(timeoutRef.current); updatePosition(); setOpen(true); } }}
-        onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) { if (timeoutRef.current) clearTimeout(timeoutRef.current); setOpen(false); } }}
+        onPointerDown={() => {
+          if (clickable) return;
+          suppress();
+          hide();
+        }}
+        onFocus={() => {
+          if (clickable || suppressedRef.current || !focusFromNavigation || !hasKeyboardFocus()) return;
+          clearTimer();
+          updatePosition();
+          setOpen(true);
+        }}
+        onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) hide(); }}
         onClick={toggle}
         onKeyDown={(e) => {
           if (e.key === "Escape") {
@@ -227,6 +316,9 @@ export default function ExTooltip({
             if (open) { e.preventDefault(); e.stopPropagation(); setOpen(false); }
           } else if (clickable && e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) {
             e.preventDefault(); toggle();
+          } else if (!clickable && (e.key === "Enter" || e.key === " ")) {
+            // Activating the trigger (e.g. opening a flyout) dismisses its hint.
+            hide();
           }
         }}
         tabIndex={childIsControl ? undefined : 0}
@@ -241,7 +333,7 @@ export default function ExTooltip({
             id={tooltipId}
             ref={tooltipRef}
             onMouseEnter={() => { if (timeoutRef.current) clearTimeout(timeoutRef.current); }}
-            onMouseLeave={() => { if (!clickable && !wrapperRef.current?.contains(document.activeElement)) setOpen(false); }}
+            onMouseLeave={() => { if (!clickable && !hasKeyboardFocus()) hide(); }}
             className={cn(
               "fixed z-99999 w-fit rounded-md bg-neutral-800/90 px-2 py-1.5 text-xs text-white shadow-md",
               "will-change-transform",

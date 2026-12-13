@@ -33,6 +33,11 @@ export interface ExDateRangeProps extends ExFormFieldProps<HTMLInputElement> {
   leftIcon?: ReactNode;
   rightIcon?: ReactNode;
   format?: "DD-MM-YYYY" | "YYYY-MM-DD";
+  /**
+   * Allow typing both dates. Digits are masked to `format`; a date is applied only when it
+   * is complete, inside the limits, and the end is not before the start. Default true.
+   */
+  typeable?: boolean;
   disabledDate?: string[];
   startDate?: string;
   endDate?: string;

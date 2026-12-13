@@ -29,23 +29,23 @@ export const AvatarStatusClass: Record<AvatarStatus, string> = {
 
 export const AvatarColorClass: Record<AvatarColor, Record<AvatarVariant, string>> = {
   primary: {
-    solid: "text-white bg-primary-solid",
+    solid: "text-primary-foreground bg-primary-solid",
     soft: "text-primary bg-primary/25",
   },
   secondary: {
-    solid: "text-white bg-secondary-solid",
+    solid: "text-secondary-foreground bg-secondary-solid",
     soft: "text-secondary bg-secondary/25",
   },
   danger: {
-    solid: "text-white bg-danger-solid",
+    solid: "text-danger-foreground bg-danger-solid",
     soft: "text-danger bg-danger/25",
   },
   success: {
-    solid: "text-white bg-success-solid",
+    solid: "text-success-foreground bg-success-solid",
     soft: "text-success bg-success/25",
   },
   warning: {
-    solid: "text-white bg-warning-solid",
+    solid: "text-warning-foreground bg-warning-solid",
     soft: "text-warning bg-warning/25",
   },
 };

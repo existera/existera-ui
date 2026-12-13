@@ -89,6 +89,8 @@ export { default as useExUpload } from "./components/UploadProvider/ExUploadCont
 export { default as ExVideoPlayer } from "./components/VideoPlayer/ExVideoPlayer";
 export type { ExVideoPlayerProps, ExVideoTrack } from "./components/VideoPlayer/props/ExVideoPlayerProps";
 export { default as useExTheme } from "./utils/useExTheme";
+export { default as useExPalette } from "./utils/useExPalette";
+export type { Palette as ExPalette } from "./utils/useExPalette";
 export { default as ExInputOperator } from "./components/InputOperator/ExInputOperator";
 export { default as ExInputRange } from "./components/InputRange/ExInputRange";
 export * from "./types/Types";

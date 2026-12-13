@@ -60,6 +60,7 @@ export default function ExDateRangeCalendar({
   onSelectRange,
   onSelectEnd,
   onClear,
+  initialViewDate,
 }: ExDateRangeCalendarProps) {
   const [view, setView] = useState<"calendar" | "month" | "year">("calendar");
   const registerPortalRef = useRegisterModalPortal<HTMLDivElement>();
@@ -67,7 +68,10 @@ export default function ExDateRangeCalendar({
   useLayoutEffect(() => {
     if (previousView.current !== view) {
       previousView.current = view;
-      (contentRef.current?.querySelector<HTMLButtonElement>('[tabindex="0"]') ?? contentRef.current?.querySelector<HTMLButtonElement>("button"))?.focus();
+      // Only move focus when the user is already navigating the popup with the keyboard.
+      if (contentRef.current?.contains(document.activeElement)) {
+        (contentRef.current.querySelector<HTMLButtonElement>('[tabindex="0"]') ?? contentRef.current.querySelector<HTMLButtonElement>("button"))?.focus();
+      }
     }
   }, [view, contentRef]);
   const yearRef = useRef<HTMLDivElement>(null);
@@ -82,7 +86,7 @@ export default function ExDateRangeCalendar({
   const selectedStartDate = parseDate(startDateValue);
   const selectedEndDate = parseDate(endDateValue);
   const [currentDate, setCurrentDate] = useState(
-    selectedStartDate ? selectedStartDate : () => new Date(),
+    () => parseDate(initialViewDate) ?? selectedStartDate ?? new Date(),
   );
   const [state, setState] = useState<"START" | "END" | null>(null);
   const [currentStartDate, setCurrentStartDate] = useState(
@@ -244,7 +248,8 @@ export default function ExDateRangeCalendar({
       }}
       className="rounded-lg border border-border bg-surface shadow-lg overflow-hidden"
       onMouseDown={(e) => {
-        if ((e.target as HTMLElement).closest("button,select")) return;
+        // Keep focus in the date input while picking with the pointer; clicks still fire.
+        if ((e.target as HTMLElement).closest("select,input,textarea")) return;
         e.preventDefault();
       }}
     >
@@ -567,7 +572,7 @@ export default function ExDateRangeCalendar({
                         : "cursor-pointer",
                     isToday && "border border-primary text-primary",
                     (isSelectedStart || isSelectedEnd) && !disabled
-                      ? "bg-primary-solid text-white"
+                      ? "bg-primary-solid text-primary-foreground"
                       : isInRange && !disabled
                         ? "bg-primary-soft text-primary"
                         : "",
@@ -604,7 +609,7 @@ export default function ExDateRangeCalendar({
                 if (onSelectRange) onSelectRange({ startDate: formatDate(today), endDate: formatDate(today) });
                       else { onSelectStart?.(formatDate(today)); onSelectEnd?.(formatDate(today)); }
               }}
-              className="flex py-1 items-center select-none rounded-sm bg-primary-solid px-2 text-xs font-medium text-white transition hover:opacity-90 cursor-pointer"
+              className="flex py-1 items-center select-none rounded-sm bg-primary-solid px-2 text-xs font-medium text-primary-foreground transition hover:opacity-90 cursor-pointer"
             >
               Today
             </button>

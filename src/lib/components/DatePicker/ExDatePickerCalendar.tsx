@@ -59,7 +59,10 @@ export default function ExDatePickerCalendar({
   useLayoutEffect(() => {
     if (previousView.current !== view) {
       previousView.current = view;
-      (contentRef.current?.querySelector<HTMLButtonElement>('[tabindex="0"]') ?? contentRef.current?.querySelector<HTMLButtonElement>("button"))?.focus();
+      // Only move focus when the user is already navigating the popup with the keyboard.
+      if (contentRef.current?.contains(document.activeElement)) {
+        (contentRef.current.querySelector<HTMLButtonElement>('[tabindex="0"]') ?? contentRef.current.querySelector<HTMLButtonElement>("button"))?.focus();
+      }
     }
   }, [view, contentRef]);
   const yearRef = useRef<HTMLDivElement>(null);
@@ -225,7 +228,8 @@ export default function ExDatePickerCalendar({
       }}
       className="rounded-lg border border-border bg-surface shadow-lg overflow-hidden"
       onMouseDown={(e) => {
-        if ((e.target as HTMLElement).closest("button,select")) return;
+        // Keep focus in the date input while picking with the pointer; clicks still fire.
+        if ((e.target as HTMLElement).closest("select,input,textarea")) return;
         e.preventDefault();
       }}
     >
@@ -418,7 +422,7 @@ export default function ExDatePickerCalendar({
           ${
             !disabled &&
             (isSelected
-              ? "bg-primary-solid text-white"
+              ? "bg-primary-solid text-primary-foreground"
               : isToday
                 ? "border border-primary text-primary"
                 : "hover:bg-primary-soft active:bg-primary-soft hover:text-primary")
@@ -447,7 +451,7 @@ export default function ExDatePickerCalendar({
                 setCurrentDate(today);
                 onSelect?.(formatDate(today));
               }}
-              className="flex py-1 items-center rounded-sm bg-primary-solid px-2 text-xs font-medium text-white transition hover:opacity-90 cursor-pointer"
+              className="flex py-1 items-center rounded-sm bg-primary-solid px-2 text-xs font-medium text-primary-foreground transition hover:opacity-90 cursor-pointer"
             >
               Today
             </button>

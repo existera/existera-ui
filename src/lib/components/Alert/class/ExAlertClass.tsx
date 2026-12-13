@@ -51,7 +51,7 @@ export const AlertSizeClass: Record<
 
 export const AlertColorClass: Record<AlertColor, AlertColorConfig> = {
   primary: {
-    textOnFilled: "text-white",
+    textOnFilled: "text-primary-foreground",
     textOnSoft: "text-primary",
     bgFilled: "bg-primary-solid",
     bgSoft: "bg-primary/[0.045] dark:bg-primary/[0.08]",
@@ -65,21 +65,21 @@ export const AlertColorClass: Record<AlertColor, AlertColorConfig> = {
     ring: "focus-visible:ring-secondary",
   },
   success: {
-    textOnFilled: "text-white",
+    textOnFilled: "text-success-foreground",
     textOnSoft: "text-success",
     bgFilled: "bg-success-solid",
     bgSoft: "bg-success/[0.045] dark:bg-success/[0.08]",
     ring: "focus-visible:ring-success",
   },
   warning: {
-    textOnFilled: "text-white",
+    textOnFilled: "text-warning-foreground",
     textOnSoft: "text-warning",
     bgFilled: "bg-warning-solid",
     bgSoft: "bg-warning/[0.045] dark:bg-warning/[0.08]",
     ring: "focus-visible:ring-warning",
   },
   danger: {
-    textOnFilled: "text-white",
+    textOnFilled: "text-danger-foreground",
     textOnSoft: "text-danger",
     bgFilled: "bg-danger-solid",
     bgSoft: "bg-danger/[0.045] dark:bg-danger/[0.08]",

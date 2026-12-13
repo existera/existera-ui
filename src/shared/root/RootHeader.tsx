@@ -1,13 +1,15 @@
 import { NavLink, useNavigate } from "react-router-dom";
-import { Menu, Moon, Sun } from "lucide-react";
+import { Contrast, Menu, Moon, Sun } from "lucide-react";
 import RootSidebar from "./RootSidebar";
 import { useEffect, useState } from "react";
 import ExButton from "../../lib/components/Button/ExButton";
 import ExBadge from "../../lib/components/Badge/ExBadge";
 import useExTheme from "../../lib/utils/useExTheme";
+import useExPalette from "../../lib/utils/useExPalette";
 
 export default function RootHeader() {
   const { theme, setTheme } = useExTheme();
+  const { palette, setPalette } = useExPalette();
   const navigate = useNavigate();
 
   const [isOpen, setIsOpen] = useState(false);
@@ -101,6 +103,17 @@ export default function RootHeader() {
               v1.0.0
             </ExBadge>
           </div>
+          <ExButton
+            iconOnly
+            variant="text"
+            color="secondary"
+            size="sm"
+            aria-label={palette === "neutral" ? "Use brand palette" : "Use neutral palette"}
+            aria-pressed={palette === "neutral"}
+            onClick={() => setPalette(palette === "neutral" ? "default" : "neutral")}
+          >
+            <Contrast size={13} />
+          </ExButton>
           <ExButton
             iconOnly
             variant="text"

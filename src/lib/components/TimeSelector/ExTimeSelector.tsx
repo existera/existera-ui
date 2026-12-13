@@ -561,7 +561,7 @@ const ExTimeSelector: CompoundTimeSelector = (props) => {
 
                 handleThisTime();
               }}
-              className="flex cursor-pointer items-center rounded-sm bg-primary-solid px-2 py-1 text-xs font-medium text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50">
+              className="flex cursor-pointer items-center rounded-sm bg-primary-solid px-2 py-1 text-xs font-medium text-primary-foreground transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50">
               This Time
             </button>
           </div>

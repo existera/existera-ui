@@ -2,12 +2,15 @@ import { CircleQuestionMark } from "lucide-react";
 import ExBadge from "../lib/components/Badge/ExBadge";
 import ExButton from "../lib/components/Button/ExButton";
 import ExCodeBlock from "../lib/components/CodeBlock/ExCodeBlock";
+import ExFlyout from "../lib/components/Flyout/ExFlyout";
 import ExTooltip from "../lib/components/Tooltip/ExTooltip";
 import ExCanvas from "../shared/components/ExCanvas";
 import type { OnThisPage } from "../shared/documentation/OnThisPageDocumentation";
 import PageContent from "../shared/documentation/PageContent";
+import { useState } from "react";
 
 export default function TooltipPage() {
+  const [flyoutOpen, setFlyoutOpen] = useState(false);
   const section: OnThisPage[] = [
     {
       name: "Introduction",
@@ -16,6 +19,10 @@ export default function TooltipPage() {
     {
       name: "Basic Usage",
       link: "#basic-usage",
+    },
+    {
+      name: "Trigger Action",
+      link: "#trigger-action",
     },
     {
       name: "Clickable",
@@ -74,6 +81,31 @@ export default function TooltipPage() {
             {`<ExTooltip content="Open application settings">
   <ExButton variant="solid">Settings</ExButton>
 </ExTooltip>`}
+          </ExCodeBlock>
+        </section>
+        <section id="trigger-action" className="grid section-anchor">
+          <div className="mb-5">
+            <h2 className="text-xl font-semibold">Trigger Action</h2>
+            <p className="text-sm text-muted">
+              Pressing the trigger hides the tooltip until the pointer leaves it, so opening a flyout or modal never leaves a hint on
+              top. Clicking anywhere outside or pressing Escape also dismisses it.
+            </p>
+          </div>
+          <ExCanvas>
+            <div className="flex justify-center py-10">
+              <ExTooltip content="Open the filter panel">
+                <ExButton onClick={() => setFlyoutOpen(true)}>Filters</ExButton>
+              </ExTooltip>
+              <ExFlyout isOpen={flyoutOpen} onClose={() => setFlyoutOpen(false)} aria-label="Filters">
+                <div className="p-5 text-sm">Filter options</div>
+              </ExFlyout>
+            </div>
+          </ExCanvas>
+          <ExCodeBlock language="tsx">
+            {`<ExTooltip content="Open the filter panel">
+  <ExButton onClick={() => setOpen(true)}>Filters</ExButton>
+</ExTooltip>
+<ExFlyout isOpen={open} onClose={() => setOpen(false)}>...</ExFlyout>`}
           </ExCodeBlock>
         </section>
         <section id="clickable" className="grid section-anchor">

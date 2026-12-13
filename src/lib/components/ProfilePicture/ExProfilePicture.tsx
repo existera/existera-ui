@@ -185,7 +185,7 @@ export default function ExProfilePicture({
               setEditingFromView(false);
               inputRef.current?.click();
             }}
-            className={cn("absolute -bottom-1 -right-1 z-10 flex cursor-pointer items-center justify-center rounded-full border-2 border-background bg-primary-solid text-white opacity-0 transition-opacity group-hover/profile-picture:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed max-sm:hidden [@media(hover:none)]:hidden", sizing.edit)}>
+            className={cn("absolute -bottom-1 -right-1 z-10 flex cursor-pointer items-center justify-center rounded-full border-2 border-background bg-primary-solid text-primary-foreground opacity-0 transition-opacity group-hover/profile-picture:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed max-sm:hidden [@media(hover:none)]:hidden", sizing.edit)}>
             <Pencil size={sizing.editIcon} aria-hidden="true" />
           </button>
         )}

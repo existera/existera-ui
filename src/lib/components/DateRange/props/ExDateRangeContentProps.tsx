@@ -14,4 +14,6 @@ export interface ExDateRangeCalendarProps {
   onSelectEnd?: (date: string) => void;
   onSelectRange?: (range: { startDate: string; endDate: string }) => void;
   onClear?: () => void;
+  /** Month to show when the calendar opens; defaults to the start date. */
+  initialViewDate?: string;
 }

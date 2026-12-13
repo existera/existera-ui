@@ -113,9 +113,9 @@ const ExCheckbox = forwardRef<HTMLInputElement, ExCheckboxProps>(
                   transition={{ type: "spring", stiffness: 500, damping: 25 }}
                   className="flex items-center justify-center">
                   {indeterminate ? (
-                    <Minus size={styles.icon} strokeWidth={2.5} className="text-white" />
+                    <Minus size={styles.icon} strokeWidth={2.5} className={error ? "text-danger-foreground" : "text-primary-foreground"} />
                   ) : (
-                    <Check size={styles.icon} strokeWidth={2.5} className="text-white" />
+                    <Check size={styles.icon} strokeWidth={2.5} className={error ? "text-danger-foreground" : "text-primary-foreground"} />
                   )}
                 </motion.span>
               )}

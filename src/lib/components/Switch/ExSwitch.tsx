@@ -90,7 +90,8 @@ export default function ExSwitch({
         )}>
         <span
           className={clsx(
-            "absolute rounded-full bg-white",
+            "absolute rounded-full",
+            currentChecked ? "bg-primary-foreground" : "bg-white",
             "shadow-[0_1px_2px_rgba(0,0,0,0.18)]",
             "transition-transform duration-200 ease-out",
             {

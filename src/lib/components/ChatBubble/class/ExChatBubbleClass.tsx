@@ -1,9 +1,9 @@
 export const ChatBubbleColorClass = {
-  primary: { solid: "bg-primary-solid text-white", soft: "bg-primary-soft text-foreground" },
-  secondary: { solid: "bg-secondary-solid text-white", soft: "bg-secondary-soft text-foreground" },
-  success: { solid: "bg-success-solid text-white", soft: "bg-success-soft text-foreground" },
-  warning: { solid: "bg-warning-solid text-white", soft: "bg-warning-soft text-foreground" },
-  danger: { solid: "bg-danger-solid text-white", soft: "bg-danger-soft text-foreground" },
+  primary: { solid: "bg-primary-solid text-primary-foreground", soft: "bg-primary-soft text-foreground" },
+  secondary: { solid: "bg-secondary-solid text-secondary-foreground", soft: "bg-secondary-soft text-foreground" },
+  success: { solid: "bg-success-solid text-success-foreground", soft: "bg-success-soft text-foreground" },
+  warning: { solid: "bg-warning-solid text-warning-foreground", soft: "bg-warning-soft text-foreground" },
+  danger: { solid: "bg-danger-solid text-danger-foreground", soft: "bg-danger-soft text-foreground" },
 } as const;
 
 export const ChatBubbleSizeClass = {

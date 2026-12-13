@@ -19,6 +19,14 @@ export const ButtonPaddingClass: Record<ButtonSize, string> = {
   lg: "px-[var(--padding-x-lg)]",
 };
 
+export const ButtonCounterColorClass: Record<ButtonColor, { solid: string; other: string }> = {
+  primary: { solid: "bg-primary-foreground text-primary", other: "bg-primary text-primary-foreground" },
+  secondary: { solid: "bg-secondary-foreground text-secondary", other: "bg-secondary text-secondary-foreground" },
+  success: { solid: "bg-success-foreground text-success", other: "bg-success text-success-foreground" },
+  warning: { solid: "bg-warning-foreground text-warning", other: "bg-warning text-warning-foreground" },
+  danger: { solid: "bg-danger-foreground text-danger", other: "bg-danger text-danger-foreground" },
+};
+
 export const ButtonCounterSizeClass: Record<ButtonSize, string> = {
   xs: "h-4 min-w-4 px-0.5 text-[10px]",
   sm: "h-4.5 min-w-4.5 px-0.5 text-[11px]",
@@ -66,7 +74,7 @@ export const ButtonColorTokens: Record<
 > = {
   primary: {
     solidBg: "bg-primary-solid",
-    solidText: "text-white",
+    solidText: "text-primary-foreground",
     softBg: "bg-primary-soft",
     softText: "text-primary",
     border: "border-primary",
@@ -76,7 +84,7 @@ export const ButtonColorTokens: Record<
 
   secondary: {
     solidBg: "bg-secondary-solid",
-    solidText: "text-white",
+    solidText: "text-secondary-foreground",
     softBg: "bg-secondary-soft",
     softText: "",
     border: "border-secondary/70",
@@ -86,7 +94,7 @@ export const ButtonColorTokens: Record<
 
   success: {
     solidBg: "bg-success-solid",
-    solidText: "text-white",
+    solidText: "text-success-foreground",
     softBg: "bg-success-soft",
     softText: "text-success",
     border: "border-success",
@@ -96,7 +104,7 @@ export const ButtonColorTokens: Record<
 
   warning: {
     solidBg: "bg-warning-solid",
-    solidText: "text-white",
+    solidText: "text-warning-foreground",
     softBg: "bg-warning-soft",
     softText: "text-warning",
     border: "border-warning",
@@ -106,7 +114,7 @@ export const ButtonColorTokens: Record<
 
   danger: {
     solidBg: "bg-danger-solid",
-    solidText: "text-white",
+    solidText: "text-danger-foreground",
     softBg: "bg-danger-soft",
     softText: "text-danger",
     border: "border-danger",
