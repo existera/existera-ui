@@ -6,6 +6,7 @@ import { AvatarColorClass, AvatarEffectClass, AvatarStatusClass } from "../Avata
 import ExButton from "../Button/ExButton";
 import ExModal from "../Modal/ExModal";
 import { cn } from "../../utils/Utils";
+import { useThumbnail } from "../../utils/useThumbnail";
 import type { ExProfilePictureProps } from "./props/ExProfilePictureProps";
 
 const sizeClasses = {
@@ -137,6 +138,7 @@ export default function ExProfilePicture({
   };
 
   const source = preview && preview.original === imgURL ? preview.source : imgURL;
+  const { canvasRef, failed } = useThumbnail(source);
   const initials = name
     ?.split(" ")
     .filter(Boolean)
@@ -156,8 +158,8 @@ export default function ExProfilePicture({
             AvatarColorClass[color][variant],
             border && "border-2 border-background",
           )}>
-          {source ? (
-            <img key={source} src={source} alt={name || ""} className={cn("size-full object-cover", AvatarEffectClass[effect])} />
+          {source && !failed ? (
+            <canvas ref={canvasRef} aria-hidden="true" className={cn("size-full object-cover", AvatarEffectClass[effect])} />
           ) : (
             <span aria-hidden="true">{initials || icon || <User />}</span>
           )}

@@ -1,6 +1,6 @@
 {
   "name": "@existera/ui",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "description": "Open-source React component library for modern web applications",
   "license": "MIT",
   "type": "module",
@@ -42,6 +42,7 @@
     "prepublishOnly": "npm run check:production",
     "test:pdf": "node scripts/check-pdf-viewer.mjs",
     "test:video": "node scripts/check-video-player.mjs",
+    "test:thumbnail": "node scripts/check-thumbnail.mjs",
     "test:forms": "node scripts/check-form-controls.mjs",
     "test:security": "npm audit --audit-level=high",
     "test:a11y": "playwright test",

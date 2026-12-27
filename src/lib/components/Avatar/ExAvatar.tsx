@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import type { ExAvatarProps } from "./props/ExAvatarProps";
 import { cn } from "../../utils/Utils";
+import { useThumbnail } from "../../utils/useThumbnail";
 import { AvatarColorClass, AvatarEffectClass, AvatarSizeClass, AvatarStatusClass } from "./class/ExAvatarClass";
 
 export default function ExAvatar({
@@ -16,7 +16,7 @@ export default function ExAvatar({
   effect = "default",
   border = false,
 }: ExAvatarProps) {
-  const [loaded, setLoaded] = useState(false);
+  const { canvasRef, ready, failed } = useThumbnail(imgURL);
   const initials =
     name
       ?.split(" ")
@@ -36,9 +36,9 @@ export default function ExAvatar({
         )}
         role="img"
         aria-label={`${name || "User avatar"}${status !== "none" ? `, ${status}` : ""}`}>
-        {imgURL ? (
+        {imgURL && !failed ? (
           <>
-            {!loaded && (
+            {!ready && (
               <div className="absolute inset-0 flex items-center justify-center bg-muted/40">
                 <div
                   className={cn(
@@ -51,14 +51,13 @@ export default function ExAvatar({
                 />
               </div>
             )}
-            <img
-              src={imgURL}
-              alt={name || ""}
-              onLoad={() => setLoaded(true)}
+            <canvas
+              ref={canvasRef}
+              aria-hidden="true"
               className={cn(
                 "size-full object-cover transition-opacity duration-300",
                 AvatarEffectClass[effect],
-                loaded ? "opacity-100" : "opacity-0",
+                ready ? "opacity-100" : "opacity-0",
               )}
             />
           </>
