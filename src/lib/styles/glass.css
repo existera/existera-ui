@@ -20,7 +20,7 @@
   --color-surface-2: color-mix(in srgb, color-mix(in srgb, var(--color-foreground) 6%, var(--color-surface)) 70%, transparent);
   --color-surface-3: color-mix(in srgb, color-mix(in srgb, var(--color-foreground) 10%, var(--color-surface)) 70%, transparent);
   --color-surface-4: color-mix(in srgb, color-mix(in srgb, var(--color-foreground) 16%, var(--color-surface)) 70%, transparent);
-  --color-field: color-mix(in srgb, color-mix(in srgb, var(--color-foreground) 6%, var(--color-surface)) 70%, transparent);
+  --color-field: color-mix(in srgb, color-mix(in srgb, var(--color-foreground) 10%, var(--color-surface)) 70%, transparent);
   --color-border: color-mix(in srgb, var(--color-foreground) 10%, transparent);
   --color-muted: color-mix(in srgb, var(--color-foreground) 74%, transparent);
 

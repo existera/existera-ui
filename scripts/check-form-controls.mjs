@@ -19,7 +19,7 @@ for (const name of fields) {
     }
   }
   const disabled = new JSDOM(renderToStaticMarkup(createElement(Component, { disabled: true, state: "error", option: [] }))).window.document;
-  const field = [...disabled.querySelectorAll("div")].find(node => node.classList.contains("bg-field") || node.classList.contains("bg-surface-3"));
+  const field = [...disabled.querySelectorAll("div")].find(node => node.classList.contains("bg-field") || node.classList.contains("bg-surface-2"));
   assert.ok(field.classList.contains("cursor-not-allowed"), `${name}: disabled field styling`);
   assert.ok(!field.classList.contains("hover:border-field-hover"), `${name}: disabled field has no hover affordance`);
   assert.ok(!field.classList.contains("border-danger"), `${name}: disabled overrides validation styling`);

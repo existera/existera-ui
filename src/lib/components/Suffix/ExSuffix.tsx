@@ -10,7 +10,7 @@ export default function ExSuffix({ textarea = false, size = "md", radius = "defa
       className={cn(
         textarea ? SuffixTextareaSizeClass[size] : SuffixSizeClass[size],
         SuffixRadiusSizeClass[size][radius],
-        "flex h-full border-l border-field-border bg-surface-2 text-muted whitespace-nowrap",
+        "flex h-full border-l border-field-border text-muted whitespace-nowrap",
       )}
       style={{ height: "stretch" }}>
       {children}
