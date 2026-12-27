@@ -105,6 +105,16 @@ test("Tabs, accordion, tree, slider and switch work with keyboard",async({page})
   await toggle.focus();await page.keyboard.press("Space");
   await expect(toggle).toHaveAttribute("aria-checked","true");
 });
+test("Opening a dropdown far down the page does not scroll it",async({page})=>{
+  await page.evaluate(()=>{ document.body.style.paddingTop="2000px"; });
+  const trigger=page.getByRole("button",{name:"Actions",exact:true});
+  await trigger.scrollIntoViewIfNeeded();
+  const before=await page.evaluate(()=>window.scrollY);
+  expect(before).toBeGreaterThan(0);
+  await trigger.click();
+  await expect(page.getByRole("menuitem",{name:"Edit record",exact:true})).toBeFocused();
+  expect(await page.evaluate(()=>window.scrollY)).toBe(before);
+});
 test("Dropdown arrows skip disabled items and Escape restores trigger",async({page})=>{
   const trigger=page.getByRole("button",{name:"Actions",exact:true});
   await trigger.focus();await page.keyboard.press("ArrowDown");
