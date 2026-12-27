@@ -1,5 +1,6 @@
 import {
   Code2,
+  Image,
   Music2,
   Table,
   TextInitial,
@@ -10,8 +11,9 @@ import {
   CircleQuestionMark,
 } from "lucide-react";
 import ExFileIcon from "./ExFileIcon";
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { cn } from "../../utils/Utils";
+import { useThumbnail } from "../../utils/useThumbnail";
 import { ExplorerIconShadowClass } from "./class/ExExplorerItemClass";
 import {
   EXT_MAP,
@@ -55,6 +57,10 @@ function getIcon(type: FileType) {
       return <Table size={23} strokeWidth={2.5} />;
     case "code":
       return <Code2 size={27} strokeWidth={2.5} />;
+    case "image":
+      return <Image size={23} strokeWidth={2.5} />;
+    case "video":
+      return <Play size={23} strokeWidth={2.5} />;
     case "audio":
       return <Music2 size={23} strokeWidth={3} />;
     case "powerpoint":
@@ -87,47 +93,27 @@ export function FileIcon({
       }),
     [file, name, type],
   );
-  const previewUrl = useMemo(() => {
-    if (file) return URL.createObjectURL(file);
-    return url;
-  }, [file, url]);
-  useEffect(() => {
-    if (!file || !previewUrl) return;
-    return () => {
-      URL.revokeObjectURL(previewUrl);
-    };
-  }, [file, previewUrl]);
-  const showPreview =
-    !!previewUrl && (detected === "image" || detected === "video");
+  const isVideo = detected === "video";
+  const preview = detected === "image" || isVideo ? (file ?? url) : undefined;
+  const { canvasRef, failed } = useThumbnail(preview, { kind: isVideo ? "video" : "image", fit: "contain" });
   return (
     <div className="relative flex items-center justify-center w-full h-full">
-      {showPreview ? (
-        detected === "image" ? (
-          <img
-            src={previewUrl}
-            alt={name}
-            draggable={false}
-            loading="lazy"
-            className={cn("max-w-full max-h-full object-contain", ExplorerIconShadowClass, className)}
+      {preview && !failed ? (
+        <>
+          <canvas
+            ref={canvasRef}
             role="img"
+            aria-label={name}
+            className={cn("max-w-full max-h-full object-contain", ExplorerIconShadowClass, className)}
           />
-        ) : (
-          <>
-            <video
-              src={previewUrl}
-              preload="metadata"
-              muted
-              playsInline
-              className={cn("max-w-full max-h-full object-contain", ExplorerIconShadowClass, className)}
-              aria-label={name}
-            />
+          {isVideo && (
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none" aria-hidden="true">
               <div className="rounded-full bg-black/50 p-1">
                 <Play size={14} fill="white" />
               </div>
             </div>
-          </>
-        )
+          )}
+        </>
       ) : (
         <ExFileIcon hexColor={fileColorMap[detected]} aria-hidden="true">
           {getIcon(detected)}
