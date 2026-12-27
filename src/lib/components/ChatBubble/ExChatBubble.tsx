@@ -3,6 +3,7 @@
 import { Check, CheckCheck, Download, File, Image as ImageIcon, X } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 import { RadiusSizeClass } from "../../styles/Radius";
 import { useFocusTrap } from "../../hooks/useFocusTrap";
@@ -144,7 +145,7 @@ export default function ExChatBubble({
                   <a
                     href={media}
                     download
-                    className={cn("flex items-center gap-3 border border-border/70 bg-surface text-foreground px-3 py-2.5 transition hover:bg-surface-3", RadiusSizeClass[size])}>
+                    className={cn("flex items-center gap-3 border border-border/70 bg-panel-thin text-foreground px-3 py-2.5 transition hover:bg-surface-3", RadiusSizeClass[size])}>
                     <div className={cn(" bg-primary/10 p-2 text-primary", RadiusSizeClass[size])}>
                       <File size={18} />
                     </div>
@@ -201,49 +202,52 @@ export default function ExChatBubble({
         </div>
       </motion.div>
 
-      <AnimatePresence>
-        {previewOpen && mediaType === "image" && (
-          <motion.div
-            ref={previewRef}
-            role="dialog"
-            aria-modal="true"
-            aria-label="Attached image preview"
-            tabIndex={-1}
-            initial={{
-              opacity: 0,
-            }}
-            animate={{
-              opacity: 1,
-            }}
-            exit={{
-              opacity: 0,
-            }}
-            className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 p-5">
-            <button
-              type="button"
-              aria-label="Close image preview"
-              onClick={() => setPreviewOpen(false)}
-              className="absolute right-5 top-5 rounded-md bg-white/10 p-1 cursor-pointer text-white transition hover:bg-white/20">
-              <X size={16} />
-            </button>
-
-            <motion.img
+      {typeof document !== "undefined" && createPortal(
+        <AnimatePresence>
+          {previewOpen && mediaType === "image" && (
+            <motion.div
+              ref={previewRef}
+              role="dialog"
+              aria-modal="true"
+              aria-label="Attached image preview"
+              tabIndex={-1}
               initial={{
-                scale: 0.9,
+                opacity: 0,
               }}
               animate={{
-                scale: 1,
+                opacity: 1,
               }}
               exit={{
-                scale: 0.95,
+                opacity: 0,
               }}
-              src={media}
-              alt={mediaAlt ?? message ?? "Image attachment"}
-              className="max-h-[92vh] max-w-[92vw] rounded-[var(--radius-md)] object-contain shadow-2xl"
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
+              className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/90 p-5">
+              <button
+                type="button"
+                aria-label="Close image preview"
+                onClick={() => setPreviewOpen(false)}
+                className="absolute right-5 top-5 rounded-md bg-white/10 p-1 cursor-pointer text-white transition hover:bg-white/20">
+                <X size={16} />
+              </button>
+
+              <motion.img
+                initial={{
+                  scale: 0.9,
+                }}
+                animate={{
+                  scale: 1,
+                }}
+                exit={{
+                  scale: 0.95,
+                }}
+                src={media}
+                alt={mediaAlt ?? message ?? "Image attachment"}
+                className="max-h-[92vh] max-w-[92vw] rounded-[var(--radius-md)] object-contain shadow-2xl"
+              />
+            </motion.div>
+          )}
+        </AnimatePresence>,
+        document.body,
+      )}
     </>
   );
 }

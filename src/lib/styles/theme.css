@@ -51,7 +51,7 @@
 
   --color-border: #e2e8f0;
 
-  --color-field: #ffffff;
+  --color-field: #edf0f4;
   --color-field-border: #cbd5e1;
   --color-field-hover: #94a3b8;
   --color-field-focus: var(--color-primary);
@@ -150,7 +150,7 @@
   --color-foreground: #0f172a;
   --color-muted: #536176;
   --color-border: #e2e8f0;
-  --color-field: #ffffff;
+  --color-field: #edf0f4;
   --color-field-border: #7d8798;
   --color-field-hover: #626e80;
   --color-field-focus: var(--color-primary);
@@ -234,7 +234,7 @@
 
   --color-border: #e5e5e5;
 
-  --color-field: #ffffff;
+  --color-field: #ededed;
   --color-field-border: #d4d4d4;
   --color-field-hover: #a3a3a3;
   --color-field-focus: var(--color-primary);

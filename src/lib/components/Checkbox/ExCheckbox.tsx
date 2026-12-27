@@ -89,7 +89,7 @@ const ExCheckbox = forwardRef<HTMLInputElement, ExCheckboxProps>(
             className={cn(
               styles.box,
               "flex items-center justify-center border",
-              "bg-surface",
+              "bg-panel-thin",
               "transition-[border-color,background-color,transform]",
               "duration-150 ease-out",
               radius === "default" ? RadiusSizeClass[size] : "rounded-full",

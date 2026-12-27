@@ -142,7 +142,7 @@ export default function ExDropdownContent({ children, id }: Props) {
         transform,
         zIndex: 9999,
       }}
-      className="rounded-lg border border-border bg-surface p-1 shadow-sm"
+      className="rounded-lg ex-glass border border-border bg-panel p-1 shadow-sm"
       onKeyDown={(e) => {
         handleContentKeyDown(e);
       }}

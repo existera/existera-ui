@@ -39,7 +39,7 @@ export default function ToastPage() {
           <h1 className="text-3xl font-semibold tracking-tight">Toast</h1>
           <p>
             Toast displays brief, non-intrusive notifications to provide feedback for user actions or system events. It supports multiple
-            variants, customizable positions, auto-dismiss behavior, and fully custom content for interactive notifications.
+            variants, customizable positions, auto-dismiss, swiping back to the edge to dismiss, and fully custom content.
           </p>
         </section>
 

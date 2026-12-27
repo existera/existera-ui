@@ -73,7 +73,7 @@
 }
 
 .ex-calendar .ex-cal-fixed-label {
-  background: var(--color-surface);
+  background: var(--ex-panel-thick, var(--color-surface));
 }
 .ex-calendar .ex-cal-title {
   font-size: var(--ex-cal-font);

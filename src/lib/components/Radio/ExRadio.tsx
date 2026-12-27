@@ -160,8 +160,8 @@ const ExRadio = forwardRef<HTMLInputElement, ExRadioProps>(
                   ? "border-danger bg-danger-solid"
                   : "border-primary bg-primary-solid"
                 : error
-                  ? "border-danger bg-surface"
-                  : "border-secondary bg-surface",
+                  ? "border-danger bg-panel-thin"
+                  : "border-secondary bg-panel-thin",
               !disabled && !error && !isChecked && "group-hover:border-primary/70",
               "peer-focus-visible:ring-2",
               error ? "peer-focus-visible:ring-danger/25" : "peer-focus-visible:ring-primary/25",

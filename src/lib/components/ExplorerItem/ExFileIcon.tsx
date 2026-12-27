@@ -1,11 +1,12 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { ExplorerIconShadowClass } from "./class/ExExplorerItemClass";
 
 export default function ExFileIcon({ children, hexColor = "#64B5F6" }: { children?: ReactNode; hexColor?: string }) {
   return (
     <div className="relative w-20 h-20 flex items-center justify-center">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width={80} height={80} fill="none" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width={80} height={80} fill="none" className={ExplorerIconShadowClass} aria-hidden="true">
         <defs>
           <filter id="foldShadow" x="20" y="0" width="24" height="24" filterUnits="userSpaceOnUse">
             <feDropShadow dx="-1.5" dy="1.5" stdDeviation="1.5" floodColor="#000" floodOpacity="0.18" />

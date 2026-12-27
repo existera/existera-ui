@@ -184,7 +184,7 @@ export default function ExInputRange({
 
         <div
           aria-hidden="true"
-          className={`absolute z-20 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-field-border bg-field shadow-[0_2px_5px_rgba(0,0,0,0.12),0_1px_2px_rgba(0,0,0,0.08)] ring-offset-background transition-[transform,box-shadow] duration-100 ease-out dark:shadow-[0_2px_5px_rgba(0,0,0,0.4)] ${currentSize.thumb} ${disabled ? "text-gray-400 dark:text-gray-500" : currentColor.text} ${
+          className={`absolute z-20 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-field-border bg-surface shadow-[0_2px_5px_rgba(0,0,0,0.12),0_1px_2px_rgba(0,0,0,0.08)] ring-offset-background transition-[transform,box-shadow] duration-100 ease-out dark:shadow-[0_2px_5px_rgba(0,0,0,0.4)] ${currentSize.thumb} ${disabled ? "text-gray-400 dark:text-gray-500" : currentColor.text} ${
             !disabled ? "hover:scale-110 hover:shadow-[0_3px_8px_rgba(0,0,0,0.15)] active:scale-95" : "pointer-events-none"
           }`}
           style={positionStyle}>

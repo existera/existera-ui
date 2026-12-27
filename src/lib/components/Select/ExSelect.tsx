@@ -162,12 +162,12 @@ const ExSelect: CompoundSelect = (props) => {
           )}
           style={{ textAlign }}
           autoComplete={autoComplete}>
-          <option value="" disabled className="bg-field text-muted">
+          <option value="" disabled className="bg-surface text-muted">
             {placeholder}
           </option>
 
           {option.map((item) => (
-            <option key={item.value} value={item.value} className="bg-field text-foreground">
+            <option key={item.value} value={item.value} className="bg-surface text-foreground">
               {item.label}
             </option>
           ))}

@@ -73,7 +73,7 @@ export const BadgeRadiusClass: Record<BadgeRadius, Record<BadgeSize, string>> = 
 export const BadgeVariantClass = {
   solid: (color: BadgeColor) => cn(BadgeColorClass[color].bg, BadgeColorClass[color].text, "border border-transparent"),
 
-  soft: (color: BadgeColor) => cn(BadgeColorClass[color].softBg, BadgeColorClass[color].softText, "border border-transparent"),
+  soft: (color: BadgeColor) => cn("ex-glass-tint", BadgeColorClass[color].softBg, BadgeColorClass[color].softText, "border border-transparent"),
 
-  outline: (color: BadgeColor) => cn("bg-transparent", BadgeColorClass[color].softText, BadgeColorClass[color].border, "border"),
+  outline: (color: BadgeColor) => cn("bg-[var(--ex-panel-thin,transparent)]", BadgeColorClass[color].softText, BadgeColorClass[color].border, "border"),
 } as const;

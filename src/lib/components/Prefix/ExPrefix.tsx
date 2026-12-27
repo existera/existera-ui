@@ -10,7 +10,7 @@ export default function ExPrefix({ textarea = false, size = "md", radius = "defa
       className={cn(
         textarea ? PrefixTextareaSizeClass[size] : PrefixSizeClass[size],
         PrefixRadiusSizeClass[size][radius],
-        "flex h-full border-r border-field-border bg-surface-2 text-muted whitespace-nowrap",
+        "flex h-full border-r border-field-border text-muted whitespace-nowrap",
       )}
       style={{ height: "stretch" }}>
       {children}

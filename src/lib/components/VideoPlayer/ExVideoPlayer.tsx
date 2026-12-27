@@ -480,7 +480,7 @@ function VideoReader({
         inert={!visible}
         aria-labelledby={titleId}
         style={visible ? undefined : { width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)", pointerEvents: "none" }}
-        className="fixed inset-0 z-9999 flex h-dvh min-h-0 flex-col bg-surface text-foreground">
+        className="ex-glass-blur fixed inset-0 z-9999 flex h-dvh min-h-0 flex-col bg-panel-thick text-foreground">
         <header className="flex shrink-0 items-center gap-3 border-b border-border px-4 py-3 sm:px-6">
           <div className="flex size-9 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-primary/10 text-primary">
             <Video size={17} aria-hidden="true" />
@@ -663,7 +663,7 @@ function VideoReader({
           </p>
         )}
         {controls && (
-          <div className="shrink-0 border-t border-border bg-surface px-4 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6">
+          <div className="shrink-0 border-t border-border bg-panel-thin px-4 pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6">
             <div className="mx-auto max-w-6xl">
               <div className="relative flex h-7 items-center" data-video-timeline>
                 <div className="pointer-events-none absolute inset-x-0 h-1 overflow-hidden rounded-full bg-border">
@@ -736,7 +736,7 @@ function VideoReader({
                     {settings && (
                       <div
                         id={settingsId}
-                        className="fixed inset-x-4 bottom-36 z-30 mb-3 max-h-[65dvh] overflow-y-auto rounded-[var(--radius-md)] sm:absolute sm:inset-x-auto sm:right-0 sm:bottom-full sm:w-64 border border-border bg-surface-2 p-4 shadow-2xl">
+                        className="ex-glass ex-glass-fill fixed inset-x-4 bottom-36 z-30 mb-3 max-h-[65dvh] overflow-y-auto rounded-[var(--radius-md)] sm:absolute sm:inset-x-auto sm:right-0 sm:bottom-full sm:w-64 border border-border bg-surface-2 p-4 shadow-2xl">
                         <div className="mb-3 flex items-center justify-between">
                           <span className="text-xs font-semibold">Playback settings</span>
                           <ExButton

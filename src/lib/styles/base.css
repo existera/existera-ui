@@ -1,4 +1,5 @@
 @import "./theme.css";
+@import "./glass.css";
 @import "../components/Calendar/ExCalendar.css";
 @import "../components/Widget/ExWidget.css";
 
@@ -110,16 +111,6 @@
 
 .animate-spin-slow {
   animation: spin-slow 1.5s linear infinite;
-}
-
-@keyframes toast-progress {
-  from {
-    transform: scaleX(1);
-  }
-
-  to {
-    transform: scaleX(0);
-  }
 }
 
 /* Keep the custom clear button as the only search clear control. */

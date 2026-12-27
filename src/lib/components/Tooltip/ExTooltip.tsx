@@ -335,7 +335,7 @@ export default function ExTooltip({
             onMouseEnter={() => { if (timeoutRef.current) clearTimeout(timeoutRef.current); }}
             onMouseLeave={() => { if (!clickable && !hasKeyboardFocus()) hide(); }}
             className={cn(
-              "fixed z-99999 w-fit rounded-md bg-neutral-800/90 px-2 py-1.5 text-xs text-white shadow-md",
+              "ex-glass-blur fixed z-99999 w-fit rounded-md bg-neutral-800/90 px-2 py-1.5 text-xs text-white shadow-md",
               "will-change-transform",
               "pointer-events-auto",
               contentClassName,

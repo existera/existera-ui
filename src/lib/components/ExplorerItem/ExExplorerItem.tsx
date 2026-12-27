@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useId } from "react";
+import { createPortal } from "react-dom";
 import type { ExExplorerItemProps } from "./props/ExExplorerItemProps";
 import type { MenuState } from "./types/ExExplorerItemType";
 import { cn } from "../../utils/Utils";
@@ -143,7 +144,7 @@ export default function ExExplorerItem({
           "hover:bg-muted/10 active:bg-muted/10 hover:shadow-sm active:shadow-sm",
           (selected || menu.open) && "bg-muted/30",
         )}>
-        <div className="h-17 flex items-center justify-center overflow-hidden">
+        <div className="h-17 flex items-center justify-center">
           {(url || file) && <FileIcon name={name} type={type} url={url} file={file} className="h-full w-full" />}
           {type === "folder" && !url && <ExFolderIcon color={hexColor} />}
         </div>
@@ -153,7 +154,7 @@ export default function ExExplorerItem({
         </span>
       </button>
 
-      {menu.open && (
+      {menu.open && createPortal(
         <div
           ref={menuRef}
           id={menuId}
@@ -178,7 +179,7 @@ export default function ExExplorerItem({
             "w-30 grid gap-1",
             "overflow-hidden",
             "rounded-lg border border-border",
-            "bg-surface",
+            "ex-glass bg-panel",
             "shadow-xl",
             "p-1",
           )}
@@ -282,7 +283,8 @@ export default function ExExplorerItem({
             }}>
             Delete
           </ExButton>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );

@@ -69,7 +69,7 @@ export default function ExAccordion({
       <div
         ref={containerRef}
         data-accordion-root=""
-        className={cn("w-full border border-border", RadiusSizeClass[size], variant === "default" ? "bg-background" : "bg-transparent")}
+        className={cn("w-full border border-border", RadiusSizeClass[size], variant === "default" ? "ex-glass-panel ex-glass-fill bg-background" : "bg-transparent")}
         onKeyDown={handleKeyDown}>
         <div className="flex flex-col">
           {Children.map(children, (child, index) => {

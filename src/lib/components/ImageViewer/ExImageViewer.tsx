@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Download, Image, RotateCcw, X, ZoomIn, ZoomOut } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useFocusTrap } from "../../hooks/useFocusTrap";
 import ExButton from "../Button/ExButton";
 import type { ExImageViewerProps } from "./props/ExImageViewerProps";
@@ -200,12 +201,14 @@ export default function ExImageViewer({
     }
   };
 
-  return (
+  if (typeof document === "undefined") return null;
+
+  return createPortal(
     <AnimatePresence>
       <motion.div
         ref={dialogRef}
         tabIndex={-1}
-        className="fixed inset-0 z-999999 bg-surface backdrop-blur-md"
+        className="ex-glass-blur fixed inset-0 z-999999 bg-panel-thick backdrop-blur-md"
         initial={{
           opacity: 0,
         }}
@@ -221,7 +224,7 @@ export default function ExImageViewer({
         aria-label={name ? `Image viewer: ${name}` : "Image viewer"}
       >
         <div
-          className="relative z-999999 flex items-center justify-between border-b border-white/10 bg-background px-4 py-3"
+          className="ex-glass-fill relative z-999999 flex items-center justify-between border-b border-white/10 bg-background px-4 py-3"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="flex max-w-[55%] min-w-0 items-center gap-2 font-medium">
@@ -325,7 +328,7 @@ export default function ExImageViewer({
           onClick={(e) => e.stopPropagation()}
           onWheel={handleWheel}
         >
-          {transform.scale > 1 && <div role="group" aria-label="Pan image" className="absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 gap-2 rounded-md border border-field-border bg-surface p-1.5">
+          {transform.scale > 1 && <div role="group" aria-label="Pan image" className="absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 gap-2 rounded-md border border-field-border bg-panel p-1.5">
             <ExButton size="sm" variant="text" color="secondary" iconOnly aria-label="Pan left" onClick={() => pan(40,0)}><ArrowLeft size={16} /></ExButton>
             <ExButton size="sm" variant="text" color="secondary" iconOnly aria-label="Pan right" onClick={() => pan(-40,0)}><ArrowRight size={16} /></ExButton>
             <ExButton size="sm" variant="text" color="secondary" iconOnly aria-label="Pan up" onClick={() => pan(0,40)}><ArrowUp size={16} /></ExButton>
@@ -394,6 +397,7 @@ export default function ExImageViewer({
           />
         </div>
       </motion.div>
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body,
   );
 }

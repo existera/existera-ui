@@ -22,10 +22,14 @@ standard appearance. Strict axe/color assertions below apply to `data-contrast="
 keyboard-only scenarios also exercise the default palette. Do not claim AA color
 conformance for the restored default palette or for arbitrary theme overrides.
 
+`data-material="glass"` is ignored while `data-contrast="more"` is set, and panels turn
+solid when the system asks for reduced transparency. Contrast on glass depends on the
+content behind it, so check it against your own background.
+
 ## Automated checks
 
 Audit date: 4 November 2026. Browser: Chromium on Windows. The final suite has
-42 scenarios covering the audited palette and default keyboard behavior. Actual screen
+45 scenarios covering the audited palette and default keyboard behavior. Actual screen
 reader testing is tracked separately below; axe incomplete results require review.
 
 In a repository checkout, run `npm ci`, `npm run test:a11y:install`, and `npm run test:a11y`.
