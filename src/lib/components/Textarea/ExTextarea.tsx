@@ -191,6 +191,7 @@ const ExTextarea: CompoundTextarea = (props) => {
           <div className={cn("flex items-center", TextareaStateIconPaddingSize[inputSize])}>
             <button
               type="button"
+              tabIndex={-1}
               onClick={handleClear}
               disabled={disabled}
               aria-label="Clear input"

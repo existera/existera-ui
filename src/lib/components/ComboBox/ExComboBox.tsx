@@ -502,6 +502,7 @@ const ExComboBox = (<T,>(props: ExComboBoxProps<T>) => {
             <div className="flex items-center pl-2">
               <button
                 type="button"
+                tabIndex={-1}
                 onClick={handleClear}
                 disabled={disabled}
                 className={cn(ComboBoxStateIconSize[inputSize], "cursor-pointer border-none bg-transparent p-0 outline-none")}
