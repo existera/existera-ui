@@ -28,7 +28,8 @@ export default function ExDropdownRoot({ children, defaultAlign = "left", disabl
   useEffect(() => {
     if (!open) return;
     const list = items();
-    (pendingFocus.current === "last" ? list.at(-1) : list[0])?.focus();
+    // The menu still sits at the top of the page here: it is positioned a frame later.
+    (pendingFocus.current === "last" ? list.at(-1) : list[0])?.focus({ preventScroll: true });
     pendingFocus.current = null;
   }, [open, items]);
   const handleTriggerKeyDown = (e: React.KeyboardEvent) => {
