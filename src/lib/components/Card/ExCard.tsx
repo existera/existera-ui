@@ -7,7 +7,7 @@ export default function ExCard({ children, className }: ExCardProps) {
   return (
     <section
       className={clsx(
-        "w-full rounded-lg border border-border bg-surface p-5",
+        "ex-glass-panel w-full rounded-lg border border-border bg-panel-thin p-5",
         className,
       )}
     >

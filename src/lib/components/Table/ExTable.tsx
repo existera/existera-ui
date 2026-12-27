@@ -55,7 +55,7 @@ export default function ExTable({
     <ExTableContext.Provider value={context}>
       <div className="w-full overflow-x-auto rounded-md ex-textarea-scroll">
         <table
-          className={cn(TableSizeClass[size], "w-full table-auto")}
+          className={cn(TableSizeClass[size], "w-full table-auto", variant !== "transparent" && "ex-glass-panel")}
           role="table"
           aria-label="Data table"
         >

@@ -208,7 +208,7 @@ export default function ExTreeViewItem({
               "w-30 grid gap-1",
               "overflow-y-auto",
               "rounded-lg border border-border",
-              "bg-surface",
+              "ex-glass bg-panel",
               "shadow-xl",
               "p-1",
             )}

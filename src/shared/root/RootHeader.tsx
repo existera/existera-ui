@@ -1,15 +1,17 @@
 import { NavLink, useNavigate } from "react-router-dom";
-import { Contrast, Menu, Moon, Sun } from "lucide-react";
+import { Blend, Contrast, Menu, Moon, Sun } from "lucide-react";
 import RootSidebar from "./RootSidebar";
 import { useEffect, useState } from "react";
 import ExButton from "../../lib/components/Button/ExButton";
 import ExBadge from "../../lib/components/Badge/ExBadge";
 import useExTheme from "../../lib/utils/useExTheme";
 import useExPalette from "../../lib/utils/useExPalette";
+import useExMaterial from "../../lib/utils/useExMaterial";
 
 export default function RootHeader() {
   const { theme, setTheme } = useExTheme();
   const { palette, setPalette } = useExPalette();
+  const { material, setMaterial } = useExMaterial();
   const navigate = useNavigate();
 
   const [isOpen, setIsOpen] = useState(false);
@@ -113,6 +115,17 @@ export default function RootHeader() {
             onClick={() => setPalette(palette === "neutral" ? "default" : "neutral")}
           >
             <Contrast size={13} />
+          </ExButton>
+          <ExButton
+            iconOnly
+            variant="text"
+            color="secondary"
+            size="sm"
+            aria-label={material === "glass" ? "Use solid panels" : "Use glass panels"}
+            aria-pressed={material === "glass"}
+            onClick={() => setMaterial(material === "glass" ? "solid" : "glass")}
+          >
+            <Blend size={13} />
           </ExButton>
           <ExButton
             iconOnly

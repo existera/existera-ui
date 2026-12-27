@@ -82,7 +82,7 @@ export default function ExFlyout({
               aria-label={labelledBy ? undefined : ariaLabel}
               aria-labelledby={labelledBy}
               tabIndex={-1}
-              className={cn("h-full bg-surface shadow-xl overflow-hidden flex flex-col", sizeClass)}
+              className={cn("ex-glass h-full bg-panel-thick shadow-xl overflow-hidden flex flex-col", sizeClass)}
               initial={{
                 x: side === "right" ? "110%" : "-110%",
                 y: 12,

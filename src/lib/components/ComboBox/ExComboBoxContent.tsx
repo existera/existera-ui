@@ -90,7 +90,7 @@ export default function ExComboBoxContent({
         visibility: style.visibility,
         zIndex: 9999,
       }}
-      className="max-h-72 overflow-y-auto rounded-lg border border-border bg-surface shadow-sm"
+      className="max-h-72 overflow-y-auto rounded-lg ex-glass border border-border bg-panel shadow-sm"
     >
       {children}
     </div>,

@@ -116,7 +116,7 @@ export default function ExMusicPlayer({ name, url, autoPlay = false, loop = fals
         className="fixed bottom-5 left-1/2 z-9999 w-[calc(100%-32px)] max-w-md -translate-x-1/2"
         role="region"
         aria-label={name ? `Music player: ${name}` : "Music player"}>
-        <div className="relative overflow-hidden rounded-lg border border-black/10 bg-linear-to-br from-white via-white to-neutral-100 p-5 shadow-[0_30px_80px_rgba(0,0,0,.15)] backdrop-blur-2xl dark:border-white/10 dark:bg-none dark:bg-neutral-950/80 dark:shadow-[0_30px_80px_rgba(0,0,0,.55)]">
+        <div className="ex-glass ex-glass-fill relative overflow-hidden rounded-lg border border-black/10 bg-linear-to-br from-white via-white to-neutral-100 p-5 shadow-[0_30px_80px_rgba(0,0,0,.15)] backdrop-blur-2xl dark:border-white/10 dark:bg-none dark:bg-neutral-950/80 dark:shadow-[0_30px_80px_rgba(0,0,0,.55)]">
           <div className="pointer-events-none absolute inset-0 bg-linear-to-br from-black/5 via-transparent to-transparent dark:from-white/10" />
           <div className="relative flex items-center justify-between">
             <div className="flex min-w-0 items-center gap-4">
@@ -243,7 +243,7 @@ export default function ExMusicPlayer({ name, url, autoPlay = false, loop = fals
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 10, scale: 0.9 }}
                     transition={{ type: "spring", stiffness: 300, damping: 25 }}
-                    className="absolute bottom-full left-1/2 mb-0 flex h-40 -translate-x-1/2 items-center rounded-lg border border-border bg-white/95 px-3 shadow-xl backdrop-blur-xl dark:bg-background/75"
+                    className="ex-glass ex-glass-fill absolute bottom-full left-1/2 mb-0 flex h-40 -translate-x-1/2 items-center rounded-lg border border-border bg-white/95 px-3 shadow-xl backdrop-blur-xl dark:bg-background/75"
                     id={volumeId}>
                     <input
                       type="range"

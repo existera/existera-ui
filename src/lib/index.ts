@@ -91,6 +91,8 @@ export type { ExVideoPlayerProps, ExVideoTrack } from "./components/VideoPlayer/
 export { default as useExTheme } from "./utils/useExTheme";
 export { default as useExPalette } from "./utils/useExPalette";
 export type { Palette as ExPalette } from "./utils/useExPalette";
+export { default as useExMaterial } from "./utils/useExMaterial";
+export type { Material as ExMaterial } from "./utils/useExMaterial";
 export { default as ExInputOperator } from "./components/InputOperator/ExInputOperator";
 export { default as ExInputRange } from "./components/InputRange/ExInputRange";
 export * from "./types/Types";

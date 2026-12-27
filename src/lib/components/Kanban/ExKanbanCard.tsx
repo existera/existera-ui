@@ -35,7 +35,7 @@ export default function ExKanbanCard({
       aria-label={props["aria-label"] ?? card.title}
       style={{ touchAction: locked ? "auto" : "none", ...style }}
       className={cn(
-        "group relative focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-[var(--radius-full-sm)] border border-border bg-surface",
+        "ex-glass-panel group relative focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-[var(--radius-full-sm)] border border-border bg-panel-thin",
         styles.padding,
         !locked && "cursor-grab active:cursor-grabbing select-none",
         moving && "opacity-20 border-dashed ring-2 ring-primary",

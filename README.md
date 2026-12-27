@@ -113,6 +113,40 @@ Success, warning, and danger keep their colors so states remain recognizable.
 Text and icons on filled colors use the `--color-{primary,secondary,success,warning,danger}-foreground`
 tokens, so a custom palette stays readable when it overrides a brand color with a light value.
 
+### Glass panels
+
+Set `data-material="glass"` to make every component translucent, with the content
+behind it blurred. It combines with `data-theme` and `data-palette`. Without the
+attribute all panels stay solid.
+
+```html
+<html data-theme="dark" data-material="glass">
+```
+
+```tsx
+import { useExMaterial } from "@existera/ui";
+
+const { material, setMaterial } = useExMaterial("glass"); // "solid" when omitted
+```
+
+Glass needs something behind it, such as a photo or a colored page background; on a
+plain page it looks almost solid. Tune it with these variables:
+
+| Variable | Default | Used for |
+| --- | --- | --- |
+| `--ex-glass-tint` | `70%` | Menus, popups, toasts, calendar |
+| `--ex-glass-tint-thick` | `84%` | Modals, flyouts, viewers, sticky bars |
+| `--ex-glass-tint-thin` | `55%` | Cards, Kanban cards, small controls |
+| `--ex-glass-blur` | `30px` | Blur radius |
+
+Use `bg-panel`, `bg-panel-thick` or `bg-panel-thin` with `ex-glass` (floating) or
+`ex-glass-panel` (in the page flow) to give your own panels the same material. A
+floating glass panel also contains `position: fixed` descendants, so render overlays
+opened inside it through a portal.
+
+Panels stay solid with `data-contrast="more"`, and when the system asks for reduced
+transparency.
+
 ---
 
 ## Requirements

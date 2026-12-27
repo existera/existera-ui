@@ -135,7 +135,7 @@ export const ButtonVariantClass = {
   soft: (color: ButtonColor) =>
     cn(ButtonColorTokens[color].softBg, ButtonColorTokens[color].softText, ButtonColorTokens[color].hoverSoft, "border border-transparent"),
 
-  outline: (color: ButtonColor) => cn("bg-transparent", ButtonColorTokens[color].softText, ButtonColorTokens[color].border, "border"),
+  outline: (color: ButtonColor) => cn("bg-[var(--ex-panel-thin,transparent)]", ButtonColorTokens[color].softText, ButtonColorTokens[color].border, "border"),
 
   text: (color: ButtonColor) =>
     cn("bg-transparent", ButtonColorTokens[color].softText, ButtonColorTokens[color].hoverSoft, "border border-transparent"),

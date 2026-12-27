@@ -89,7 +89,7 @@ export const AlertColorClass: Record<AlertColor, AlertColorConfig> = {
 
 export const AlertVariantClass = {
   solid: (c: AlertColorConfig) => cn(c.bgFilled, c.textOnFilled, "border-black/15 dark:border-white/20"),
-  soft: (c: AlertColorConfig) => cn(c.bgSoft, c.textOnSoft),
+  soft: (c: AlertColorConfig) => cn("ex-glass-tint", c.bgSoft, c.textOnSoft),
 } satisfies Record<AlertVariant, (config: AlertColorConfig) => string>;
 
 export const AlertCloseButtonClass =

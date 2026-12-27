@@ -1,0 +1,89 @@
+/*
+ * Glass material: opt in with data-material="glass" on <html>. Panels use the
+ * tokens below, which resolve to the solid surface while the attribute is absent.
+ * data-contrast="more" always keeps the solid look.
+ */
+@theme inline {
+  --color-panel: var(--ex-panel, var(--color-surface));
+  --color-panel-thick: var(--ex-panel-thick, var(--color-surface));
+  --color-panel-thin: var(--ex-panel-thin, var(--color-surface));
+}
+
+[data-material="glass"]:not([data-contrast="more"]) {
+  --ex-panel: color-mix(in srgb, var(--color-surface) var(--ex-glass-tint, 70%), transparent);
+  --ex-panel-thick: color-mix(in srgb, var(--color-surface) var(--ex-glass-tint-thick, 84%), transparent);
+  --ex-panel-thin: color-mix(in srgb, var(--color-surface) var(--ex-glass-tint-thin, 55%), transparent);
+  --ex-glass-filter: blur(var(--ex-glass-blur, 30px)) saturate(140%);
+  --ex-glass-light: inset 1px 1px 1px -0.5px rgba(255, 255, 255, 0.9), inset -1px -1px 1px -0.5px rgba(255, 255, 255, 0.5);
+  --ex-glass-shadow: 0 8px 32px rgba(15, 23, 42, 0.14);
+
+  --color-surface-2: color-mix(in srgb, color-mix(in srgb, var(--color-foreground) 6%, var(--color-surface)) 70%, transparent);
+  --color-surface-3: color-mix(in srgb, color-mix(in srgb, var(--color-foreground) 10%, var(--color-surface)) 70%, transparent);
+  --color-surface-4: color-mix(in srgb, color-mix(in srgb, var(--color-foreground) 16%, var(--color-surface)) 70%, transparent);
+  --color-field: color-mix(in srgb, color-mix(in srgb, var(--color-foreground) 6%, var(--color-surface)) 70%, transparent);
+  --color-border: color-mix(in srgb, var(--color-foreground) 10%, transparent);
+  --color-muted: color-mix(in srgb, var(--color-foreground) 74%, transparent);
+
+  --color-primary-soft: color-mix(in srgb, var(--color-primary) 16%, var(--ex-panel-thick));
+  --color-secondary-soft: color-mix(in srgb, var(--color-secondary) 16%, var(--ex-panel-thick));
+  --color-success-soft: color-mix(in srgb, var(--color-success) 16%, var(--ex-panel-thick));
+  --color-warning-soft: color-mix(in srgb, var(--color-warning) 16%, var(--ex-panel-thick));
+  --color-danger-soft: color-mix(in srgb, var(--color-danger) 16%, var(--ex-panel-thick));
+}
+
+[data-theme="dark"][data-material="glass"]:not([data-contrast="more"]) {
+  --ex-glass-filter: blur(var(--ex-glass-blur, 30px)) saturate(180%);
+  --ex-glass-light: inset 1px 1px 1px -0.5px rgba(255, 255, 255, 0.28), inset -1px -1px 1px -0.5px rgba(255, 255, 255, 0.12);
+  --ex-glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* Floating panels. backdrop-filter also contains fixed descendants, so overlays opened inside need a portal. */
+[data-material="glass"]:not([data-contrast="more"]) .ex-glass {
+  border-color: transparent;
+  -webkit-backdrop-filter: var(--ex-glass-filter);
+  backdrop-filter: var(--ex-glass-filter);
+  box-shadow: var(--ex-glass-light), var(--ex-glass-shadow);
+}
+
+/* Bars and full-screen viewers: blur without the lit edge. */
+[data-material="glass"]:not([data-contrast="more"]) .ex-glass-blur {
+  -webkit-backdrop-filter: var(--ex-glass-filter);
+  backdrop-filter: var(--ex-glass-filter);
+}
+
+/* Panels in the page flow blur in a layer of their own, which leaves fixed descendants alone. */
+@layer components {
+  [data-material="glass"]:not([data-contrast="more"]) .ex-glass-panel {
+    position: relative;
+  }
+}
+[data-material="glass"]:not([data-contrast="more"]) .ex-glass-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  -webkit-backdrop-filter: var(--ex-glass-filter);
+  backdrop-filter: var(--ex-glass-filter);
+  box-shadow: var(--ex-glass-light);
+}
+
+/* For panels whose solid look is not the plain surface color. */
+[data-material="glass"]:not([data-contrast="more"]) .ex-glass-fill {
+  background: var(--ex-panel);
+}
+
+/* Soft badges and alerts: their text color over a readable base instead of a bare tint. */
+[data-material="glass"]:not([data-contrast="more"]) .ex-glass-tint {
+  background: color-mix(in srgb, currentColor 12%, var(--ex-panel-thick));
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  [data-material="glass"]:not([data-contrast="more"]) {
+    --ex-panel: var(--color-surface);
+    --ex-panel-thick: var(--color-surface);
+    --ex-panel-thin: var(--color-surface);
+    --ex-glass-filter: none !important;
+  }
+}

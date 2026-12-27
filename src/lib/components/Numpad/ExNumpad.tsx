@@ -46,10 +46,10 @@ export default function ExNumpad({
             keySizes[size],
             key === "0" && "col-start-2",
             disabled
-              ? "cursor-not-allowed bg-surface-2 text-muted"
+              ? "cursor-not-allowed bg-surface-3 text-muted"
               : key === "backspace"
                 ? "cursor-pointer bg-danger-soft text-danger hover:bg-danger-soft/80 active:bg-danger-soft/80"
-                : "cursor-pointer bg-field text-foreground hover:border-field-hover hover:bg-surface-2 active:bg-surface-3",
+                : "cursor-pointer bg-field text-foreground hover:border-field-hover hover:bg-surface-3 active:bg-surface-4",
           )}>
           {key === "backspace" ? <Delete aria-hidden="true" className="text-danger size-[1em]" /> : key}
         </button>

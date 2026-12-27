@@ -129,7 +129,11 @@ for(const theme of ["light","dark"]){
   for(const control of ["team","date","range-start","time","mention","toast","music"]){
     test(`${theme}: open ${control} accessibility`,async({page},testInfo)=>{
       await page.evaluate(value=>{ document.documentElement.dataset.theme=value; document.documentElement.dataset.contrast="more"; },theme);
-      if(control === "toast") await page.getByRole("button",{name:"Show notification",exact:true}).click();
+      if(control === "toast") {
+        await page.getByRole("button",{name:"Show notification",exact:true}).click();
+        // The banner fades in; scan the colors people read, not a frame of the fade.
+        await expect(page.getByRole("status").filter({hasText:"Your changes were saved"}).locator("..")).toHaveCSS("opacity","1");
+      }
       else if(control === "music") {
         await page.getByRole("button",{name:"Open music",exact:true}).click();
         await page.getByRole("button",{name:"Volume",exact:true}).click();
@@ -264,6 +268,21 @@ test("Unique relationships, dismissible badge, upload and chat preview keyboard 
   await page.keyboard.press("Escape");
   await expect(preview).toBeFocused();
 });
+
+for(const theme of ["light","dark"]){
+  test(`${theme}: glass is opt-in and yields to the contrast palette`,async({page})=>{
+    await page.evaluate(value=>{ document.documentElement.dataset.theme=value; },theme);
+    const trigger=page.getByRole("button",{name:"Open modal",exact:true});
+    const dialog=page.getByRole("dialog",{name:"Account dialog"});
+    const blur=value=>expect(dialog).toHaveCSS("backdrop-filter",value);
+    await trigger.click();
+    await blur("none");
+    await page.evaluate(()=>{ document.documentElement.dataset.material="glass"; });
+    await blur(/blur\(30px\)/);
+    await page.evaluate(()=>{ document.documentElement.dataset.contrast="more"; });
+    await blur("none");
+  });
+}
 
 test("Standard visual palette and subtle unfocused borders are retained",async({page})=>{
   for(const theme of ["light","dark"]){

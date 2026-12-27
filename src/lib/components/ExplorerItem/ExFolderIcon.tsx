@@ -1,6 +1,8 @@
 "use client";
 
 import type { ExFolderProps } from "./props/ExFolderProps";
+import { cn } from "../../utils/Utils";
+import { ExplorerIconShadowClass } from "./class/ExExplorerItemClass";
 
 export default function ExFolderIcon({
   color = "#FFCA28",
@@ -17,7 +19,7 @@ export default function ExFolderIcon({
         width={width}
         height={height}
         fill="none"
-        className={className}
+        className={cn(ExplorerIconShadowClass, className)}
         aria-hidden="true"
       >
         <path

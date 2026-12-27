@@ -93,7 +93,7 @@ export default function ExButtonGroup(props: ButtonGroupProps) {
           data-layout={responsive}
           onKeyDown={handleKeyDown}
           className={cn(
-            "inline-flex min-w-0 max-w-full items-center",
+            "ex-glass-panel inline-flex min-w-0 max-w-full items-center",
             "border border-border bg-surface-2",
             "align-middle",
             ButtonGroupSizeClass[size],

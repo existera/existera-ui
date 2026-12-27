@@ -12,6 +12,7 @@ import {
 import ExFileIcon from "./ExFileIcon";
 import { useEffect, useMemo } from "react";
 import { cn } from "../../utils/Utils";
+import { ExplorerIconShadowClass } from "./class/ExExplorerItemClass";
 import {
   EXT_MAP,
   fileColorMap,
@@ -107,7 +108,7 @@ export function FileIcon({
             alt={name}
             draggable={false}
             loading="lazy"
-            className={cn("max-w-full max-h-full object-contain", className)}
+            className={cn("max-w-full max-h-full object-contain", ExplorerIconShadowClass, className)}
             role="img"
           />
         ) : (
@@ -117,7 +118,7 @@ export function FileIcon({
               preload="metadata"
               muted
               playsInline
-              className={cn("max-w-full max-h-full object-contain", className)}
+              className={cn("max-w-full max-h-full object-contain", ExplorerIconShadowClass, className)}
               aria-label={name}
             />
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none" aria-hidden="true">

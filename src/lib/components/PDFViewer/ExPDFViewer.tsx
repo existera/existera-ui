@@ -197,8 +197,8 @@ function Reader({ name, url, file, onClose }: ExPDFViewerProps) {
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
-      className="fixed inset-0 z-9999 flex h-dvh min-h-0 flex-col bg-surface text-foreground">
-      <header className="flex shrink-0 items-center gap-3 border-b border-border bg-surface px-3 py-3 sm:px-5">
+      className="ex-glass-blur fixed inset-0 z-9999 flex h-dvh min-h-0 flex-col bg-panel-thick text-foreground">
+      <header className="flex shrink-0 items-center gap-3 border-b border-border bg-panel-thin px-3 py-3 sm:px-5">
         <div className="flex size-9 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-primary/10 text-primary">
           <FileText size={18} aria-hidden="true" />
         </div>
@@ -232,7 +232,7 @@ function Reader({ name, url, file, onClose }: ExPDFViewerProps) {
       <div
         role="toolbar"
         aria-label="PDF viewing controls"
-        className="flex shrink-0 flex-wrap items-center justify-center gap-1 border-b border-border bg-surface px-3 py-2 sm:gap-2">
+        className="flex shrink-0 flex-wrap items-center justify-center gap-1 border-b border-border bg-panel-thin px-3 py-2 sm:gap-2">
         <ExButton
           size="sm"
           variant="text"
@@ -313,7 +313,7 @@ function Reader({ name, url, file, onClose }: ExPDFViewerProps) {
           {downloadError}
         </p>
       )}
-      <footer className="flex shrink-0 items-center justify-center gap-3 border-t border-border bg-surface px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:gap-5">
+      <footer className="flex shrink-0 items-center justify-center gap-3 border-t border-border bg-panel-thin px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:gap-5">
         <ExButton
           variant="soft"
           color="secondary"

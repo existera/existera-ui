@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, type PanInfo } from "framer-motion";
 import { useCallback, useMemo, useState } from "react";
 
 import ExPortal from "./ExPortal";
@@ -27,8 +27,8 @@ const POSITION_ANIMATION = {
   },
 
   "top-center": {
-    initial: { x: 0, y: -40 },
-    exit: { x: 0, y: -40 },
+    initial: { x: 0, y: -96 },
+    exit: { x: 0, y: -96 },
   },
 
   "top-right": {
@@ -42,8 +42,8 @@ const POSITION_ANIMATION = {
   },
 
   "bottom-center": {
-    initial: { x: 0, y: 40 },
-    exit: { x: 0, y: 40 },
+    initial: { x: 0, y: 96 },
+    exit: { x: 0, y: 96 },
   },
 
   "bottom-right": {
@@ -51,6 +51,27 @@ const POSITION_ANIMATION = {
     exit: { x: 120, y: 0 },
   },
 } as const;
+
+const TOAST_WIDTH = "w-[min(22rem,calc(100vw-2rem))]";
+const SWIPE_DISTANCE = 40;
+const SWIPE_VELOCITY = 400;
+
+/** Lets a toast be swiped back to the edge it came from; other directions stay put. */
+function swipeToDismiss(position: keyof typeof POSITION_CLASS, dismiss: () => void) {
+  const axis = position.endsWith("center") ? "y" : "x";
+  const edge = axis === "y" ? (position.startsWith("top") ? "top" : "bottom") : position.endsWith("left") ? "left" : "right";
+  const direction = edge === "top" || edge === "left" ? -1 : 1;
+
+  return {
+    drag: axis,
+    dragSnapToOrigin: true,
+    dragConstraints: { top: 0, right: 0, bottom: 0, left: 0 },
+    dragElastic: { top: 0, right: 0, bottom: 0, left: 0, [edge]: 1 },
+    onDragEnd: (_event: unknown, { offset, velocity }: PanInfo) => {
+      if (offset[axis] * direction > SWIPE_DISTANCE || velocity[axis] * direction > SWIPE_VELOCITY) dismiss();
+    },
+  } as const;
+}
 
 const POSITIONS = Object.keys(POSITION_CLASS) as Array<keyof typeof POSITION_CLASS>;
 
@@ -131,13 +152,14 @@ export default function ExToastProvider({ children }: ExToastProviderProps) {
               {/* STACK */}
 
               {stackItems.length > 0 && (
-                <div className="flex w-80 flex-col gap-2">
+                <div className={cn("flex flex-col gap-2", TOAST_WIDTH)}>
                   <AnimatePresence>
                     {stackItems.map((toast) => (
                       <motion.div
                         key={toast.id}
                         layout
-                        className="pointer-events-auto relative w-80"
+                        className="pointer-events-auto relative w-full touch-none"
+                        {...swipeToDismiss(position, () => remove(toast.id))}
                         initial={{
                           opacity: 0,
                           ...animation.initial,
@@ -166,7 +188,7 @@ export default function ExToastProvider({ children }: ExToastProviderProps) {
               {/* OVERLAP */}
 
               {overlapItems.length > 0 && (
-                <div className="relative h-0 w-80">
+                <div className={cn("relative h-0", TOAST_WIDTH)}>
                   <AnimatePresence>
                     {overlapItems.map((toast, index) => {
                       const stack = Math.min(index, 3);
@@ -176,7 +198,7 @@ export default function ExToastProvider({ children }: ExToastProviderProps) {
                           key={toast.id}
                           layout
                           className={cn(
-                            "pointer-events-auto absolute w-80",
+                            "pointer-events-auto absolute w-full touch-none",
 
                             isLeft && "left-0",
                             isRight && "right-0",
@@ -184,6 +206,7 @@ export default function ExToastProvider({ children }: ExToastProviderProps) {
 
                             isBottom ? "bottom-0" : "top-0",
                           )}
+                          {...(index === 0 && swipeToDismiss(position, () => remove(toast.id)))}
                           initial={{
                             opacity: 0,
                             scale: 0.9,

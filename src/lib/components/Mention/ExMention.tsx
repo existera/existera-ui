@@ -388,7 +388,7 @@ export default function ExMention({
           exit={reducedMotion ? undefined : { opacity: 0, y: -4, scale: 0.98 }}
           transition={{ duration: 0.16, ease: "easeOut" }}
           style={{ position: "fixed", top: position.top, left: position.left, width: position.width, zIndex: 9999 }}
-          className={cn("overflow-hidden rounded-lg border border-border bg-surface shadow-lg", className)}>
+          className={cn("overflow-hidden rounded-lg ex-glass border border-border bg-panel shadow-lg", className)}>
           <div id={popupId} role="listbox" aria-label="Mention suggestions" aria-busy={loading} className="ex-textarea-scroll max-h-64 overflow-y-auto scroll-smooth p-1 motion-reduce:scroll-auto">
             {loading ? (
               <div role="status" className="flex items-center justify-center gap-2 px-3 py-4 text-xs text-muted">

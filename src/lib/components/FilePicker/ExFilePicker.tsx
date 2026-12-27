@@ -66,7 +66,7 @@ export default function ExFilePicker({
 
       <div
         className={`
-          relative select-none
+          ex-glass-panel relative select-none
           w-full overflow-hidden rounded-md border border-dashed border-field-border
           bg-surface-2 p-4 transition-colors
           hover:border-primary hover:bg-primary/5

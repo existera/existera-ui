@@ -186,7 +186,7 @@ export default function ExCalendar({
     <section
       aria-label="Calendar"
       className={cn(
-        "ex-calendar flex min-h-0 min-w-0 flex-col overflow-hidden border border-border bg-surface shadow-sm",
+        "ex-calendar ex-glass-panel flex min-h-0 min-w-0 flex-col overflow-hidden border border-border bg-panel shadow-sm",
         RadiusSizeClass[size],
         className,
       )}
@@ -261,7 +261,7 @@ export default function ExCalendar({
       <div ref={scrollRef} className="ex-textarea-scroll isolate min-h-0 flex-1 overflow-auto overscroll-contain">
         {mode === "month" ? (
           <div className="flex min-h-full flex-col">
-            <div className="sticky top-0 z-20 shrink-0 grid grid-cols-7 border-b border-border bg-surface">
+            <div className="ex-glass-blur sticky top-0 z-20 shrink-0 grid grid-cols-7 border-b border-border bg-panel-thick">
               {days.slice(0, 7).map((day) => (
                 <div key={+day} className="py-3 text-center text-[10px] font-semibold uppercase tracking-wide text-muted">
                   {format(day, { weekday: "short" })}
@@ -327,9 +327,9 @@ export default function ExCalendar({
           </div>
         ) : (
           <div className={mode === "week" ? "ex-cal-timed" : "ex-cal-day"} style={mode === "week" ? { minWidth: weekWidth } : undefined}>
-            <div className="sticky top-0 z-40 bg-surface shadow-sm">
+            <div className="ex-glass-blur sticky top-0 z-40 bg-panel-thick shadow-sm">
               <div className="grid border-b border-border" style={{ gridTemplateColumns: `56px repeat(${days.length}, minmax(0, 1fr))` }}>
-                <div className="ex-cal-fixed-label sticky left-0 z-40 self-stretch content-start py-3 border-r border-border bg-surface pb-3 text-center text-[9px] text-muted">
+                <div className="ex-cal-fixed-label ex-glass-blur sticky left-0 z-40 self-stretch content-start py-3 border-r border-border bg-panel-thick pb-3 text-center text-[9px] text-muted">
                   DAY
                 </div>
                 {days.map((day) => (
@@ -350,7 +350,7 @@ export default function ExCalendar({
                 ))}
               </div>
               <div className="grid border-b border-border" style={{ gridTemplateColumns: `56px repeat(${days.length}, minmax(0, 1fr))` }}>
-                <span className="ex-cal-fixed-label sticky left-0 z-40 border-r border-border bg-surface py-3 text-center text-[9px] text-muted">
+                <span className="ex-cal-fixed-label ex-glass-blur sticky left-0 z-40 border-r border-border bg-panel-thick py-3 text-center text-[9px] text-muted">
                   All day /<br />
                   Multi-day
                 </span>
@@ -369,7 +369,7 @@ export default function ExCalendar({
               </div>
             </div>
             <div className="grid" style={{ gridTemplateColumns: `56px repeat(${days.length}, minmax(0, 1fr))` }}>
-              <div aria-hidden="true" className="sticky left-0 z-30 border-r border-border bg-surface">
+              <div aria-hidden="true" className="ex-glass-blur sticky left-0 z-30 border-r border-border bg-panel-thick">
                 {Array.from({ length: 24 }, (_, hour) => (
                   <div key={hour} style={{ height: sizes.hour }} className="pr-2 pt-1 text-right text-[9px] tabular-nums text-muted">
                     {String(hour).padStart(2, "0")}:00
