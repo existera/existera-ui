@@ -182,6 +182,7 @@ const ExSelect: CompoundSelect = (props) => {
         {clearable && selectedOption && !disabled && !readOnly && (
           <button
             type="button"
+            tabIndex={-1}
             onClick={handleClear}
             disabled={disabled}
             className="cursor-pointer pl-2 outline-none"

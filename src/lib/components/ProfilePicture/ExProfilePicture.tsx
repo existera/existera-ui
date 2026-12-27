@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { Eye, Pencil, User } from "lucide-react";
+import { Eye, Pencil, Save, User } from "lucide-react";
 import { AvatarColorClass, AvatarEffectClass, AvatarStatusClass } from "../Avatar/class/ExAvatarClass";
 import ExButton from "../Button/ExButton";
 import ExModal from "../Modal/ExModal";
@@ -215,7 +215,7 @@ export default function ExProfilePicture({
         />
       )}
       {error && !crop && (
-        <p role="alert" className="text-sm text-danger">
+        <p role="alert" className="text-xs text-danger">
           {error}
         </p>
       )}
@@ -252,7 +252,7 @@ export default function ExProfilePicture({
                   setEditingFromView(true);
                   inputRef.current?.click();
                 }}>
-                Edit photo
+                Edit
               </ExButton>
             </div>
           )}
@@ -425,16 +425,21 @@ export default function ExProfilePicture({
             </div>
           )}
           {error && (
-            <p role="alert" className="text-sm text-danger">
+            <p role="alert" className="text-xs text-danger">
               {error}
             </p>
           )}
           <div className="flex justify-end gap-2">
-            <ExButton type="button" variant="text" color="secondary" onClick={close}>
+            <ExButton type="button" variant="outline" color="secondary" onClick={close}>
               Cancel
             </ExButton>
-            <ExButton type="button" loading={saving} disabled={saving || disabled} onClick={save}>
-              Save photo
+            <ExButton
+              type="button"
+              leftIcon={<Save size={16} aria-hidden="true" />}
+              loading={saving}
+              disabled={saving || disabled}
+              onClick={save}>
+              Save
             </ExButton>
           </div>
         </div>

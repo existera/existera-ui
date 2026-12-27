@@ -171,6 +171,7 @@ const ExInput: CompoundInput = (props) => {
           <div className="flex items-center pl-2">
             <button
               type="button"
+              tabIndex={-1}
               onClick={handleClear}
               disabled={disabled}
               aria-label="Clear input"

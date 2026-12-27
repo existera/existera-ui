@@ -132,7 +132,7 @@ export default function ExToastProvider({ children }: ExToastProviderProps) {
 
               {stackItems.length > 0 && (
                 <div className="flex w-80 flex-col gap-2">
-                  <AnimatePresence initial={false}>
+                  <AnimatePresence>
                     {stackItems.map((toast) => (
                       <motion.div
                         key={toast.id}
@@ -167,7 +167,7 @@ export default function ExToastProvider({ children }: ExToastProviderProps) {
 
               {overlapItems.length > 0 && (
                 <div className="relative h-0 w-80">
-                  <AnimatePresence initial={false}>
+                  <AnimatePresence>
                     {overlapItems.map((toast, index) => {
                       const stack = Math.min(index, 3);
 
