@@ -41,6 +41,7 @@ export type { ExDatePickerProps } from "./components/DatePicker/props/ExDatePick
 export { default as ExDateRange } from "./components/DateRange/ExDateRange";
 export { default as ExDropdown } from "./components/Dropdown/ExDropdown";
 export { default as ExExplorerItem } from "./components/ExplorerItem/ExExplorerItem";
+export type { ExExplorerItemSize, ExExplorerMenuItem } from "./components/ExplorerItem/types/ExExplorerItemType";
 export { default as ExFlyout } from "./components/Flyout/ExFlyout";
 export { default as ExFilePicker } from "./components/FilePicker/ExFilePicker";
 export type { ExSelectedFile } from "./components/FilePicker/props/ExFilePickerProps";

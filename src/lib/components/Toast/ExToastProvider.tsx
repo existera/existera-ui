@@ -134,23 +134,12 @@ export default function ExToastProvider({ children }: ExToastProviderProps) {
 
           const animation = POSITION_ANIMATION[position];
 
-          /*
-           * Pisahkan toast berdasarkan layout.
-           *
-           * Toast dengan layout stack akan
-           * menggunakan normal flow.
-           *
-           * Toast dengan layout overlap akan
-           * menggunakan absolute positioning.
-           */
           const stackItems = items.filter((item) => item.layout !== "overlap");
 
           const overlapItems = items.filter((item) => item.layout === "overlap");
 
           return (
             <div key={position} className={cn("pointer-events-none fixed z-9999", POSITION_CLASS[position])}>
-              {/* STACK */}
-
               {stackItems.length > 0 && (
                 <div className={cn("flex flex-col gap-2", TOAST_WIDTH)}>
                   <AnimatePresence>
@@ -184,8 +173,6 @@ export default function ExToastProvider({ children }: ExToastProviderProps) {
                   </AnimatePresence>
                 </div>
               )}
-
-              {/* OVERLAP */}
 
               {overlapItems.length > 0 && (
                 <div className={cn("relative h-0", TOAST_WIDTH)}>

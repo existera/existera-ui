@@ -77,12 +77,14 @@ export function FileIcon({
   type,
   url,
   file,
+  size,
   className,
 }: {
   name: string;
   type: string;
   url?: string;
   file?: File;
+  size?: number;
   className?: string;
 }) {
   const detected = useMemo(
@@ -115,7 +117,7 @@ export function FileIcon({
           )}
         </>
       ) : (
-        <ExFileIcon hexColor={fileColorMap[detected]} aria-hidden="true">
+        <ExFileIcon size={size} hexColor={fileColorMap[detected]} aria-hidden="true">
           {getIcon(detected)}
         </ExFileIcon>
       )}

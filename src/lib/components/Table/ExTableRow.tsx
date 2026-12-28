@@ -50,7 +50,6 @@ export default function ExTableRow({
     <Fragment>
       <tr
         role="row"
-        aria-expanded={expandable ? open : undefined}
         className={cn(
           "border-b border-border",
           !isHeaderRow && expandable && "cursor-pointer transition-colors",
@@ -79,7 +78,12 @@ export default function ExTableRow({
             key: index,
             children: (
               <div className="flex items-center gap-2">
-                <motion.div
+                <motion.button
+                  type="button"
+                  aria-expanded={open}
+                  aria-label={open ? "Hide details" : "Show details"}
+                  // The click goes on to the row, which toggles the details.
+                  className="-m-1.5 shrink-0 cursor-pointer rounded-xs p-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                   animate={{
                     rotate: open ? 90 : 0,
                   }}
@@ -88,8 +92,8 @@ export default function ExTableRow({
                     ease: "easeInOut",
                   }}
                 >
-                  <ChevronRight size={12} />
-                </motion.div>
+                  <ChevronRight size={12} aria-hidden="true" />
+                </motion.button>
 
                 {cell.props.children}
               </div>

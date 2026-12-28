@@ -18,6 +18,7 @@ export default function TablePage() {
     { name: "Footer", link: "#footer" },
     { name: "Sort", link: "#sort" },
     { name: "Expandable", link: "#expandable" },
+    { name: "Cell styles", link: "#cell-styles" },
   ];
 
   const employees = [
@@ -633,6 +634,19 @@ export default function TablePage() {
             ))}
           </div>
           <ExCodeBlock language="tsx">{'<ExTable variant="transparent">\n  {/* Header, rows, and footer */}\n</ExTable>'}</ExCodeBlock>
+        </section>
+        <section id="cell-styles" className="section-anchor mt-8">
+          <h2 className="mb-4 text-xl font-semibold">Cell styles</h2>
+          <p className="mb-4 text-sm text-muted">Cells and headers take a <code>className</code>: center them, cut off long text, or leave a column out on phones.</p>
+          <ExTable variant="transparent" aria-label="Files">
+            <ExTableRow><ExTableHeader>Name</ExTableHeader><ExTableHeader className="max-sm:hidden">Uploaded</ExTableHeader><ExTableHeader textAlign="right">Size</ExTableHeader></ExTableRow>
+            <ExTableRow>
+              <ExTableCell className="w-full max-w-0 truncate align-middle">A file with a very long name that would otherwise push the other columns out of view, final version 2026.pdf</ExTableCell>
+              <ExTableCell className="whitespace-nowrap align-middle max-sm:hidden">21 Sept 2026</ExTableCell>
+              <ExTableCell textAlign="right" className="whitespace-nowrap align-middle">24 KB</ExTableCell>
+            </ExTableRow>
+          </ExTable>
+          <ExCodeBlock language="tsx">{'<ExTableCell className="w-full max-w-0 truncate align-middle">{name}</ExTableCell>\n<ExTableCell className="max-sm:hidden">{date}</ExTableCell>'}</ExCodeBlock>
         </section>
     </PageContent>
   );

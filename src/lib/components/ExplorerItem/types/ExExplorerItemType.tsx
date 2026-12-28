@@ -1,3 +1,16 @@
+import type { ReactNode } from "react";
+
+export type ExExplorerItemSize = "xs" | "sm" | "md" | "lg";
+
+export type ExExplorerMenuItem = {
+  label: string;
+  icon?: ReactNode;
+  color?: "secondary" | "danger";
+  /** Draws a line above this entry. */
+  separator?: boolean;
+  onSelect: () => void;
+};
+
 export type MenuState = {
   open: boolean;
   x: number;

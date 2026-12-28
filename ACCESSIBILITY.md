@@ -6,9 +6,9 @@ every component combination or of an application built with the library.
 
 ## Visual and contrast modes
 
-The default theme preserves the approved brand colors, subtle unfocused field
-borders, and hover-only link underlines. Some of these defaults do not meet AA
-contrast thresholds. Keyboard, ARIA, labels, error relationships, and focus traps
+Text in the default theme meets the AA contrast ratio of 4.5:1 on the library's own
+surfaces, soft tints, and solid fills. Its unfocused field borders and hover-only
+link underlines stay subtle and do not meet AA by themselves. Keyboard, ARIA, labels, error relationships, and focus traps
 remain enabled in both modes.
 
 Enable the audited contrast palette on the root element:
@@ -18,9 +18,9 @@ Enable the audited contrast palette on the root element:
 ```
 
 Use `data-theme="dark"` for dark mode. Remove `data-contrast` to restore the
-standard appearance. Strict axe/color assertions below apply to `data-contrast="more"`;
-keyboard-only scenarios also exercise the default palette. Do not claim AA color
-conformance for the restored default palette or for arbitrary theme overrides.
+standard appearance. Strict axe assertions below apply to `data-contrast="more"`;
+the default palette is checked for text contrast and keyboard use. Do not claim AA
+conformance for the default field borders or for arbitrary theme overrides.
 
 `data-material="glass"` is ignored while `data-contrast="more"` is set, and panels turn
 solid when the system asks for reduced transparency. Contrast on glass depends on the
@@ -29,7 +29,7 @@ content behind it, so check it against your own background.
 ## Automated checks
 
 Audit date: 4 November 2026. Browser: Chromium on Windows. The final suite has
-45 scenarios covering the audited palette and default keyboard behavior. Actual screen
+47 scenarios covering the audited palette and default keyboard behavior. Actual screen
 reader testing is tracked separately below; axe incomplete results require review.
 
 In a repository checkout, run `npm ci`, `npm run test:a11y:install`, and `npm run test:a11y`.
@@ -73,7 +73,8 @@ checks and retains the reports as build artifacts.
   their visible heading using the component's heading-ID property.
 - Date ranges and time controls have multiple inputs. Give the control an
   `aria-label`; each part receives a distinct start/end or hour/minute name.
-- Solid component fills use `--color-*-solid` with white text. Accent text and
+- Solid component fills use `--color-*-solid` under `--color-*-foreground`: white, or
+  dark on the amber of `warning`. Accent text and
   indicator colors use `--color-*`. If overriding themes, recheck contrast for
   all backgrounds, interaction states, and small text.
 - Keep focus indicators visible and allow space around interactive targets.

@@ -14,12 +14,20 @@ function visibleItems(root: HTMLUListElement) {
 export default function ExTreeView({
   size = "md",
   children,
+  selected: controlledSelected,
+  defaultSelected,
+  onSelectedChange,
   "aria-label": label = "Tree view",
   "aria-labelledby": labelledBy,
 }: ExTreeViewProps) {
   const rootRef = useRef<HTMLUListElement>(null);
   const searchRef = useRef({ text: "", time: 0 });
-  const [selected, select] = useState<string | null>(null);
+  const [ownSelected, setOwnSelected] = useState<string | null>(defaultSelected ?? null);
+  const selected = controlledSelected === undefined ? ownSelected : controlledSelected;
+  const select = (id: string) => {
+    setOwnSelected(id);
+    if (id !== selected) onSelectedChange?.(id);
+  };
 
   useEffect(() => {
     const root = rootRef.current;

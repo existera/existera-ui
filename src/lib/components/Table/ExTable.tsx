@@ -12,6 +12,7 @@ export default function ExTable({
   variant = "default",
   expandMode = "single",
   children,
+  "aria-label": label = "Data table",
 }: ExTableProps) {
   const items = Children.toArray(children).filter(isValidElement);
   const headerRow = items[0];
@@ -57,7 +58,7 @@ export default function ExTable({
         <table
           className={cn(TableSizeClass[size], "w-full table-auto", variant !== "transparent" && "ex-glass-panel")}
           role="table"
-          aria-label="Data table"
+          aria-label={label}
         >
           {headerRow && (
             <thead role="rowgroup">

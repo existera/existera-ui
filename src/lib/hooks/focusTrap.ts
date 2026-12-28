@@ -102,7 +102,9 @@ export function activateFocusTrap(
   document.addEventListener("keydown", onKeyDown);
   document.addEventListener("focusin", onFocus);
   const observer = new document.defaultView!.MutationObserver(() => {
-    if (isTop() && !containsFocus(document.activeElement)) focus();
+    const active = document.activeElement;
+    // A control that was just disabled still holds the focus; the browser drops it, without an event, a frame later.
+    if (isTop() && (!containsFocus(active) || active?.matches(":disabled"))) focus();
   });
   observer.observe(container, {
     subtree: true,

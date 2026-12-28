@@ -1,9 +1,16 @@
 "use client";
 import { useEffect, useRef, useState, useCallback, useId, type ReactNode } from "react";
+import type { Size } from "../../types/Types";
 import { ExDropdownCtx, type ExDropdownAlign } from "./ExDropdownProps.js";
 
-type Props = { children: ReactNode; defaultAlign?: ExDropdownAlign; disabled?: boolean };
-export default function ExDropdownRoot({ children, defaultAlign = "left", disabled = false }: Props) {
+type Props = {
+  children: ReactNode;
+  defaultAlign?: ExDropdownAlign;
+  disabled?: boolean;
+  /** The size of the items; "xs" matches the right-click menus of ExExplorerItem and ExTreeView. */
+  size?: Size;
+};
+export default function ExDropdownRoot({ children, defaultAlign = "left", disabled = false, size = "md" }: Props) {
   const baseId = useId();
   const [menuId, setMenuId] = useState(baseId + "-menu");
   const [triggerId, setTriggerId] = useState(baseId + "-trigger");
@@ -68,7 +75,7 @@ export default function ExDropdownRoot({ children, defaultAlign = "left", disabl
     document.addEventListener("focusin", outside);
     return () => { document.removeEventListener("mousedown", outside); document.removeEventListener("focusin", outside); };
   }, [open]);
-  return <ExDropdownCtx.Provider value={{ open: open && !disabled, setOpen, toggle, close, disabled, align, setAlign,
+  return <ExDropdownCtx.Provider value={{ size, open: open && !disabled, setOpen, toggle, close, disabled, align, setAlign,
     menuId, triggerId, setMenuId, setTriggerId, arrowKeyNavigation, setArrowKeyNavigation,
     triggerRef, contentRef, setContentRef, registerMenuItem, unregisterMenuItem, menuItemsRef, handleTriggerKeyDown, handleContentKeyDown }}>{children}</ExDropdownCtx.Provider>;
 }

@@ -13,9 +13,6 @@ function sampleEvents(): ExCalendarEvent[] {
   const date = (day: number, hour = 0, minute = 0) => new Date(year, month, day, hour, minute);
 
   const events: ExCalendarEvent[] = [
-    // ========================================
-    // TEAM MEETINGS
-    // ========================================
     {
       id: "team-sync",
       title: "Weekly team sync",
@@ -62,9 +59,6 @@ function sampleEvents(): ExCalendarEvent[] {
       description: "Discuss achievements and improvements.",
     },
 
-    // ========================================
-    // DEVELOPMENT & FOCUS TIME
-    // ========================================
     {
       id: "development",
       title: "Development session",
@@ -101,9 +95,6 @@ function sampleEvents(): ExCalendarEvent[] {
       description: "Test new features before release.",
     },
 
-    // ========================================
-    // CLIENT & BUSINESS
-    // ========================================
     {
       id: "client-call",
       title: "Client meeting",
@@ -132,9 +123,6 @@ function sampleEvents(): ExCalendarEvent[] {
       description: "Discuss project updates and next steps.",
     },
 
-    // ========================================
-    // ALL-DAY EVENTS & DEADLINES
-    // ========================================
     {
       id: "submission-deadline",
       title: "Project deadline",
@@ -154,9 +142,6 @@ function sampleEvents(): ExCalendarEvent[] {
       description: "Scheduled production release.",
     },
 
-    // ========================================
-    // MULTI-DAY EVENTS
-    // ========================================
     {
       id: "team-workshop",
       title: "Team workshop",
@@ -201,7 +186,6 @@ export default function CalendarPage() {
   return (
     <PageContent section={sections}>
       <div className="flex min-w-0 flex-col gap-10 text-foreground">
-        {/* PAGE HEADER */}
         <header className="space-y-3">
           <div className="space-y-2">
             <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">Components / Data Display</p>
@@ -212,7 +196,6 @@ export default function CalendarPage() {
           </p>
         </header>
 
-        {/* CALENDAR DEMO */}
         <section id="calendar" className="section-anchor flex min-w-0 flex-col gap-4">
           <div className="space-y-1">
             <h2 className="text-lg font-semibold tracking-tight">Overview</h2>
@@ -228,7 +211,6 @@ export default function CalendarPage() {
           <p className="text-xs text-muted">Showing {events.length} sample events for the current month.</p>
         </section>
 
-        {/* SELECTED EVENT */}
         <section className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5">
           <div className="space-y-1">
             <h2 className="text-sm font-semibold">Selected event</h2>
@@ -243,7 +225,6 @@ export default function CalendarPage() {
           </pre>
         </section>
 
-        {/* INTEGRATION */}
         <section id="integration" className="section-anchor flex flex-col gap-4">
           <div className="space-y-2">
             <h2 className="text-lg font-semibold tracking-tight">Integration</h2>

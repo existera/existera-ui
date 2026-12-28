@@ -57,7 +57,7 @@ export default function SwitchPage() {
           </div>
 
           <ExCanvas>
-            <ExSwitch />
+            <ExSwitch aria-label="Notifications" />
           </ExCanvas>
 
           <ExCodeBlock language="tsx">{`<ExSwitch />`}</ExCodeBlock>
@@ -72,7 +72,7 @@ export default function SwitchPage() {
           </div>
 
           <ExCanvas>
-            <ExSwitch checked={checked} onCheckedChange={setChecked} />
+            <ExSwitch aria-label="Notifications" checked={checked} onCheckedChange={setChecked} />
           </ExCanvas>
 
           <ExCodeBlock language="tsx">
@@ -94,7 +94,7 @@ export default function SwitchPage() {
           </div>
 
           <ExCanvas>
-            <ExSwitch defaultChecked />
+            <ExSwitch aria-label="Notifications" defaultChecked />
           </ExCanvas>
 
           <ExCodeBlock language="tsx">
@@ -112,19 +112,19 @@ export default function SwitchPage() {
 
           <ExCanvas>
             <div className="flex items-center gap-6">
-              <ExSwitch size="xs" defaultChecked />
-              <ExSwitch size="sm" defaultChecked />
-              <ExSwitch size="md" defaultChecked />
-              <ExSwitch size="lg" defaultChecked />
+              <ExSwitch aria-label="Notifications" size="xs" defaultChecked />
+              <ExSwitch aria-label="Notifications" size="sm" defaultChecked />
+              <ExSwitch aria-label="Notifications" size="md" defaultChecked />
+              <ExSwitch aria-label="Notifications" size="lg" defaultChecked />
             </div>
           </ExCanvas>
 
           <ExCodeBlock language="tsx">
             {`<>
-  <ExSwitch size="xs" />
-  <ExSwitch size="sm" />
-  <ExSwitch size="md" />
-  <ExSwitch size="lg" />
+  <ExSwitch aria-label="Notifications" size="xs" />
+  <ExSwitch aria-label="Notifications" size="sm" />
+  <ExSwitch aria-label="Notifications" size="md" />
+  <ExSwitch aria-label="Notifications" size="lg" />
 </>`}
           </ExCodeBlock>
         </section>
@@ -139,15 +139,15 @@ export default function SwitchPage() {
 
           <ExCanvas>
             <div className="flex items-center gap-6">
-              <ExSwitch disabled />
-              <ExSwitch defaultChecked disabled />
+              <ExSwitch aria-label="Notifications" disabled />
+              <ExSwitch aria-label="Notifications" defaultChecked disabled />
             </div>
           </ExCanvas>
 
           <ExCodeBlock language="tsx">
             {`<>
-  <ExSwitch disabled />
-  <ExSwitch defaultChecked disabled />
+  <ExSwitch aria-label="Notifications" disabled />
+  <ExSwitch aria-label="Notifications" defaultChecked disabled />
 </>`}
           </ExCodeBlock>
         </section>

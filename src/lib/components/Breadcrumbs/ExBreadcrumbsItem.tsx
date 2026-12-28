@@ -50,16 +50,16 @@ export default function ExBreadcrumbsItem({
     }
   };
   const content = (
-    <span className="inline-flex items-center gap-1">
+    <span className="inline-flex min-w-0 items-center gap-1">
       {icon && <span className="shrink-0 [&>svg]:size-4">{icon}</span>}
-      <span>{children}</span>
+      <span className="min-w-0 overflow-hidden text-ellipsis">{children}</span>
     </span>
   );
   if (active) {
     return (
       <span
         aria-current="page"
-        className={cn("inline-flex items-center", colorClass, className)}
+        className={cn("inline-flex min-w-0 items-center", colorClass, className)}
       >
         {content}
       </span>
@@ -72,7 +72,7 @@ export default function ExBreadcrumbsItem({
       to={to}
       onClick={handleClick}
       className={cn(
-        "inline-flex items-center cursor-pointer",
+        "inline-flex min-w-0 items-center cursor-pointer",
         colorClass,
         className,
       )}

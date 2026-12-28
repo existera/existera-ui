@@ -130,7 +130,6 @@ const ExRadio = forwardRef<HTMLInputElement, ExRadioProps>(
           styles.gap,
           disabled ? "cursor-not-allowed opacity-55" : "cursor-pointer",
         )}>
-        {/* Radio control */}
         <span className={clsx("relative flex shrink-0 items-center justify-center", styles.box)}>
           <input
             {...nativeProps}
@@ -183,7 +182,6 @@ const ExRadio = forwardRef<HTMLInputElement, ExRadioProps>(
           </motion.span>
         </span>
 
-        {/* Content */}
         {(label || description || error) && (
           <span className="min-w-0 flex-1">
             {label && (

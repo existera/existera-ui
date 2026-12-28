@@ -11,6 +11,11 @@
   scroll-margin-top: 96px;
 }
 
+/* Wide examples scroll inside their own box instead of widening the page. */
+.section-anchor.grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .animated-lines {
   position: absolute;
   inset: -100%;

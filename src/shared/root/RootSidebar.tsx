@@ -42,7 +42,6 @@ export default function RootSidebar({ isOpen, onClosed }: RootSidebarProps) {
             </ExButton>
           </div>
           <div className="mt-10 flex flex-col justify-end gap-10">
-            {/* Menu */}
             <div className="grid gap-2 justify-items-end">
               <span className="text-muted text-sm font-medium">Menu</span>
               <div className="grid gap-1 justify-items-end">
@@ -70,7 +69,6 @@ export default function RootSidebar({ isOpen, onClosed }: RootSidebarProps) {
               </div>
             </div>
 
-            {/* Getting Started */}
             <div className="grid gap-2 justify-items-end">
               <span className="text-muted text-sm font-medium">
                 Getting Started
@@ -107,7 +105,6 @@ export default function RootSidebar({ isOpen, onClosed }: RootSidebarProps) {
               </div>
             </div>
 
-            {/* Components */}
             <div className="grid gap-2 justify-items-end">
               <span className="text-muted text-sm font-medium">Components</span>
               <div className="grid gap-1 justify-items-end">

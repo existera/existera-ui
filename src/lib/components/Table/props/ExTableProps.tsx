@@ -6,6 +6,7 @@ export interface ExTableProps {
   variant?: TableVariant;
   expandMode?: "single" | "multiple";
   children?: ReactNode;
+  "aria-label"?: string;
 }
 
 export interface ExTableContextValue {

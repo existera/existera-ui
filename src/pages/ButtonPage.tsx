@@ -322,7 +322,7 @@ export default function ButtonPage() {
           <ExCanvas>
             <div className="flex gap-5">
               <ExButton leftIcon={<Sparkles size={13} />}>Button</ExButton>
-              <ExButton iconOnly>
+              <ExButton iconOnly aria-label="Refresh">
                 <RefreshCcw size={13} />
               </ExButton>
               <ExButton rightIcon={<Sparkles size={13} />}>Button</ExButton>
@@ -333,7 +333,7 @@ export default function ButtonPage() {
   Button
 </ExButton>
 
-<ExButton iconOnly>
+<ExButton iconOnly aria-label="Refresh">
   <RefreshCcw size={13}/>
 </ExButton>
 

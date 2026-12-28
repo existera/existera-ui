@@ -84,7 +84,7 @@ export default function ExCodeBlock({
         )}
       >
         {isMounted ? (
-          <Suspense fallback={<pre className="m-0 overflow-x-auto" style={{ padding: sizeClass.padding, fontSize: sizeClass.fontSize }}><code>{code}</code></pre>}>
+          <Suspense fallback={<pre tabIndex={0} className="m-0 overflow-x-auto" style={{ padding: sizeClass.padding, fontSize: sizeClass.fontSize }}><code>{code}</code></pre>}>
             <SyntaxHighlighter
               language={language}
               theme={theme}
@@ -96,7 +96,7 @@ export default function ExCodeBlock({
             </SyntaxHighlighter>
           </Suspense>
         ) : (
-          <pre className="m-0 overflow-x-auto" style={{ padding: sizeClass.padding, fontSize: sizeClass.fontSize }}><code>{code}</code></pre>
+          <pre tabIndex={0} className="m-0 overflow-x-auto" style={{ padding: sizeClass.padding, fontSize: sizeClass.fontSize }}><code>{code}</code></pre>
         )}
       </div>
 

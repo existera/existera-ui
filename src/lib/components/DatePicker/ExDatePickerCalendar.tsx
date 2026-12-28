@@ -417,7 +417,7 @@ export default function ExDatePickerCalendar({
                   disabled={disabled}
                   onClick={() => { if (!disabled) onSelect?.(formatDate(value)); }}
                   className={`flex h-7 w-7 items-center justify-center rounded-full text-center text-xs transition
-          ${current ? "" : "text-muted opacity-40"}
+          ${current || isSelected || isToday ? "" : "text-muted"}
           ${disabled ? "cursor-not-allowed opacity-35" : "cursor-pointer"}
           ${
             !disabled &&

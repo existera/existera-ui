@@ -30,7 +30,6 @@ export default function MusicPlayerPage() {
   return (
     <PageContent section={section}>
       <div className="flex flex-col gap-15">
-        {/* INTRO */}
         <section id="intro" className="grid gap-3 section-anchor">
           <h2 className="text-3xl font-semibold">Music Player</h2>
 
@@ -46,7 +45,6 @@ export default function MusicPlayerPage() {
           </p>
         </section>
 
-        {/* FEATURES */}
         <section id="features" className="grid gap-3 section-anchor">
           <h2 className="text-2xl font-semibold">Features</h2>
 
@@ -62,7 +60,6 @@ export default function MusicPlayerPage() {
           </ul>
         </section>
 
-        {/* BASIC USAGE */}
         <section id="basic-usage" className="grid gap-5 section-anchor">
           <div>
             <h2 className="text-2xl font-semibold">Basic Usage</h2>

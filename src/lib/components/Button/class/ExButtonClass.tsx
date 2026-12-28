@@ -20,11 +20,11 @@ export const ButtonPaddingClass: Record<ButtonSize, string> = {
 };
 
 export const ButtonCounterColorClass: Record<ButtonColor, { solid: string; other: string }> = {
-  primary: { solid: "bg-primary-foreground text-primary", other: "bg-primary text-primary-foreground" },
-  secondary: { solid: "bg-secondary-foreground text-secondary", other: "bg-secondary text-secondary-foreground" },
-  success: { solid: "bg-success-foreground text-success", other: "bg-success text-success-foreground" },
-  warning: { solid: "bg-warning-foreground text-warning", other: "bg-warning text-warning-foreground" },
-  danger: { solid: "bg-danger-foreground text-danger", other: "bg-danger text-danger-foreground" },
+  primary: { solid: "bg-primary-foreground text-primary-solid", other: "bg-primary-solid text-primary-foreground" },
+  secondary: { solid: "bg-secondary-foreground text-secondary-solid", other: "bg-secondary-solid text-secondary-foreground" },
+  success: { solid: "bg-success-foreground text-success-solid", other: "bg-success-solid text-success-foreground" },
+  warning: { solid: "bg-warning-foreground text-warning-solid", other: "bg-warning-solid text-warning-foreground" },
+  danger: { solid: "bg-danger-foreground text-danger-solid", other: "bg-danger-solid text-danger-foreground" },
 };
 
 export const ButtonCounterSizeClass: Record<ButtonSize, string> = {
@@ -78,7 +78,7 @@ export const ButtonColorTokens: Record<
     softBg: "bg-primary-soft",
     softText: "text-primary",
     border: "border-primary",
-    hoverSoft: "hover:bg-primary/25 active:bg-primary/30 dark:hover:bg-primary/25 dark:active:bg-primary/30",
+    hoverSoft: "hover:bg-primary/15 active:bg-primary/20 dark:hover:bg-primary/25 dark:active:bg-primary/30",
     hoverSolid: "hover:opacity-90 active:opacity-80",
   },
 
@@ -88,7 +88,7 @@ export const ButtonColorTokens: Record<
     softBg: "bg-secondary-soft",
     softText: "",
     border: "border-secondary/70",
-    hoverSoft: "hover:bg-secondary/25 active:bg-secondary/30 dark:hover:bg-secondary/25 dark:active:bg-secondary/30",
+    hoverSoft: "hover:bg-secondary/15 active:bg-secondary/20 dark:hover:bg-secondary/25 dark:active:bg-secondary/30",
     hoverSolid: "hover:opacity-90 active:opacity-80",
   },
 
@@ -98,7 +98,7 @@ export const ButtonColorTokens: Record<
     softBg: "bg-success-soft",
     softText: "text-success",
     border: "border-success",
-    hoverSoft: "hover:bg-success/25 active:bg-success/30 dark:hover:bg-success/25 dark:active:bg-success/30",
+    hoverSoft: "hover:bg-success/15 active:bg-success/20 dark:hover:bg-success/25 dark:active:bg-success/30",
     hoverSolid: "hover:opacity-90 active:opacity-80",
   },
 
@@ -108,7 +108,7 @@ export const ButtonColorTokens: Record<
     softBg: "bg-warning-soft",
     softText: "text-warning",
     border: "border-warning",
-    hoverSoft: "hover:bg-warning/25 active:bg-warning/30 dark:hover:bg-warning/25 dark:active:bg-warning/30",
+    hoverSoft: "hover:bg-warning/15 active:bg-warning/20 dark:hover:bg-warning/25 dark:active:bg-warning/30",
     hoverSolid: "hover:opacity-90 active:opacity-80",
   },
 
@@ -118,7 +118,7 @@ export const ButtonColorTokens: Record<
     softBg: "bg-danger-soft",
     softText: "text-danger",
     border: "border-danger",
-    hoverSoft: "hover:bg-danger/25 active:bg-danger/30 dark:hover:bg-danger/25 dark:active:bg-danger/30",
+    hoverSoft: "hover:bg-danger/15 active:bg-danger/20 dark:hover:bg-danger/25 dark:active:bg-danger/30",
     hoverSolid: "hover:opacity-90 active:opacity-80",
   },
 };

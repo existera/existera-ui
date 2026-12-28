@@ -10,12 +10,14 @@ export default function ExTableHeader({
   sortDirection,
   onSort,
   textAlign = "left",
+  className,
   children,
 }: {
   sortable?: boolean;
   sortDirection?: "asc" | "desc";
   onSort?: () => void;
   textAlign?: "left" | "right";
+  className?: string;
   children?: ReactNode;
 }) {
   const { variant } = useContext(ExTableContext);
@@ -33,14 +35,17 @@ export default function ExTableHeader({
         textAlign === "left" ? "text-left" : "text-right",
         "px-3 py-2 font-medium border-b border-border",
         variant === "transparent" ? "bg-transparent" : "bg-surface-2",
+        className,
       )}
       role="columnheader"
       aria-sort={
-        sortDirection
-          ? sortDirection === "asc"
+        !sortable
+          ? undefined
+          : sortDirection === "asc"
             ? "ascending"
-            : "descending"
-          : "none"
+            : sortDirection === "desc"
+              ? "descending"
+              : "none"
       }
     >
       {sortable ? (

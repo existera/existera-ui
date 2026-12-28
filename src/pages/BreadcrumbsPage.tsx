@@ -32,6 +32,10 @@ export default function BreadcrumbsPage() {
       name: "Icon",
       link: "#icon",
     },
+    {
+      name: "Long paths",
+      link: "#long-paths",
+    },
   ];
 
   return (
@@ -275,6 +279,32 @@ export default function BreadcrumbsPage() {
   <ExBreadcrumbsItem active icon={<Lock size={14} />}>
     Change Password
   </ExBreadcrumbsItem>
+</ExBreadcrumbs>`}
+          </ExCodeBlock>
+        </section>
+
+        <section id="long-paths" className="grid section-anchor">
+          <div className="mb-5">
+            <h3 className="text-2xl font-semibold">Long paths</h3>
+            <p className="text-muted text-md">
+              <code>maxItems</code> moves the items in the middle to a menu. With <code>wrap={"{false}"}</code> the path stays on one
+              line and only long names are cut off.
+            </p>
+          </div>
+          <ExCanvas>
+            <div className="w-full max-w-96 min-w-0">
+              <ExBreadcrumbs maxItems={3} wrap={false}>
+                <ExBreadcrumbsItem href="#long-paths">My files</ExBreadcrumbsItem>
+                <ExBreadcrumbsItem href="#intro">Projects</ExBreadcrumbsItem>
+                <ExBreadcrumbsItem href="#size">2026</ExBreadcrumbsItem>
+                <ExBreadcrumbsItem href="#color">A folder with a rather long name for a small space</ExBreadcrumbsItem>
+                <ExBreadcrumbsItem>Invoices</ExBreadcrumbsItem>
+              </ExBreadcrumbs>
+            </div>
+          </ExCanvas>
+          <ExCodeBlock language="tsx">
+            {`<ExBreadcrumbs maxItems={3} wrap={false}>
+  ...
 </ExBreadcrumbs>`}
           </ExCodeBlock>
         </section>

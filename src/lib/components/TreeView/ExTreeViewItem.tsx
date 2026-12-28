@@ -47,6 +47,7 @@ export default function ExTreeViewItem({
   icon,
   total,
   children,
+  defaultOpen = false,
   onClick,
   onEdit,
   onMove,
@@ -55,12 +56,19 @@ export default function ExTreeViewItem({
 }: ExTreeViewItemProps) {
   const generatedId = useId();
   const { size, selected, select } = useTreeView();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
   const branch = Children.toArray(children).length > 0;
   const label = ariaLabel?.trim() || name?.trim() || "Unnamed item";
   const totalId = `${generatedId}-total`;
   const itemId = id ?? generatedId;
-  const renderedIcon = icon ? (itemIcons.get(icon) ?? <File />) : null;
+  const iconName = typeof icon === "string" ? icon : null;
+  const renderedIcon = iconName ? (itemIcons.get(iconName) ?? <File />) : icon;
+  const actions = [
+    { name: "Edit", callback: onEdit, icon: <SquarePen size={12} aria-hidden="true" /> },
+    { name: "Move", callback: onMove, icon: <Move size={12} aria-hidden="true" /> },
+    { name: "Delete", callback: onDelete, icon: <Trash2 size={12} aria-hidden="true" /> },
+  ].filter((action) => action.callback);
+  const hasMenu = actions.length > 0;
   const menuId = `${generatedId}-menu`;
   const itemRef = useRef<HTMLLIElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
@@ -72,7 +80,7 @@ export default function ExTreeViewItem({
 
   const openMenu = (x: number, y: number) => {
     itemRef.current?.focus();
-    select(generatedId);
+    select(itemId);
     setMenu({ open: true, x, y });
   };
 
@@ -106,12 +114,6 @@ export default function ExTreeViewItem({
     };
   }, [menu.open, menu.x, menu.y, closeMenu]);
 
-  const actions = [
-    { name: "Edit", callback: onEdit, icon: <SquarePen size={12} aria-hidden="true" /> },
-    { name: "Move", callback: onMove, icon: <Move size={12} aria-hidden="true" /> },
-    { name: "Delete", callback: onDelete, icon: <Trash2 size={12} aria-hidden="true" /> },
-  ];
-
   return (
     <li
       ref={itemRef}
@@ -121,26 +123,28 @@ export default function ExTreeViewItem({
       aria-label={label}
       aria-describedby={total != null ? totalId : undefined}
       aria-expanded={branch ? open : undefined}
-      aria-selected={selected === generatedId}
-      aria-haspopup="menu"
+      aria-selected={selected === itemId}
+      aria-haspopup={hasMenu ? "menu" : undefined}
       aria-controls={menu.open ? menuId : undefined}
       className="min-w-0 list-none outline-none [&:focus-visible>div]:outline-2 [&:focus-visible>div]:outline-offset-2 [&:focus-visible>div]:outline-foreground"
       onClick={(event) => {
         event.stopPropagation();
         event.currentTarget.focus();
-        onClick?.({ id: itemId, name: name ?? null, icon: icon ?? null });
-        select(generatedId);
+        onClick?.({ id: itemId, name: name ?? null, icon: iconName });
+        select(itemId);
         if (branch) setOpen((value) => !value);
       }}
       onContextMenu={(event) => {
-        event.preventDefault();
         event.stopPropagation();
+        if (!hasMenu) return;
+        event.preventDefault();
         openMenu(event.clientX, event.clientY);
       }}
       onKeyDown={(event) => {
         if (event.target !== event.currentTarget || event.altKey || event.ctrlKey || event.metaKey) return;
         const item = event.currentTarget;
         if (event.key === "ContextMenu" || (event.shiftKey && event.key === "F10")) {
+          if (!hasMenu) return;
           event.preventDefault();
           event.stopPropagation();
           const bounds = item.firstElementChild?.getBoundingClientRect() ?? item.getBoundingClientRect();
@@ -166,7 +170,7 @@ export default function ExTreeViewItem({
           "flex min-w-0 cursor-pointer items-center hover:bg-surface-2",
           RadiusSizeClass[size],
           TreeViewSizeClass[size],
-          selected === generatedId && "bg-surface-3 font-semibold",
+          selected === itemId && "bg-primary/15 font-semibold hover:bg-primary/20 dark:bg-primary/35 dark:hover:bg-primary/40",
         )}>
         <span aria-hidden="true" className="flex size-4 shrink-0 items-center">
           {branch && <ChevronRight className={cn("size-4 transition-transform motion-reduce:transition-none", open && "rotate-90")} />}
@@ -248,7 +252,6 @@ export default function ExTreeViewItem({
                 type="button"
                 role="menuitem"
                 tabIndex={-1}
-                aria-disabled={!action.callback}
                 variant="text"
                 size="xs"
                 fit={false}
@@ -259,7 +262,7 @@ export default function ExTreeViewItem({
                 onClick={(event) => {
                   event.stopPropagation();
                   closeMenu();
-                  action.callback?.({ id: itemId, name: name ?? null, icon: icon ?? null });
+                  action.callback?.({ id: itemId, name: name ?? null, icon: iconName });
                 }}>
                 {action.name}
               </ExButton>

@@ -141,9 +141,8 @@ export default function ExStep({
                     <span
                       id={descriptionId}
                       className={cn(
-                        "mt-0.5 block break-words leading-relaxed text-muted transition-opacity duration-200",
+                        "mt-0.5 block break-words leading-relaxed text-muted",
                         sizes.description,
-                        !active && !error && "opacity-75",
                       )}>
                       {step.description}
                     </span>

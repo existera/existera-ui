@@ -187,7 +187,6 @@ console.log(files);`}
           </span>
         </section>
 
-        {/* CONTENT */}
         {myFile.length > 0 ? (
           <div className="flex flex-wrap gap-4">
             {myFile.map((item, index) => (
@@ -205,7 +204,7 @@ console.log(files);`}
           </div>
         ) : (
           <div className="flex justify-center">
-            <p className="text-lg mt-2 mb-6 text-muted/70">
+            <p className="text-lg mt-2 mb-6 text-muted">
               Drag files or folders anywhere into the browser to start
               uploading.
             </p>

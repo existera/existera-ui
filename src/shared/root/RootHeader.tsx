@@ -7,6 +7,7 @@ import ExBadge from "../../lib/components/Badge/ExBadge";
 import useExTheme from "../../lib/utils/useExTheme";
 import useExPalette from "../../lib/utils/useExPalette";
 import useExMaterial from "../../lib/utils/useExMaterial";
+import { version } from "../../../package.json";
 
 export default function RootHeader() {
   const { theme, setTheme } = useExTheme();
@@ -50,17 +51,11 @@ export default function RootHeader() {
       >
         <div className="flex items-center gap-10">
           <div
-            className="flex cursor-pointer items-center gap-1"
+            className="flex cursor-pointer items-center"
             onClick={() => navigate("/")}
           >
-            <img className="w-7 dark:hidden" src="/EXISTERA UI-logo.svg" alt="logo" />
-            <img
-              className="hidden w-7 dark:block"
-              src="/EXISTERA UI-logo-white.svg"
-              alt="logo"
-            />
-
-            <h1 className="text-lg font-semibold tracking-widest">Existera UI</h1>
+            <img className="h-6 dark:hidden" src="/existera-ui-light.svg" alt="Existera UI" />
+            <img className="hidden h-6 dark:block" src="/existera-ui-dark.svg" alt="Existera UI" />
           </div>
 
           <div className="hidden items-center gap-5 md:flex">
@@ -102,7 +97,7 @@ export default function RootHeader() {
         <div className="flex items-center gap-2">
           <div className="hidden md:block">
             <ExBadge variant="soft" color="secondary">
-              v1.0.0
+              v{version}
             </ExBadge>
           </div>
           <ExButton
