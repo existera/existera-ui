@@ -63,6 +63,9 @@ export default function SidebarDocumentation() {
           <ExLink navigate={navigate} to="/docs/components/button-group">
             Button Group
           </ExLink>
+          <ExLink navigate={navigate} to="/docs/components/context-menu">
+            Context Menu
+          </ExLink>
           <ExLink navigate={navigate} to="/docs/components/dropdown">
             Dropdown
           </ExLink>

@@ -564,7 +564,7 @@ export default function ExDateRangeCalendar({
                   }}
                   className={cn(
                     "flex h-7 w-7 items-center justify-center select-none rounded-full text-center text-xs transition",
-                    !current && "text-muted opacity-40",
+                    !current && "text-muted",
                     disabled
                       ? "cursor-not-allowed opacity-35"
                       : !isSelectedStart && !isSelectedEnd && !isToday

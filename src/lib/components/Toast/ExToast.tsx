@@ -13,7 +13,6 @@ const ICONS = {
   info: { Icon: Info, color: "text-primary" },
 } as const;
 
-/** Notification banner in the style of iOS: a colored icon, neutral text and no outline. */
 export default function ExToast({ toast, onClose }: ExToastProps) {
   const icon = ICONS[toast.type];
   const closesByItself = !!toast.duration && toast.duration > 0;
@@ -21,7 +20,7 @@ export default function ExToast({ toast, onClose }: ExToastProps) {
   return (
     <div
       className={cn(
-        "ex-glass group relative flex w-full items-center gap-2.5 rounded-[12px] bg-panel px-3.5 py-3",
+        "ex-glass group relative flex w-full items-center gap-2.5 rounded-xl bg-panel px-3.5 py-3",
         "shadow-[0_0_1px_rgba(0,0,0,0.12),0_10px_32px_rgba(0,0,0,0.12)]",
         "dark:shadow-[inset_0_0_0_0.5px_rgba(255,255,255,0.12),0_10px_32px_rgba(0,0,0,0.45)]",
       )}

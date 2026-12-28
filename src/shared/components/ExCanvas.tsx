@@ -45,7 +45,6 @@ export default function ExCanvas({ children }: PropsWithChildren) {
         group
       "
     >
-      {/* GRID */}
       <div
         aria-hidden="true"
         className="
@@ -60,7 +59,6 @@ export default function ExCanvas({ children }: PropsWithChildren) {
         style={dark ? GRID_STYLE_DARK : GRID_STYLE_LIGHT}
       />
 
-      {/* NOISE LAYER */}
       <div
         aria-hidden="true"
         className="
@@ -72,7 +70,6 @@ export default function ExCanvas({ children }: PropsWithChildren) {
         "
       />
 
-      {/* CONTENT */}
       <div className="relative flex flex-wrap items-center justify-center gap-0 w-full">
         {children}
       </div>

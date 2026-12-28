@@ -7,13 +7,13 @@
   --text-md: 1rem;
   --text-md--line-height: 1.5;
 
-  --radius-xs: 3px;
-  --radius-sm: 4px;
-  --radius-md: 5px;
+  --radius-xs: 4px;
+  --radius-sm: 5px;
+  --radius-md: 6px;
   --radius-lg: 7px;
-  --radius-xl: 9px;
-  --radius-2xl: 9px;
-  --radius-3xl: 9px;
+  --radius-xl: 8px;
+  --radius-2xl: 8px;
+  --radius-3xl: 8px;
   --radius: var(--radius-md);
   --radius-full: 9999px;
 
@@ -47,11 +47,12 @@
   --color-surface-4: #e4e8ed;
 
   --color-foreground: #0f172a;
-  --color-muted: #64748b;
+  --color-muted: #59687f;
 
   --color-border: #e2e8f0;
 
-  --color-field: #edf0f4;
+  --color-field: #f0f3f6;
+  --color-field-disabled: #dce1e8;
   --color-field-border: #cbd5e1;
   --color-field-hover: #94a3b8;
   --color-field-focus: var(--color-primary);
@@ -61,11 +62,12 @@
   --color-primary-solid: var(--color-primary);
   --color-secondary-solid: var(--color-secondary);
   --color-success-solid: var(--color-success);
-  --color-warning-solid: var(--color-warning);
+  /* Amber stays bright under dark text; as text itself it has to be deeper. */
+  --color-warning-solid: #d68a18;
   --color-danger-solid: var(--color-danger);
 
-  --color-primary: #3478f6;
-  --color-primary-hover: #2568e8;
+  --color-primary: #185cd8;
+  --color-primary-hover: #124db9;
   --color-primary-soft: #e8f1ff;
   --color-primary-foreground: #ffffff;
 
@@ -73,19 +75,19 @@
   --color-secondary-foreground: #ffffff;
   --color-secondary-soft: #e2e8f0;
 
-  --color-success: #25b17b;
+  --color-success: #03734d;
   --color-success-soft: #eaf9f2;
   --color-success-foreground: #ffffff;
 
-  --color-warning: #d68a18;
+  --color-warning: #8f5903;
   --color-warning-soft: #fff6de;
-  --color-warning-foreground: #ffffff;
+  --color-warning-foreground: #1c1403;
 
-  --color-danger: #e0345b;
+  --color-danger: #c20344;
   --color-danger-soft: #ffe9ee;
   --color-danger-foreground: #ffffff;
 
-  --color-ring: rgba(52, 120, 246, 0.35);
+  --color-ring: rgba(24, 92, 216, 0.35);
 }
 
 @theme inline {
@@ -106,37 +108,39 @@
   --color-border: rgba(255, 255, 255, 0.075);
 
   --color-field: #17171a;
+  --color-field-disabled: var(--color-surface-4);
   --color-field-border: #2e2e35;
   --color-field-hover: #71717a;
   --color-field-focus: var(--color-primary);
   --color-field-focus-danger: var(--color-danger);
   --color-field-focus-success: var(--color-success);
 
-  --color-primary-solid: var(--color-primary);
-  --color-secondary-solid: var(--color-secondary);
-  --color-success-solid: var(--color-success);
+  /* Deep enough for white text, while following a brand color that an app sets. */
+  --color-primary-solid: color-mix(in oklab, var(--color-primary) 80%, black);
+  --color-secondary-solid: #6a6a73;
+  --color-success-solid: color-mix(in oklab, var(--color-success) 78%, black);
   --color-warning-solid: var(--color-warning);
-  --color-danger-solid: var(--color-danger);
+  --color-danger-solid: color-mix(in oklab, var(--color-danger) 78%, black);
 
-  --color-primary: #5a96ff;
+  --color-primary: #5f99ff;
   --color-primary-hover: #77abff;
   --color-primary-soft: #13294d;
 
-  --color-secondary: #71717a;
+  --color-secondary: #a1a1aa;
   --color-secondary-foreground: #ffffff;
   --color-secondary-soft: #27272a;
 
-  --color-success: #21966b;
+  --color-success: #3fad80;
   --color-success-soft: #0d241d;
 
   --color-warning: #f8c24a;
   --color-warning-soft: #2a1c05;
   --color-warning-foreground: #1c1403;
 
-  --color-danger: #fb5c7b;
+  --color-danger: #fe6783;
   --color-danger-soft: #2b0d15;
 
-  --color-ring: rgba(90, 150, 255, 0.45);
+  --color-ring: rgba(95, 153, 255, 0.45);
 }
 
 /* Optional audited contrast palette. Set this alongside data-theme on <html>. */
@@ -150,7 +154,8 @@
   --color-foreground: #0f172a;
   --color-muted: #536176;
   --color-border: #e2e8f0;
-  --color-field: #edf0f4;
+  --color-field: #f0f3f6;
+  --color-field-disabled: #dce1e8;
   --color-field-border: #7d8798;
   --color-field-hover: #626e80;
   --color-field-focus: var(--color-primary);
@@ -171,6 +176,7 @@
   --color-success-soft: #eaf9f2;
   --color-warning: #80500e;
   --color-warning-soft: #fff6de;
+  --color-warning-foreground: #ffffff;
   --color-danger: #b32346;
   --color-danger-soft: #ffe9ee;
   --color-ring: #245bb5;
@@ -188,6 +194,7 @@
   --color-muted: #a1a1aa;
   --color-border: rgba(255, 255, 255, 0.075);
   --color-field: #17171a;
+  --color-field-disabled: var(--color-surface-4);
   --color-field-border: #72727d;
   --color-field-hover: #8b8b98;
   --color-field-focus: var(--color-primary);
@@ -230,11 +237,12 @@
   --color-surface-4: #e5e5e5;
 
   --color-foreground: #0a0a0a;
-  --color-muted: #737373;
+  --color-muted: #666666;
 
   --color-border: #e5e5e5;
 
-  --color-field: #ededed;
+  --color-field: #f1f1f1;
+  --color-field-disabled: #dddddd;
   --color-field-border: #d4d4d4;
   --color-field-hover: #a3a3a3;
   --color-field-focus: var(--color-primary);
@@ -270,19 +278,20 @@
   --color-border: rgba(255, 255, 255, 0.08);
 
   --color-field: #171717;
+  --color-field-disabled: var(--color-surface-4);
   --color-field-border: #2e2e2e;
   --color-field-hover: #737373;
   --color-field-focus: var(--color-primary);
 
   --color-primary-solid: var(--color-primary);
-  --color-secondary-solid: var(--color-secondary);
+  --color-secondary-solid: #6b6b6b;
 
   --color-primary: #fafafa;
   --color-primary-hover: #e5e5e5;
   --color-primary-soft: #262626;
   --color-primary-foreground: #0a0a0a;
 
-  --color-secondary: #737373;
+  --color-secondary: #a3a3a3;
   --color-secondary-foreground: #ffffff;
   --color-secondary-soft: #262626;
 

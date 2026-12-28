@@ -2,6 +2,8 @@
 
 import type { MouseEvent } from "react";
 import { cn } from "../../utils/Utils";
+import { dragMoveClass, useExDragMove } from "../../utils/useExDragMove";
+import { isScriptUrl, openUrl } from "../../utils/openUrl";
 import type { ExBreadcrumbsItemProps } from "./props/ExBreadcrumbsItemProps";
 
 export default function ExBreadcrumbsItem({
@@ -16,8 +18,11 @@ export default function ExBreadcrumbsItem({
   className,
   children,
   onClick,
+  onDropItems,
+  canDrop,
   ...props
 }: ExBreadcrumbsItemProps) {
+  const drag = useExDragMove({ onDropItems, canDrop });
   const finalHref = href || to || "#";
   const colorClass = active
     ? color === "default"
@@ -28,7 +33,7 @@ export default function ExBreadcrumbsItem({
     if (active) return;
     onClick?.(e);
     if (e.defaultPrevented) return;
-    if (navigate && to) {
+    if (navigate && to && !isScriptUrl(to)) {
       e.preventDefault();
       navigate(to);
       return;
@@ -36,12 +41,12 @@ export default function ExBreadcrumbsItem({
     switch (openMode) {
       case "tab":
         e.preventDefault();
-        window.open(finalHref, "_blank", "noopener,noreferrer");
+        openUrl(finalHref);
         break;
 
       case "window":
         e.preventDefault();
-        window.open(finalHref, "_blank", "popup=yes,width=1200,height=800");
+        openUrl(finalHref, "popup=yes,width=1200,height=800");
         break;
 
       case "self":
@@ -50,16 +55,16 @@ export default function ExBreadcrumbsItem({
     }
   };
   const content = (
-    <span className="inline-flex items-center gap-1">
+    <span className="inline-flex min-w-0 items-center gap-1">
       {icon && <span className="shrink-0 [&>svg]:size-4">{icon}</span>}
-      <span>{children}</span>
+      <span className="min-w-0 overflow-hidden text-ellipsis">{children}</span>
     </span>
   );
   if (active) {
     return (
       <span
         aria-current="page"
-        className={cn("inline-flex items-center", colorClass, className)}
+        className={cn("inline-flex min-w-0 items-center", colorClass, className)}
       >
         {content}
       </span>
@@ -72,10 +77,13 @@ export default function ExBreadcrumbsItem({
       to={to}
       onClick={handleClick}
       className={cn(
-        "inline-flex items-center cursor-pointer",
+        "inline-flex min-w-0 items-center cursor-pointer",
         colorClass,
+        drag.over && "rounded-sm",
+        dragMoveClass(drag),
         className,
       )}
+      {...drag.dragProps}
       {...props}
     >
       {content}

@@ -69,6 +69,8 @@ export default function Fixture() {
       <UI.ExStep steps={[{title:"Details"},{title:"Review"},{title:"Done"}]} activeStep={1} onStepChange={() => {}} />
       <UI.ExTimeline aria-label="Order history" items={[{id:"placed",title:"Order placed",time:"09:00"},{id:"shipped",title:"Order shipped",time:"10:00"}]} />
       <UI.ExTable><UI.ExTableRow><UI.ExTableHeader sortable onSort={() => {}}>Employee</UI.ExTableHeader><UI.ExTableHeader>Department</UI.ExTableHeader></UI.ExTableRow><UI.ExTableRow><UI.ExTableCell>Alex</UI.ExTableCell><UI.ExTableCell>Design</UI.ExTableCell></UI.ExTableRow></UI.ExTable>
+      <SelectableFiles />
+      <MovableFiles />
       <UI.ExCodeBlock language="tsx" title="Example">{"const name = 'Alex';"}</UI.ExCodeBlock>
       <label htmlFor="mention">Comment</label><UI.ExInput id="mention" placeholder="Mention a teammate with @" />
       <UI.ExMention users={[{id:"alex",username:"alex",name:"Alex Smith"},{id:"sam",username:"sam",name:"Sam Jones"}]} />
@@ -76,6 +78,7 @@ export default function Fixture() {
       <UI.ExKanban aria-label="Work board" columns={columns} onChange={next => setColumns(next)} />
       <UI.ExWidgetContainer editable responsive={false} columns={4} rows={4} defaultLayout={[{id:"summary",row:0,col:0,rowSpan:2,colSpan:2}]} style={{maxWidth:400}}><UI.ExWidgetCard widgetId="summary" aria-label="Summary widget"><p>Summary</p></UI.ExWidgetCard></UI.ExWidgetContainer>
       <UI.ExExplorerItem id="folder" name="Documents" type="folder" onClick={()=>{}} />
+      <UI.ExExplorerItem id="picked" name="Picked" type="folder" selected onClick={()=>{}} />
       <UI.ExCard><p>Information card</p></UI.ExCard>
       <UI.ExAvatar name="Alex" />
       <UI.ExSkeleton />
@@ -91,13 +94,36 @@ export default function Fixture() {
       <UI.ExButton onClick={() => setDialog("pdf")}>Open PDF</UI.ExButton>
       <UI.ExButton onClick={() => setDialog("music")}>Open music</UI.ExButton>
     </div></section>
-    <UI.ExModal isOpen={dialog === "modal"} aria-label="Account dialog" onClose={() => setDialog("")}><h2>Account dialog</h2><UI.ExInput aria-label="Dialog name" /><UI.ExButton onClick={() => setDialog("")}>Save account</UI.ExButton></UI.ExModal>
+    <UI.ExModal isOpen={dialog === "modal"} aria-label="Account dialog" onClose={() => setDialog("")}><h2>Account dialog</h2><UI.ExInput aria-label="Dialog name" /><UI.ExExplorerItem id="dialog-item" name="Attachment" type="folder" /><UI.ExButton onClick={() => setDialog("")}>Save account</UI.ExButton></UI.ExModal>
     <UI.ExFlyout isOpen={dialog === "flyout"} aria-label="Account drawer" onClose={() => setDialog("")}><h2>Account drawer</h2><UI.ExInput aria-label="Drawer name" /><UI.ExButton onClick={() => setDialog("")}>Save drawer</UI.ExButton></UI.ExFlyout>
     {dialog === "image" && <UI.ExImageViewer name="Sample image" url="/existera-ui-dark.svg" onClose={() => setDialog("")} />}
     {dialog === "video" && <UI.ExVideoPlayer name="Sample video" url="/missing-test-video.mp4" onClose={() => setDialog("")} />}
     {dialog === "music" && <UI.ExMusicPlayer name="Sample music" url="/missing-test-audio.mp3" onClose={() => setDialog("")} />}
     {dialog === "pdf" && <UI.ExPDFViewer name="Sample PDF" url="/dummy1.pdf" onClose={() => setDialog("")} />}
   </main>;
+}
+function MovableFiles() {
+  const [moved, setMoved] = useState("");
+  const drop = (folder: string) => (ids: string[]) => setMoved(`${ids.join("+")} to ${folder}`);
+  const link = UI.useExDragMove({ onDropItems: drop("link") });
+  return <><p data-testid="moved">{moved}</p>
+    <div className="samples"><UI.ExExplorerItem id="d1" name="Drag one" type="" menu={[]} dragItems={["d1"]} />
+      <UI.ExExplorerItem id="d2" name="Drag many" type="" menu={[]} selected dragItems={["d2","box"]} dragLabel="2 items" />
+      <UI.ExExplorerItem id="box" name="Box" type="folder" menu={[]} selected dragItems={["d2","box"]} onDropItems={drop("box")} />
+      <UI.ExExplorerItem id="shelf" name="Shelf" type="folder" menu={[]} onDropItems={drop("shelf")} canDrop={ids => !ids.includes("d1")} />
+      <a href="#dialogs" {...link.dragProps} data-over={link.over}>Drop link</a></div>
+    <UI.ExBreadcrumbs><UI.ExBreadcrumbsItem to="#colors" onDropItems={drop("crumb")}>Parent folder</UI.ExBreadcrumbsItem><UI.ExBreadcrumbsItem active>Here</UI.ExBreadcrumbsItem></UI.ExBreadcrumbs>
+    <UI.ExTable variant="transparent" aria-label="Movable"><UI.ExTableRow><UI.ExTableHeader>Movable</UI.ExTableHeader></UI.ExTableRow>
+      <UI.ExTableRow dragItems={["r1"]}><UI.ExTableCell>Row file</UI.ExTableCell></UI.ExTableRow><UI.ExTableRow onDropItems={drop("row")}><UI.ExTableCell>Row folder</UI.ExTableCell></UI.ExTableRow></UI.ExTable></>;
+}
+function SelectableFiles() {
+  const [selected, setSelected] = useState("");
+  const [menuAt, setMenuAt] = useState<UI.ExContextMenuPosition | null>(null);
+  const files = ["Budget", "Plan"];
+  return <><UI.ExTable variant="transparent" aria-label="Files"><UI.ExTableRow><UI.ExTableHeader>File</UI.ExTableHeader></UI.ExTableRow>
+    {files.map(name => <UI.ExTableRow key={name} selected={selected === name} onClick={() => setSelected(name)} onDoubleClick={() => setSelected("")}
+      onContextMenu={event => { event.preventDefault(); setSelected(name); setMenuAt({x:event.clientX,y:event.clientY}); }}><UI.ExTableCell><button type="button">{name}</button></UI.ExTableCell></UI.ExTableRow>)}
+  </UI.ExTable><UI.ExContextMenu aria-label="Row actions" position={menuAt} onClose={() => setMenuAt(null)} items={[{label:"Download",onSelect:()=>{}},{label:"Clear",color:"danger",separator:true,onSelect:()=>setSelected("")}]} /></>;
 }
 function ToastTrigger() {
   const { show } = UI.useToast();

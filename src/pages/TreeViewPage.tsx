@@ -1,3 +1,4 @@
+import { Folder } from "lucide-react";
 import type { ExTreeViewItemData } from "@/lib/components/TreeView/props/ExTreeViewItemProps";
 import ExTreeView from "@/lib/components/TreeView/ExTreeView";
 import ExTreeViewItem from "@/lib/components/TreeView/ExTreeViewItem";
@@ -63,6 +64,21 @@ export default function TreeViewPage() {
             onMove={onMove}
             onDelete={onDelete}
           />
+        </ExTreeView>
+      </section>
+      <section className="mx-auto w-full min-w-0 max-w-lg space-y-4 p-6 text-foreground">
+        <h2 id="picker-heading" className="text-xl font-semibold">
+          Folder picker
+        </h2>
+        <p className="text-sm text-muted">
+          <code>defaultSelected</code> and <code>defaultOpen</code> set where the tree starts, <code>icon</code> takes an icon in its own
+          color, and items without actions have no right-click menu.
+        </p>
+        <ExTreeView size="sm" defaultSelected="picker-2026" aria-labelledby="picker-heading">
+          <ExTreeViewItem id="picker-root" name="My files" icon="layers" />
+          <ExTreeViewItem id="picker-projects" name="Projects" icon={<Folder color="#3b82f6" fill="#3b82f6" />} defaultOpen>
+            <ExTreeViewItem id="picker-2026" name="2026" icon={<Folder color="#22c55e" fill="#22c55e" />} />
+          </ExTreeViewItem>
         </ExTreeView>
       </section>
     </PageContent>

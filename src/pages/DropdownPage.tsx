@@ -5,7 +5,7 @@ import ExDropdown from "../lib/components/Dropdown/ExDropdown";
 import ExCanvas from "../shared/components/ExCanvas";
 import type { OnThisPage } from "../shared/documentation/OnThisPageDocumentation";
 import PageContent from "../shared/documentation/PageContent";
-import { Search } from "lucide-react";
+import { FolderInput, Search, SquarePen, Trash2 } from "lucide-react";
 
 export default function DropdownPage() {
   const section: OnThisPage[] = [
@@ -24,6 +24,10 @@ export default function DropdownPage() {
     {
       name: "Disabled",
       link: "#disabled-trigger",
+    },
+    {
+      name: "Items",
+      link: "#items",
     },
   ];
 
@@ -197,6 +201,41 @@ export default function DropdownPage() {
 </ExDropdown>`}
             </ExCodeBlock>
           </div>
+        </section>
+
+        <section id="items" className="grid gap-5 section-anchor">
+          <div>
+            <h3 className="text-2xl font-semibold">Items</h3>
+            <p className="text-md text-muted">
+              <code>size</code> on the dropdown sets the size of its items. An item takes an icon on either side, and{" "}
+              <code>color="danger"</code> for deleting or removing.
+            </p>
+          </div>
+          <ExCanvas>
+            <div className="flex flex-wrap gap-3">
+              {(["xs", "sm", "md", "lg"] as const).map((size) => (
+                <ExDropdown key={size} size={size}>
+                  <ExDropdown.Trigger>
+                    <ExButton variant="outline" color="secondary">Items {size}</ExButton>
+                  </ExDropdown.Trigger>
+                  <ExDropdown.Content>
+                    <ExDropdown.Item rightIcon={<SquarePen />}>Rename</ExDropdown.Item>
+                    <ExDropdown.Item rightIcon={<FolderInput />}>Move to…</ExDropdown.Item>
+                    <ExDropdown.Item color="danger" rightIcon={<Trash2 />}>Delete</ExDropdown.Item>
+                  </ExDropdown.Content>
+                </ExDropdown>
+              ))}
+            </div>
+          </ExCanvas>
+          <ExCodeBlock language="tsx">
+            {`<ExDropdown size="xs">
+  <ExDropdown.Trigger>...</ExDropdown.Trigger>
+  <ExDropdown.Content>
+    <ExDropdown.Item rightIcon={<SquarePen />}>Rename</ExDropdown.Item>
+    <ExDropdown.Item color="danger" rightIcon={<Trash2 />}>Delete</ExDropdown.Item>
+  </ExDropdown.Content>
+</ExDropdown>`}
+          </ExCodeBlock>
         </section>
       </div>
     </PageContent>

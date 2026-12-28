@@ -145,6 +145,9 @@ export default function ExChatBubble({
                   <a
                     href={media}
                     download
+                    // Files on another site open instead of downloading; keep that out of this page.
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className={cn("flex items-center gap-3 border border-border/70 bg-panel-thin text-foreground px-3 py-2.5 transition hover:bg-surface-3", RadiusSizeClass[size])}>
                     <div className={cn(" bg-primary/10 p-2 text-primary", RadiusSizeClass[size])}>
                       <File size={18} />

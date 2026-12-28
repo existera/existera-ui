@@ -39,8 +39,11 @@ export { default as ExComboBoxItem } from "./components/ComboBox/ExComboBoxItem"
 export { default as ExDatePicker } from "./components/DatePicker/ExDatePicker";
 export type { ExDatePickerProps } from "./components/DatePicker/props/ExDatePickerProps";
 export { default as ExDateRange } from "./components/DateRange/ExDateRange";
+export { default as ExContextMenu } from "./components/ContextMenu/ExContextMenu";
+export type { ExContextMenuItem, ExContextMenuPosition, ExContextMenuProps } from "./components/ContextMenu/props/ExContextMenuProps";
 export { default as ExDropdown } from "./components/Dropdown/ExDropdown";
 export { default as ExExplorerItem } from "./components/ExplorerItem/ExExplorerItem";
+export type { ExExplorerItemSize, ExExplorerMenuItem } from "./components/ExplorerItem/types/ExExplorerItemType";
 export { default as ExFlyout } from "./components/Flyout/ExFlyout";
 export { default as ExFilePicker } from "./components/FilePicker/ExFilePicker";
 export type { ExSelectedFile } from "./components/FilePicker/props/ExFilePickerProps";
@@ -88,6 +91,8 @@ export { default as ExUploadProvider } from "./components/UploadProvider/ExUploa
 export { default as useExUpload } from "./components/UploadProvider/ExUploadContext";
 export { default as ExVideoPlayer } from "./components/VideoPlayer/ExVideoPlayer";
 export type { ExVideoPlayerProps, ExVideoTrack } from "./components/VideoPlayer/props/ExVideoPlayerProps";
+export { useExDragMove } from "./utils/useExDragMove";
+export type { ExDragMoveProps } from "./utils/useExDragMove";
 export { default as useExTheme } from "./utils/useExTheme";
 export { default as useExPalette } from "./utils/useExPalette";
 export type { Palette as ExPalette } from "./utils/useExPalette";

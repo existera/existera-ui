@@ -58,7 +58,6 @@ export default function ExModal({
       <AnimatePresence>
         {isOpen && (
           <>
-            {/* Backdrop */}
             {!isFullscreen && (
               <motion.div
                 className="fixed inset-0 z-98 bg-black/30 backdrop-blur-[2px]"
@@ -84,7 +83,6 @@ export default function ExModal({
               />
             )}
 
-            {/* Modal */}
             <motion.div
               ref={modalRef}
               id={id}

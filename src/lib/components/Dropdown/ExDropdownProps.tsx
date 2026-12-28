@@ -1,9 +1,12 @@
 import { createContext, useContext, type RefObject } from "react";
 
+import type { Size } from "../../types/Types";
+
 export type ExDropdownAlign = "left" | "center" | "right";
 
 export type ExDropdownCtxType = {
   open: boolean;
+  size: Size;
   menuId: string;
   triggerId: string;
   setMenuId: (id: string) => void;

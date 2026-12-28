@@ -1,8 +1,8 @@
-export type MenuState = {
-  open: boolean;
-  x: number;
-  y: number;
-};
+import type { ExContextMenuItem } from "../../ContextMenu/props/ExContextMenuProps";
+
+export type ExExplorerItemSize = "xs" | "sm" | "md" | "lg";
+
+export type ExExplorerMenuItem = ExContextMenuItem;
 
 export type InputFile = {
   name: string;

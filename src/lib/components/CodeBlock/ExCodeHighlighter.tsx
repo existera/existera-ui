@@ -47,6 +47,8 @@ export default function ExCodeHighlighter({ language, theme, showLineNumbers, pa
   ]));
   return (
     <SyntaxHighlighter
+      // Long lines scroll, also with the keyboard.
+      tabIndex={0}
       language={language}
       style={accessibleTheme}
       showLineNumbers={showLineNumbers}

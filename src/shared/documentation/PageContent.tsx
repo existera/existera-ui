@@ -13,7 +13,7 @@ export default function PageContent({
 }) {
   return (
     <>
-      <div className="col-span-5 grid gap-5 md:mx-5 mt-5">
+      <div className="col-span-5 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5 md:mx-5 mt-5">
         {children}
         <RootFooter />
       </div>

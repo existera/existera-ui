@@ -11,7 +11,6 @@ import {
   ButtonGroupInactiveClass,
   ButtonGroupItemRadiusClass,
   ButtonGroupLoadingClass,
-  ButtonGroupSoftInactiveTextClass,
   ButtonGroupSizeItemClass,
 } from "./class/ExButtonGroupClass";
 
@@ -58,7 +57,8 @@ export default function ExButtonGroupItem({
 
   const stateClass = isActive
     ? ButtonGroupActiveTextClass[itemColor][itemVariant]
-    : cn(ButtonGroupInactiveClass[itemColor], itemVariant === "soft" && ButtonGroupSoftInactiveTextClass[itemColor]);
+    : // Next to a chosen option the others step back; plain action buttons keep their color.
+      cn(ButtonGroupInactiveClass[itemColor], selectable && "text-muted");
 
   const handleClick: React.MouseEventHandler<HTMLButtonElement> = (event) => {
     if (unavailable) return;

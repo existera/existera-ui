@@ -77,7 +77,8 @@ function ExButton({
 
       {!loading && !iconOnly && leftIcon}
 
-      {children}
+      {/* The spinner takes the icon's place; the icon stays for screen readers, as it may hold the name. */}
+      {loading && iconOnly ? <span className="sr-only">{children}</span> : children}
 
       {!loading && !iconOnly && rightIcon}
       {hasCounter && (

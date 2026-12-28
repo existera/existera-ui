@@ -59,7 +59,7 @@ export const AlertColorClass: Record<AlertColor, AlertColorConfig> = {
   },
   secondary: {
     textOnFilled: "text-secondary-foreground",
-    textOnSoft: "text-secondary-foreground",
+    textOnSoft: "text-secondary",
     bgFilled: "bg-secondary-solid",
     bgSoft: "bg-secondary/[0.045] dark:bg-secondary/[0.08]",
     ring: "focus-visible:ring-secondary",
@@ -97,7 +97,7 @@ export const AlertCloseButtonClass =
 
 export const AlertAccentClass: Record<AlertColor, string> = {
   primary: "border-primary/50",
-  secondary: "border-secondary-foreground/30",
+  secondary: "border-secondary/50",
   success: "border-success/50",
   warning: "border-warning/50",
   danger: "border-danger/50",

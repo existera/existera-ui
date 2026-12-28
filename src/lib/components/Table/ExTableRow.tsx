@@ -17,12 +17,22 @@ import { ExTableContext } from "./ExTableContext";
 import type { ExTableRowProps } from "./props/ExTableProps";
 import type { TableElement, TableExpandElement } from "./types/ExTableType";
 import { cn } from "../../utils/Utils";
+import { dragMoveClass, useExDragMove } from "../../utils/useExDragMove";
 
 export default function ExTableRow({
   id,
   expandable = false,
+  selected,
+  onClick,
+  onDoubleClick,
+  onContextMenu,
+  dragItems,
+  dragLabel,
+  onDropItems,
+  canDrop,
   children,
 }: ExTableRowProps) {
+  const drag = useExDragMove({ dragItems, dragLabel, onDropItems, canDrop });
   const table = useContext(ExTableContext);
   const open = id ? (table?.expandedRows.has(id) ?? false) : false;
   const items = Children.toArray(children);
@@ -49,16 +59,23 @@ export default function ExTableRow({
   return (
     <Fragment>
       <tr
+        {...drag.dragProps}
         role="row"
-        aria-expanded={expandable ? open : undefined}
+        aria-selected={selected}
         className={cn(
           "border-b border-border",
           !isHeaderRow && expandable && "cursor-pointer transition-colors",
-          table.variant === "transparent"
+          selected
+            ? "bg-primary-soft"
+            : table.variant === "transparent"
             ? "bg-transparent"
             : cn("bg-surface-2", open ? "bg-surface-3" : "hover:bg-surface-3"),
+          dragMoveClass(drag),
         )}
-        onClick={() => {
+        onDoubleClick={onDoubleClick}
+        onContextMenu={onContextMenu}
+        onClick={(event) => {
+          onClick?.(event);
           if (!isHeaderRow && expandable && id) {
             table?.toggleRow(id);
           }
@@ -79,7 +96,12 @@ export default function ExTableRow({
             key: index,
             children: (
               <div className="flex items-center gap-2">
-                <motion.div
+                <motion.button
+                  type="button"
+                  aria-expanded={open}
+                  aria-label={open ? "Hide details" : "Show details"}
+                  // The click goes on to the row, which toggles the details.
+                  className="-m-1.5 shrink-0 cursor-pointer rounded-xs p-1.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                   animate={{
                     rotate: open ? 90 : 0,
                   }}
@@ -88,8 +110,8 @@ export default function ExTableRow({
                     ease: "easeInOut",
                   }}
                 >
-                  <ChevronRight size={12} />
-                </motion.div>
+                  <ChevronRight size={12} aria-hidden="true" />
+                </motion.button>
 
                 {cell.props.children}
               </div>

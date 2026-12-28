@@ -1,78 +1,96 @@
 "use client";
 
-import { useEffect, useRef, useState, useId } from "react";
-import { createPortal } from "react-dom";
+import { useEffect, useId, useRef, useState } from "react";
 import type { ExExplorerItemProps } from "./props/ExExplorerItemProps";
-import type { MenuState } from "./types/ExExplorerItemType";
+import { ExplorerSizeClass } from "./class/ExExplorerItemClass";
+import type { ExContextMenuItem, ExContextMenuPosition } from "../ContextMenu/props/ExContextMenuProps";
 import { cn } from "../../utils/Utils";
+import { dragMoveClass, useExDragMove } from "../../utils/useExDragMove";
 import { ArrowDownToLine, ExternalLink, Move, Share2, SquarePen, Trash2 } from "lucide-react";
 import { FileIcon } from "./ExIconResolver";
-import ExButton from "../Button/ExButton";
+import ExContextMenu from "../ContextMenu/ExContextMenu";
 import ExFolderIcon from "./ExFolderIcon";
 
-const MENU_WIDTH = 180;
-const MENU_HEIGHT = 210;
+/** iOS has no "contextmenu" event, so a long press opens the menu. */
+const LONG_PRESS_MS = 500;
 
 export default function ExExplorerItem({
   id,
   hexColor,
+  size = "md",
+  folderIcon,
   name,
   type,
   url,
   selected,
   file,
+  menu: customMenu,
   onClick,
+  onDoubleClick,
+  onContextMenu,
   onRename,
   onMove,
   onShare,
   onDownload,
   onDelete,
+  dragItems,
+  dragLabel,
+  onDropItems,
+  canDrop,
 }: ExExplorerItemProps) {
-  const [menu, setMenu] = useState<MenuState>({
-    open: false,
-    x: 0,
-    y: 0,
-  });
+  const drag = useExDragMove({ dragItems, dragLabel, onDropItems, canDrop });
+  const [menuAt, setMenuAt] = useState<ExContextMenuPosition | null>(null);
 
+  const sizing = ExplorerSizeClass[size];
   const menuId = useId();
   const triggerRef = useRef<HTMLButtonElement>(null);
-  const menuRef = useRef<HTMLDivElement>(null);
+
+  const menuItems: ExContextMenuItem[] = customMenu ?? [
+    { label: "Open", icon: <ExternalLink />, onSelect: () => onClick?.(id) },
+    { label: "Rename", icon: <SquarePen />, onSelect: () => onRename?.(id) },
+    { label: "Move", icon: <Move />, onSelect: () => onMove?.(id) },
+    { label: "Share", icon: <Share2 />, onSelect: () => onShare?.(id) },
+    { label: "Download", icon: <ArrowDownToLine />, onSelect: () => onDownload?.(id) },
+    { label: "Delete", icon: <Trash2 />, color: "danger", onSelect: () => onDelete?.(id) },
+  ];
+  const hasMenu = menuItems.length > 0;
+  const target = url ? id : (file ?? id);
 
   const openMenu = (x: number, y: number) => {
-    const vw = window.innerWidth;
-    const vh = window.innerHeight;
-
-    let left = x;
-    let top = y;
-
-    if (left + MENU_WIDTH > vw) {
-      left = vw - MENU_WIDTH - 8;
-    }
-    if (top + MENU_HEIGHT > vh) {
-      top = vh - MENU_HEIGHT - 8;
-    }
-
-    setMenu({
-      open: true,
-      x: Math.max(8, left),
-      y: Math.max(8, top),
-    });
+    triggerRef.current?.focus({ preventScroll: true });
+    setMenuAt({ x, y });
   };
 
-  const closeMenu = () => {
-    setMenu((prev) => ({
-      ...prev,
-      open: false,
-    }));
+  const handleContextMenu = (event: React.MouseEvent) => {
+    onContextMenu?.(id, event);
+    if (!hasMenu) return;
+    event.preventDefault();
+    event.stopPropagation();
+    openMenu(event.clientX, event.clientY);
   };
 
-  const handleContextMenu = (e: React.MouseEvent) => {
-    e.preventDefault();
-    e.stopPropagation();
-    openMenu(e.clientX, e.clientY);
+  const longPress = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const longPressed = useRef(false);
+  const cancelLongPress = () => clearTimeout(longPress.current);
+  useEffect(() => cancelLongPress, []);
+
+  const startLongPress = (event: React.TouchEvent) => {
+    longPressed.current = false;
+    if (!hasMenu || event.touches.length > 1) return cancelLongPress();
+    const { clientX, clientY } = event.touches[0];
+    longPress.current = setTimeout(() => {
+      longPressed.current = true;
+      openMenu(clientX, clientY);
+    }, LONG_PRESS_MS);
   };
 
-  const formatFileName = (name: string, maxBaseLength = 12) => {
+  const endLongPress = (event: React.TouchEvent) => {
+    cancelLongPress();
+    // Without the click that would follow, the menu stays open and the item is not opened.
+    if (longPressed.current) event.preventDefault();
+  };
+
+  const formatFileName = (name: string, maxBaseLength = sizing.nameLength) => {
     const lastDot = name.lastIndexOf(".");
     const hasExt = lastDot !== -1 && lastDot !== 0 && lastDot !== name.length - 1;
     const ext = hasExt ? name.slice(lastDot) : "";
@@ -83,70 +101,51 @@ export default function ExExplorerItem({
     return `${start}... ${ext}`;
   };
 
-  useEffect(() => {
-    if (!menu.open) return;
-
-    menuRef.current?.querySelector<HTMLButtonElement>("button:not(:disabled)")?.focus();
-    const handleDocumentClick = (e: MouseEvent) => {
-      const target = e.target as Node;
-      if (menuRef.current?.contains(target)) return;
-      closeMenu();
-    };
-
-    const handleDocumentContextMenu = (e: MouseEvent) => {
-      e.preventDefault();
-      openMenu(e.clientX, e.clientY);
-    };
-
-    const handleEscape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        e.preventDefault();
-        closeMenu();
-        triggerRef.current?.focus();
-      }
-    };
-    document.addEventListener("mousedown", handleDocumentClick);
-    document.addEventListener("contextmenu", handleDocumentContextMenu);
-    document.addEventListener("keydown", handleEscape);
-    return () => {
-      document.removeEventListener("mousedown", handleDocumentClick);
-      document.removeEventListener("contextmenu", handleDocumentContextMenu);
-      document.removeEventListener("keydown", handleEscape);
-    };
-  }, [menu.open]);
-
   return (
     <>
       <button
+        {...drag.dragProps}
         type="button"
         ref={triggerRef}
-        aria-haspopup="menu"
-        aria-expanded={menu.open}
-        aria-controls={menu.open ? menuId : undefined}
+        aria-haspopup={hasMenu ? "menu" : undefined}
+        aria-expanded={hasMenu ? menuAt !== null : undefined}
+        aria-controls={menuAt ? menuId : undefined}
+        aria-pressed={selected}
         onKeyDown={(event) => {
+          if (!hasMenu) return;
           if (event.key === "ContextMenu" || (event.shiftKey && event.key === "F10")) {
             event.preventDefault();
+            onContextMenu?.(id, event);
             const rect = event.currentTarget.getBoundingClientRect();
             openMenu(rect.left, rect.bottom);
           }
         }}
-        onClick={() => (url ? onClick?.(id) : onClick?.(file!))}
+        onClick={(event) => onClick?.(target, event)}
+        onDoubleClick={(event) => onDoubleClick?.(target, event)}
         onContextMenu={handleContextMenu}
+        onTouchStart={startLongPress}
+        onTouchMove={cancelLongPress}
+        onTouchCancel={cancelLongPress}
+        onTouchEnd={endLongPress}
         className={cn(
           "flex flex-col items-center justify-start h-fit",
-          "w-22",
+          sizing.item,
           "px-1 py-2",
           "rounded-lg",
-          "text-xs text-center",
+          "text-center",
           "gap-1.5",
-          "cursor-pointer",
+          "cursor-pointer select-none [-webkit-touch-callout:none]",
           "transition-colors",
-          "hover:bg-muted/10 active:bg-muted/10 hover:shadow-sm active:shadow-sm",
-          (selected || menu.open) && "bg-muted/30",
+          "hover:shadow-sm active:shadow-sm",
+          selected ? "bg-primary-soft" : menuAt ? "bg-muted/30" : "hover:bg-muted/10 active:bg-muted/10",
+          dragMoveClass(drag),
         )}>
-        <div className="h-17 flex items-center justify-center">
-          {(url || file) && <FileIcon name={name} type={type} url={url} file={file} className="h-full w-full" />}
-          {type === "folder" && !url && <ExFolderIcon color={hexColor} />}
+        <div className="flex items-center justify-center" style={{ height: sizing.icon }}>
+          {type === "folder" && !url ? (
+            <ExFolderIcon color={hexColor} width={sizing.folder} height={sizing.folder} icon={folderIcon} />
+          ) : (
+            <FileIcon name={name} type={type} url={url} file={file} size={sizing.file} className="h-full w-full" />
+          )}
         </div>
 
         <span className="w-full line-clamp-2 wrap-break-word select-none" title={name}>
@@ -154,138 +153,7 @@ export default function ExExplorerItem({
         </span>
       </button>
 
-      {menu.open && createPortal(
-        <div
-          ref={menuRef}
-          id={menuId}
-          role="menu"
-          aria-label={`Actions for ${name}`}
-          onKeyDown={(event) => {
-            const items = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>("button:not(:disabled)"));
-            const index = items.indexOf(document.activeElement as HTMLButtonElement);
-            if (["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) {
-              event.preventDefault();
-              const next =
-                event.key === "Home"
-                  ? 0
-                  : event.key === "End"
-                    ? items.length - 1
-                    : (index + (event.key === "ArrowDown" ? 1 : -1) + items.length) % items.length;
-              items[next]?.focus();
-            } else if (event.key === "Tab") closeMenu();
-          }}
-          className={cn(
-            "fixed z-99999",
-            "w-30 grid gap-1",
-            "overflow-hidden",
-            "rounded-lg border border-border",
-            "ex-glass bg-panel",
-            "shadow-xl",
-            "p-1",
-          )}
-          style={{
-            left: menu.x,
-            top: menu.y,
-          }}>
-          <ExButton
-            role="menuitem"
-            tabIndex={-1}
-            type="button"
-            variant="text"
-            size="xs"
-            fit={false}
-            textAlign="between"
-            color="secondary"
-            rightIcon={<ExternalLink size={12} />}
-            onClick={() => {
-              if (id) onClick?.(id);
-              closeMenu();
-            }}>
-            Open
-          </ExButton>
-          <ExButton
-            role="menuitem"
-            tabIndex={-1}
-            type="button"
-            variant="text"
-            size="xs"
-            fit={false}
-            textAlign="between"
-            color="secondary"
-            rightIcon={<SquarePen size={12} />}
-            onClick={() => {
-              if (id) onRename?.(id);
-              closeMenu();
-            }}>
-            Rename
-          </ExButton>
-          <ExButton
-            role="menuitem"
-            tabIndex={-1}
-            type="button"
-            variant="text"
-            size="xs"
-            fit={false}
-            textAlign="between"
-            color="secondary"
-            rightIcon={<Move size={12} />}
-            onClick={() => {
-              if (id) onMove?.(id);
-              closeMenu();
-            }}>
-            Move
-          </ExButton>
-          <ExButton
-            role="menuitem"
-            tabIndex={-1}
-            type="button"
-            variant="text"
-            size="xs"
-            fit={false}
-            textAlign="between"
-            color="secondary"
-            rightIcon={<Share2 size={12} />}
-            onClick={() => {
-              if (id) onShare?.(id);
-              closeMenu();
-            }}>
-            Share
-          </ExButton>
-          <ExButton
-            role="menuitem"
-            tabIndex={-1}
-            type="button"
-            variant="text"
-            size="xs"
-            fit={false}
-            textAlign="between"
-            color="secondary"
-            rightIcon={<ArrowDownToLine size={12} />}
-            onClick={() => {
-              if (id) onDownload?.(id);
-              closeMenu();
-            }}>
-            Download
-          </ExButton>
-          <ExButton
-            role="menuitem"
-            tabIndex={-1}
-            type="button"
-            variant="text"
-            size="xs"
-            fit={false}
-            textAlign="between"
-            color="danger"
-            rightIcon={<Trash2 size={12} />}
-            onClick={() => {
-              if (id) onDelete?.(id);
-              closeMenu();
-            }}>
-            Delete
-          </ExButton>
-        </div>,
-        document.body,
-      )}
+      <ExContextMenu id={menuId} position={menuAt} items={menuItems} onClose={() => setMenuAt(null)} aria-label={`Actions for ${name}`} />
     </>
   );
 }

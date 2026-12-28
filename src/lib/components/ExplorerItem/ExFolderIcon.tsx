@@ -4,6 +4,14 @@ import type { ExFolderProps } from "./props/ExFolderProps";
 import { cn } from "../../utils/Utils";
 import { ExplorerIconShadowClass } from "./class/ExExplorerItemClass";
 
+/** Dark on a light folder and white on a dark one; a color that is not #rrggbb counts as dark. */
+function symbolColor(folder: string) {
+  const hex = /^#([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(folder);
+  if (!hex) return "text-white";
+  const [red, green, blue] = hex.slice(1).map((part) => parseInt(part, 16));
+  return red * 0.299 + green * 0.587 + blue * 0.114 > 150 ? "text-black/60" : "text-white";
+}
+
 export default function ExFolderIcon({
   color = "#FFCA28",
   width = 90,
@@ -38,7 +46,13 @@ export default function ExFolderIcon({
         />
       </svg>
       {icon && (
-        <div className="absolute text-xl left-1/2 top-12.5 -translate-x-1/2 -translate-y-1/2 z-10 text-white">
+        <div
+          aria-hidden="true"
+          // The middle of the folder's front, which starts below the tab.
+          className={cn(
+            "absolute left-1/2 top-[57%] z-10 grid size-[28%] -translate-x-1/2 -translate-y-1/2 place-items-center [&>svg]:size-full",
+            symbolColor(color),
+          )}>
           {icon}
         </div>
       )}

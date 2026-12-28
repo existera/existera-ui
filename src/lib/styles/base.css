@@ -3,10 +3,8 @@
 @import "../components/Calendar/ExCalendar.css";
 @import "../components/Widget/ExWidget.css";
 
-/* Variants */
 @custom-variant dark (&:where([data-theme="dark"] *));
 
-/* Base */
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -58,7 +56,6 @@
   }
 }
 
-/* Textarea scrollbar */
 .ex-textarea-scroll {
   scrollbar-width: thin;
   scrollbar-color: var(--color-surface-4) transparent;
@@ -86,7 +83,6 @@
   background: transparent;
 }
 
-/* Number input */
 .ex-input-number {
   -moz-appearance: textfield;
   appearance: textfield;
@@ -98,7 +94,6 @@
   -webkit-appearance: none;
 }
 
-/* Animations */
 @keyframes spin-slow {
   from {
     transform: rotate(0deg);

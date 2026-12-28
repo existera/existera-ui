@@ -17,17 +17,10 @@ export default function InputOperatorPage() {
     <PageContent section={section}>
       <div className="w-full">
         <h1>Input Operator</h1>
-        <div className="grid gap-5">
+        <div className="overflow-x-auto">
+          <div className="grid min-w-130 gap-5">
           <ExInputOperator size="md" state="error">
             <ExInputOperator.Prefix>Prefix</ExInputOperator.Prefix>
-            {/* <ExInput state="error" />
-            <ExInputOperator.Operator>=</ExInputOperator.Operator>
-            <ExComboBox state="error">
-              <ExComboBoxItem value={{ id: "indonesia" }} label="Indonesia" />
-              <ExComboBoxItem value={{ id: "japan" }} label="Japan" />
-              <ExComboBoxItem value={{ id: "malaysia" }} label="Malaysia" />
-            </ExComboBox>
-            <ExInputOperator.Operator>=</ExInputOperator.Operator> */}
             <ExTimeSelector state="error" />
             <ExInputOperator.Operator>=</ExInputOperator.Operator>
             <ExTextarea autoResize rows={1} state="error" />
@@ -50,7 +43,7 @@ export default function InputOperatorPage() {
             <ExInputOperator.Operator>
               <ArrowBigRight size={16} />
             </ExInputOperator.Operator>
-            <ExTextarea leftIcon={<Book size={16} />} state="error" />
+            <ExTextarea autoResize rows={1} leftIcon={<Book size={16} />} state="error" />
             <ExInputOperator.Suffix>Suffix</ExInputOperator.Suffix>
           </ExInputOperator>
           <ExInputOperator radius="full">
@@ -61,6 +54,7 @@ export default function InputOperatorPage() {
             <ExInput rightIcon={<Book size={16} />} state="error" />
           </ExInputOperator>
           <ExInput />
+          </div>
         </div>
       </div>
     </PageContent>

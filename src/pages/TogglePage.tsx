@@ -215,7 +215,7 @@ const handleSelect = (item: Category) => {
           <ExCanvas>
             <div className="flex gap-5">
               <ExToggle leftIcon={<Sparkles size={13} />}>Toggle</ExToggle>
-              <ExToggle iconOnly><Sparkles size={13} /></ExToggle>
+              <ExToggle iconOnly aria-label="Highlight"><Sparkles size={13} /></ExToggle>
               <ExToggle rightIcon={<Sparkles size={13} />}>Toggle</ExToggle>
             </div>
           </ExCanvas>
@@ -224,7 +224,7 @@ const handleSelect = (item: Category) => {
   Toggle
 </ExToggle>
 
-<ExToggle iconOnly>
+<ExToggle iconOnly aria-label="Highlight">
   <Sparkles size={13} />
 </ExToggle>
 

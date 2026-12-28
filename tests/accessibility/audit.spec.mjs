@@ -2,9 +2,9 @@ import { test, expect } from "@playwright/test";
 import { createRequire } from "node:module";
 import { writeFile } from "node:fs/promises";
 const require = createRequire(import.meta.url);
-async function scan(page, testInfo, suffix, context) {
+async function scan(page, testInfo, suffix, context, runOnly = {type:"tag", values:["wcag2a","wcag2aa","wcag21aa","wcag22aa"]}) {
   await page.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
-  const results = await page.evaluate(async selector => window.axe.run(selector ?? document, { runOnly: {type:"tag", values:["wcag2a","wcag2aa","wcag21aa","wcag22aa"]} }),context);
+  const results = await page.evaluate(async ([selector, runOnly]) => window.axe.run(selector ?? document, { runOnly }), [context, runOnly]);
   await writeFile(testInfo.outputPath(`${suffix}-axe.json`), JSON.stringify(results,null,2));
   await testInfo.attach("axe-results", {body:JSON.stringify(results,null,2), contentType:"application/json"});
   expect(results.violations.map(v => ({id:v.id, impact:v.impact, nodes:v.nodes.map(n=>({target:n.target,summary:n.failureSummary}))}))).toEqual([]);
@@ -194,6 +194,65 @@ test("Explorer context menu supports Shift+F10, arrows and Escape",async({page})
   await page.keyboard.press("Escape");
   await expect(trigger).toBeFocused();
 });
+test("Rows select, and one context menu follows the right click",async({page},testInfo)=>{
+  const row=name=>page.getByRole("row",{name,exact:true});
+  const menu=page.getByRole("menu",{name:"Row actions"});
+  await row("Budget").click();
+  await expect(row("Budget")).toHaveAttribute("aria-selected","true");
+  await row("Budget").dblclick();
+  await expect(row("Budget")).toHaveAttribute("aria-selected","false");
+  await row("Budget").click({button:"right"});
+  await expect(page.getByRole("menuitem",{name:"Download",exact:true})).toBeFocused();
+  await scan(page,testInfo,"row-menu",'[role="menu"]');
+  await row("Plan").click({button:"right"});
+  await expect(menu).toHaveCount(1);
+  await expect(row("Plan")).toHaveAttribute("aria-selected","true");
+  await page.keyboard.press("c");await page.keyboard.press("Enter");
+  await expect(menu).toHaveCount(0);
+  await expect(row("Plan")).toHaveAttribute("aria-selected","false");
+  await row("Plan").click({button:"right"});
+  await page.getByRole("heading",{level:1}).click();
+  await expect(menu).toHaveCount(0);
+});
+test("Context menu works inside a modal and Escape closes only the menu",async({page})=>{
+  await page.getByRole("button",{name:"Open modal",exact:true}).click();
+  const item=page.getByRole("button",{name:"Attachment",exact:true});
+  await item.click({button:"right"});
+  await expect(page.getByRole("menuitem",{name:"Open",exact:true})).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(page.getByRole("menuitem",{name:"Rename",exact:true})).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("menu")).toHaveCount(0);
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(item).toBeFocused();
+});
+test("Items move by dragging them onto folders, rows, breadcrumbs and links",async({page})=>{
+  const moved=page.getByTestId("moved");
+  const button=name=>page.locator("button",{has:page.locator(`[title="${name}"]`)});
+  const row=name=>page.getByRole("row",{name,exact:true});
+  await button("Drag one").dragTo(button("Box"));await expect(moved).toHaveText("d1 to box");
+  await button("Drag many").dragTo(button("Shelf"));await expect(moved).toHaveText("d2+box to shelf");
+  await button("Drag one").dragTo(page.getByRole("link",{name:"Parent folder",exact:true}));await expect(moved).toHaveText("d1 to crumb");
+  await button("Drag one").dragTo(page.getByRole("link",{name:"Drop link",exact:true}));await expect(moved).toHaveText("d1 to link");
+  await row("Row file").dragTo(row("Row folder"));await expect(moved).toHaveText("r1 to row");
+  // Refused: what is dragged itself, and what canDrop rejects.
+  await button("Drag many").dragTo(button("Box"));
+  await button("Drag one").dragTo(button("Shelf"));
+  await expect(moved).toHaveText("r1 to row");
+});
+test("Dragging shows what moves and where it lands, and ends cleanly",async({page})=>{
+  const button=name=>page.locator("button",{has:page.locator(`[title="${name}"]`)});
+  await button("Drag many").hover();await page.mouse.down();
+  await button("Shelf").hover();await button("Shelf").hover();
+  await expect(button("Drag many")).toHaveClass(/opacity-50/);
+  await expect(button("Box")).toHaveClass(/opacity-50/);
+  await expect(button("Shelf")).toHaveClass(/outline-primary/);
+  await expect(page.getByText("2 items",{exact:true})).toHaveCount(0);
+  await page.getByRole("heading",{name:"Dialogs and viewers"}).hover();await page.mouse.up();
+  await expect(button("Shelf")).not.toHaveClass(/outline-primary/);
+  await expect(button("Drag many")).not.toHaveClass(/opacity-50/);
+  await expect(page.getByTestId("moved")).toHaveText("");
+});
 test("Kanban and Widget provide keyboard and click alternatives to dragging",async({page})=>{
   await page.getByRole("button",{name:"Move Review design",exact:true}).click();
   await page.getByRole("menuitem",{name:"Move to Done",exact:true}).click();
@@ -284,6 +343,26 @@ for(const theme of ["light","dark"]){
   });
 }
 
+for(const theme of ["light","dark"]){
+  test(`${theme}: standard palette keeps text readable, also on hover and focus`,async({page},testInfo)=>{
+    const contrast={type:"rule",values:["color-contrast"]};
+    await page.evaluate(value=>{ document.documentElement.dataset.theme=value; },theme);
+    // Colors fade in; measure where they end.
+    const settle=()=>expect.poll(()=>page.evaluate(()=>new Promise(requestAnimationFrame).then(()=>document.getAnimations().filter(a=>a.effect?.getTiming().iterations !== Infinity).length))).toBe(0);
+    await settle();
+    await scan(page,testInfo,`${theme}-standard`,undefined,contrast);
+    for(const color of ["primary","secondary","success","warning","danger"]){
+      for(const variant of ["solid","soft","outline","text"]){
+        const button=page.getByRole("button",{name:`${color} ${variant}`,exact:true});
+        await button.hover();
+        await button.focus();
+        await settle();
+        await scan(page,testInfo,`${theme}-standard-${color}-${variant}`,`[data-color="${color}"]`,contrast);
+      }
+    }
+  });
+}
+
 test("Standard visual palette and subtle unfocused borders are retained",async({page})=>{
   for(const theme of ["light","dark"]){
     await page.evaluate(value=>{
@@ -294,7 +373,7 @@ test("Standard visual palette and subtle unfocused borders are retained",async({
       const s=getComputedStyle(document.documentElement);
       return ["primary","success","field-border"].map(name=>s.getPropertyValue(`--color-${name}`).trim());
     });
-    expect(tokens).toEqual(theme === "light" ? ["#3478f6","#25b17b","#cbd5e1"] : ["#5a96ff","#21966b","#2e2e35"]);
+    expect(tokens).toEqual(theme === "light" ? ["#185cd8","#03734d","#cbd5e1"] : ["#5f99ff","#3fad80","#2e2e35"]);
   }
   await expect(page.getByRole("link",{name:"Jump to forms",exact:true})).toHaveCSS("text-decoration-line","none");
 });
