@@ -52,6 +52,8 @@ plus actual keyboard interactions and additional contrast assertions. No WCAG ru
 - Field names, error descriptions, invalid state, current pagination page,
   progress value, audio volume, and persistent notification semantics.
 - Keyboard and click alternatives for Kanban movement and Widget move/resize.
+  Moving items by dragging (`useExDragMove`) needs a mouse; the app has to offer
+  the same move in a menu or dialog.
 - Narrow viewport reflow and a forced-colors focus check.
 
 Related WCAG criteria include 1.3.1, 1.4.3, 1.4.10, 1.4.11, 2.1.1, 2.1.2,

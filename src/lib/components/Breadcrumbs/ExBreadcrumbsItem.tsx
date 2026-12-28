@@ -2,6 +2,7 @@
 
 import type { MouseEvent } from "react";
 import { cn } from "../../utils/Utils";
+import { dragMoveClass, useExDragMove } from "../../utils/useExDragMove";
 import { isScriptUrl, openUrl } from "../../utils/openUrl";
 import type { ExBreadcrumbsItemProps } from "./props/ExBreadcrumbsItemProps";
 
@@ -17,8 +18,11 @@ export default function ExBreadcrumbsItem({
   className,
   children,
   onClick,
+  onDropItems,
+  canDrop,
   ...props
 }: ExBreadcrumbsItemProps) {
+  const drag = useExDragMove({ onDropItems, canDrop });
   const finalHref = href || to || "#";
   const colorClass = active
     ? color === "default"
@@ -75,8 +79,11 @@ export default function ExBreadcrumbsItem({
       className={cn(
         "inline-flex min-w-0 items-center cursor-pointer",
         colorClass,
+        drag.over && "rounded-sm",
+        dragMoveClass(drag),
         className,
       )}
+      {...drag.dragProps}
       {...props}
     >
       {content}

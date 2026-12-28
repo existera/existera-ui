@@ -1,21 +1,8 @@
-import type { ReactNode } from "react";
+import type { ExContextMenuItem } from "../../ContextMenu/props/ExContextMenuProps";
 
 export type ExExplorerItemSize = "xs" | "sm" | "md" | "lg";
 
-export type ExExplorerMenuItem = {
-  label: string;
-  icon?: ReactNode;
-  color?: "secondary" | "danger";
-  /** Draws a line above this entry. */
-  separator?: boolean;
-  onSelect: () => void;
-};
-
-export type MenuState = {
-  open: boolean;
-  x: number;
-  y: number;
-};
+export type ExExplorerMenuItem = ExContextMenuItem;
 
 export type InputFile = {
   name: string;

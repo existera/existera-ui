@@ -1,7 +1,6 @@
 "use client";
 
-import { Children, useCallback, useEffect, useId, useRef, useState } from "react";
-import { createPortal } from "react-dom";
+import { Children, useId, useRef, useState } from "react";
 import {
   Archive,
   ChevronRight,
@@ -20,7 +19,8 @@ import {
   Trash2,
 } from "lucide-react";
 import type { ReactNode } from "react";
-import ExButton from "../Button/ExButton";
+import ExContextMenu from "../ContextMenu/ExContextMenu";
+import type { ExContextMenuPosition } from "../ContextMenu/props/ExContextMenuProps";
 import { RadiusSizeClass } from "../../styles/Radius";
 import { cn } from "../../utils/Utils";
 import { useTreeView } from "./context/ExTreeViewContext";
@@ -63,56 +63,22 @@ export default function ExTreeViewItem({
   const itemId = id ?? generatedId;
   const iconName = typeof icon === "string" ? icon : null;
   const renderedIcon = iconName ? (itemIcons.get(iconName) ?? <File />) : icon;
+  const item = { id: itemId, name: name ?? null, icon: iconName };
   const actions = [
-    { name: "Edit", callback: onEdit, icon: <SquarePen size={12} aria-hidden="true" /> },
-    { name: "Move", callback: onMove, icon: <Move size={12} aria-hidden="true" /> },
-    { name: "Delete", callback: onDelete, icon: <Trash2 size={12} aria-hidden="true" /> },
-  ].filter((action) => action.callback);
-  const hasMenu = actions.length > 0;
+    { label: "Edit", icon: <SquarePen />, color: "secondary", callback: onEdit },
+    { label: "Move", icon: <Move />, color: "secondary", callback: onMove },
+    { label: "Delete", icon: <Trash2 />, color: "danger", callback: onDelete },
+  ] as const;
+  const menuItems = actions.flatMap(({ callback, ...entry }) => (callback ? [{ ...entry, onSelect: () => callback(item) }] : []));
+  const hasMenu = menuItems.length > 0;
   const menuId = `${generatedId}-menu`;
   const itemRef = useRef<HTMLLIElement>(null);
-  const menuRef = useRef<HTMLDivElement>(null);
-  const [menu, setMenu] = useState({ open: false, x: 0, y: 0 });
-  const closeMenu = useCallback((restoreFocus = true) => {
-    if (restoreFocus) itemRef.current?.focus();
-    setMenu((previous) => ({ ...previous, open: false }));
-  }, []);
-
+  const [menuAt, setMenuAt] = useState<ExContextMenuPosition | null>(null);
   const openMenu = (x: number, y: number) => {
     itemRef.current?.focus();
     select(itemId);
-    setMenu({ open: true, x, y });
+    setMenuAt({ x, y });
   };
-
-  useEffect(() => {
-    if (!menu.open) return;
-    const element = menuRef.current;
-    if (!element) return;
-    const bounds = element.getBoundingClientRect();
-    element.style.left = `${Math.max(8, Math.min(menu.x, window.innerWidth - bounds.width - 8))}px`;
-    element.style.top = `${Math.max(8, Math.min(menu.y, window.innerHeight - bounds.height - 8))}px`;
-    element.querySelector<HTMLButtonElement>('[role="menuitem"]')?.focus();
-
-    const dismissOutside = (event: Event) => {
-      if (!element.contains(event.target as Node)) closeMenu(false);
-    };
-    const dismissOnViewportChange = (event: Event) => {
-      if (event.type === "scroll" && element.contains(event.target as Node)) return;
-      closeMenu(element.contains(document.activeElement));
-    };
-    document.addEventListener("pointerdown", dismissOutside, true);
-    document.addEventListener("contextmenu", dismissOutside, true);
-    document.addEventListener("focusin", dismissOutside);
-    window.addEventListener("resize", dismissOnViewportChange);
-    window.addEventListener("scroll", dismissOnViewportChange, true);
-    return () => {
-      document.removeEventListener("pointerdown", dismissOutside, true);
-      document.removeEventListener("contextmenu", dismissOutside, true);
-      document.removeEventListener("focusin", dismissOutside);
-      window.removeEventListener("resize", dismissOnViewportChange);
-      window.removeEventListener("scroll", dismissOnViewportChange, true);
-    };
-  }, [menu.open, menu.x, menu.y, closeMenu]);
 
   return (
     <li
@@ -125,12 +91,12 @@ export default function ExTreeViewItem({
       aria-expanded={branch ? open : undefined}
       aria-selected={selected === itemId}
       aria-haspopup={hasMenu ? "menu" : undefined}
-      aria-controls={menu.open ? menuId : undefined}
+      aria-controls={menuAt ? menuId : undefined}
       className="min-w-0 list-none outline-none [&:focus-visible>div]:outline-2 [&:focus-visible>div]:outline-offset-2 [&:focus-visible>div]:outline-foreground"
       onClick={(event) => {
         event.stopPropagation();
         event.currentTarget.focus();
-        onClick?.({ id: itemId, name: name ?? null, icon: iconName });
+        onClick?.(item);
         select(itemId);
         if (branch) setOpen((value) => !value);
       }}
@@ -142,27 +108,27 @@ export default function ExTreeViewItem({
       }}
       onKeyDown={(event) => {
         if (event.target !== event.currentTarget || event.altKey || event.ctrlKey || event.metaKey) return;
-        const item = event.currentTarget;
+        const element = event.currentTarget;
         if (event.key === "ContextMenu" || (event.shiftKey && event.key === "F10")) {
           if (!hasMenu) return;
           event.preventDefault();
           event.stopPropagation();
-          const bounds = item.firstElementChild?.getBoundingClientRect() ?? item.getBoundingClientRect();
+          const bounds = element.firstElementChild?.getBoundingClientRect() ?? element.getBoundingClientRect();
           openMenu(bounds.left, bounds.bottom);
         } else if (event.key === "ArrowRight") {
           event.preventDefault();
           event.stopPropagation();
           if (branch && !open) setOpen(true);
-          else if (branch) item.querySelector<HTMLLIElement>('[role="group"] > [role="treeitem"]')?.focus();
+          else if (branch) element.querySelector<HTMLLIElement>('[role="group"] > [role="treeitem"]')?.focus();
         } else if (event.key === "ArrowLeft") {
           event.preventDefault();
           event.stopPropagation();
           if (branch && open) setOpen(false);
-          else item.parentElement?.closest<HTMLLIElement>('[role="treeitem"]')?.focus();
+          else element.parentElement?.closest<HTMLLIElement>('[role="treeitem"]')?.focus();
         } else if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
           event.stopPropagation();
-          item.click();
+          element.click();
         }
       }}>
       <div
@@ -200,76 +166,7 @@ export default function ExTreeViewItem({
           {children}
         </ul>
       )}
-      {menu.open &&
-        createPortal(
-          <div
-            ref={menuRef}
-            id={menuId}
-            role="menu"
-            aria-label={`${label} actions`}
-            className={cn(
-              "fixed z-99999",
-              "w-30 grid gap-1",
-              "overflow-y-auto",
-              "rounded-lg border border-border",
-              "ex-glass bg-panel",
-              "shadow-xl",
-              "p-1",
-            )}
-            style={{ left: menu.x, top: menu.y, maxWidth: "calc(100vw - 16px)", maxHeight: "calc(100vh - 16px)" }}
-            onClick={(event) => event.stopPropagation()}
-            onContextMenu={(event) => {
-              event.preventDefault();
-              event.stopPropagation();
-            }}
-            onKeyDown={(event) => {
-              event.stopPropagation();
-              const buttons = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="menuitem"]'));
-              const index = buttons.indexOf(document.activeElement as HTMLButtonElement);
-              if (event.key === "Escape" || event.key === "Tab") {
-                if (event.key === "Escape") event.preventDefault();
-                closeMenu();
-              } else if (["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) {
-                event.preventDefault();
-                const next =
-                  event.key === "Home"
-                    ? 0
-                    : event.key === "End"
-                      ? buttons.length - 1
-                      : (index + (event.key === "ArrowDown" ? 1 : -1) + buttons.length) % buttons.length;
-                buttons[next]?.focus();
-              } else if (event.key.length === 1 && event.key !== " " && !event.ctrlKey && !event.altKey && !event.metaKey) {
-                const match = buttons.find((button) => button.textContent?.toLowerCase().startsWith(event.key.toLowerCase()));
-                if (match) {
-                  event.preventDefault();
-                  match.focus();
-                }
-              }
-            }}>
-            {actions.map((action) => (
-              <ExButton
-                key={action.name}
-                type="button"
-                role="menuitem"
-                tabIndex={-1}
-                variant="text"
-                size="xs"
-                fit={false}
-                textAlign="between"
-                color={action.name === "Delete" ? "danger" : "secondary"}
-                className={cn("min-h-6 focus-visible:outline-2 focus-visible:outline-foreground focus-visible:-outline-offset-2")}
-                rightIcon={action.icon}
-                onClick={(event) => {
-                  event.stopPropagation();
-                  closeMenu();
-                  action.callback?.({ id: itemId, name: name ?? null, icon: iconName });
-                }}>
-                {action.name}
-              </ExButton>
-            ))}
-          </div>,
-          document.body,
-        )}
+      <ExContextMenu id={menuId} position={menuAt} items={menuItems} onClose={() => setMenuAt(null)} aria-label={`${label} actions`} />
     </li>
   );
 }

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import ExCodeBlock from "../lib/components/CodeBlock/ExCodeBlock";
 import ExTable from "../lib/components/Table/ExTable";
 import ExTableCell from "../lib/components/Table/ExTableCell";
@@ -10,6 +11,7 @@ import type { OnThisPage } from "../shared/documentation/OnThisPageDocumentation
 import PageContent from "../shared/documentation/PageContent";
 
 export default function TablePage() {
+  const [selectedRow, setSelectedRow] = useState("Report.pdf");
   const section: OnThisPage[] = [
     { name: "Introduction", link: "#intro" },
     { name: "Basic Usage", link: "#basic-usage" },
@@ -18,6 +20,7 @@ export default function TablePage() {
     { name: "Footer", link: "#footer" },
     { name: "Sort", link: "#sort" },
     { name: "Expandable", link: "#expandable" },
+    { name: "Selectable rows", link: "#selectable" },
     { name: "Cell styles", link: "#cell-styles" },
   ];
 
@@ -634,6 +637,20 @@ export default function TablePage() {
             ))}
           </div>
           <ExCodeBlock language="tsx">{'<ExTable variant="transparent">\n  {/* Header, rows, and footer */}\n</ExTable>'}</ExCodeBlock>
+        </section>
+        <section id="selectable" className="section-anchor mt-8">
+          <h2 className="mb-4 text-xl font-semibold">Selectable rows</h2>
+          <p className="mb-4 text-sm text-muted">Rows take <code>selected</code>, <code>onClick</code>, <code>onDoubleClick</code> and <code>onContextMenu</code>. A mouse is not the only way in: keep a button or link in the row for the keyboard.</p>
+          <ExTable variant="transparent" aria-label="Selectable files">
+            <ExTableRow><ExTableHeader>Name</ExTableHeader><ExTableHeader textAlign="right">Size</ExTableHeader></ExTableRow>
+            {["Report.pdf", "Notes.txt", "Photo.png"].map((name) => (
+              <ExTableRow key={name} selected={selectedRow === name} onClick={() => setSelectedRow(name)}>
+                <ExTableCell><button type="button">{name}</button></ExTableCell>
+                <ExTableCell textAlign="right">24 KB</ExTableCell>
+              </ExTableRow>
+            ))}
+          </ExTable>
+          <ExCodeBlock language="tsx">{'<ExTableRow selected={selected.has(file.id)} onClick={() => select(file.id)} onDoubleClick={() => open(file)}>\n  <ExTableCell>{file.name}</ExTableCell>\n</ExTableRow>'}</ExCodeBlock>
         </section>
         <section id="cell-styles" className="section-anchor mt-8">
           <h2 className="mb-4 text-xl font-semibold">Cell styles</h2>

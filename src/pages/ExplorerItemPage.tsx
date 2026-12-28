@@ -26,8 +26,12 @@ export default function ExExplorerItemPage() {
     { name: "Folder Icon", link: "#folder-icon" },
     { name: "Sizes", link: "#sizes" },
     { name: "Custom Menu", link: "#custom-menu" },
+    { name: "Selection", link: "#selection" },
+    { name: "Drag to Move", link: "#drag-to-move" },
   ];
 
+  const [selected, setSelected] = useState("selection-a");
+  const [loose, setLoose] = useState(["Plan.pdf", "Notes.txt", "Budget.xlsx"]);
   const [folder, setFolder] = useState<ApiFile[]>([]);
   const [media, setMedia] = useState<ApiFile[]>([]);
   const [document, setDocument] = useState<ApiFile[]>([]);
@@ -297,6 +301,89 @@ export default function ExExplorerItemPage() {
     { label: "Move to trash", icon: <Trash2 />, color: "danger", separator: true, onSelect: () => trash("1") },
   ]}
 />`}
+          </ExCodeBlock>
+        </section>
+
+        <section id="selection" className="grid section-anchor gap-5">
+          <div>
+            <h2 className="text-2xl font-semibold">Selection</h2>
+            <p className="mt-2 text-muted">
+              Click to select, double-click to open. <code>selected</code> marks
+              the item, and the event in <code>onClick</code> tells whether Ctrl
+              or Shift was held. <code>onContextMenu</code> runs before the menu
+              opens, so a right click can select the item first.
+            </p>
+          </div>
+          <ExCanvas>
+            <div className="flex flex-wrap gap-2">
+              {["a", "b", "c"].map((name) => (
+                <ExExplorerItem
+                  key={name}
+                  id={`selection-${name}`}
+                  name={`Folder ${name.toUpperCase()}`}
+                  type="folder"
+                  selected={selected === `selection-${name}`}
+                  onClick={() => setSelected(`selection-${name}`)}
+                  onContextMenu={setSelected}
+                />
+              ))}
+            </div>
+          </ExCanvas>
+          <ExCodeBlock language="tsx">
+            {`<ExExplorerItem
+  id={file.id}
+  name={file.name}
+  type={file.type}
+  selected={selected.has(file.id)}
+  onClick={(_, event) => (event?.ctrlKey ? toggle(file.id) : selectOnly(file.id))}
+  onDoubleClick={() => open(file)}
+  onContextMenu={() => selectOnly(file.id)}
+/>`}
+          </ExCodeBlock>
+        </section>
+
+        <section id="drag-to-move" className="grid section-anchor gap-5">
+          <div>
+            <h2 className="text-2xl font-semibold">Drag to Move</h2>
+            <p className="mt-2 text-muted">
+              Drag a file onto the folder. <code>dragItems</code> are the ids
+              that move along, so pass all selected ones to move them together;{" "}
+              <code>onDropItems</code> makes a folder receive them.{" "}
+              <code>ExTableRow</code> takes the same props,{" "}
+              <code>ExBreadcrumbsItem</code> can receive items, and{" "}
+              <code>useExDragMove</code> does it for any other element. Dragging
+              needs a mouse, so also offer the move in a menu.
+            </p>
+          </div>
+          <ExCanvas>
+            <div className="flex flex-wrap items-center gap-2">
+              <ExExplorerItem
+                id="drop-folder"
+                name={`Archive (${3 - loose.length})`}
+                type="folder"
+                menu={[]}
+                onDropItems={(names) => setLoose((current) => current.filter((name) => !names.includes(name)))}
+              />
+              {loose.map((name) => (
+                <ExExplorerItem key={name} id={name} name={name} type="" menu={[]} dragItems={[name]} dragLabel={name} />
+              ))}
+            </div>
+          </ExCanvas>
+          <ExCodeBlock language="tsx">
+            {`const moving = selected.has(item.id) ? [...selected] : [item.id];
+
+<ExExplorerItem
+  id={item.id}
+  name={item.name}
+  type={item.type}
+  dragItems={moving}
+  dragLabel={moving.length > 1 ? \`\${moving.length} items\` : item.name}
+  onDropItems={item.type === "folder" ? (ids) => move(ids, item.id) : undefined}
+/>
+
+// Any other element, such as a sidebar link
+const { dragProps, over } = useExDragMove({ onDropItems: (ids) => move(ids, folder.id) });
+<a {...dragProps} className={over ? "bg-primary-soft" : ""}>{folder.name}</a>`}
           </ExCodeBlock>
         </section>
       </div>

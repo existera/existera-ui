@@ -12,6 +12,7 @@ import LinkPage from "../pages/LinkPage";
 import BadgePage from "../pages/BadgePage";
 import AlertPage from "../pages/AlertPage";
 import BreadcrumbsPage from "../pages/BreadcrumbsPage";
+import ContextMenuPage from "../pages/ContextMenuPage";
 import DropdownPage from "../pages/DropdownPage";
 import TooltipPage from "../pages/TooltipPage";
 import InputPage from "../pages/InputPage";
@@ -103,6 +104,10 @@ export const router = createBrowserRouter([
               {
                 path: "breadcrumbs",
                 element: <BreadcrumbsPage />,
+              },
+              {
+                path: "context-menu",
+                element: <ContextMenuPage />,
               },
               {
                 path: "dropdown",

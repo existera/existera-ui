@@ -17,12 +17,22 @@ import { ExTableContext } from "./ExTableContext";
 import type { ExTableRowProps } from "./props/ExTableProps";
 import type { TableElement, TableExpandElement } from "./types/ExTableType";
 import { cn } from "../../utils/Utils";
+import { dragMoveClass, useExDragMove } from "../../utils/useExDragMove";
 
 export default function ExTableRow({
   id,
   expandable = false,
+  selected,
+  onClick,
+  onDoubleClick,
+  onContextMenu,
+  dragItems,
+  dragLabel,
+  onDropItems,
+  canDrop,
   children,
 }: ExTableRowProps) {
+  const drag = useExDragMove({ dragItems, dragLabel, onDropItems, canDrop });
   const table = useContext(ExTableContext);
   const open = id ? (table?.expandedRows.has(id) ?? false) : false;
   const items = Children.toArray(children);
@@ -49,15 +59,23 @@ export default function ExTableRow({
   return (
     <Fragment>
       <tr
+        {...drag.dragProps}
         role="row"
+        aria-selected={selected}
         className={cn(
           "border-b border-border",
           !isHeaderRow && expandable && "cursor-pointer transition-colors",
-          table.variant === "transparent"
+          selected
+            ? "bg-primary-soft"
+            : table.variant === "transparent"
             ? "bg-transparent"
             : cn("bg-surface-2", open ? "bg-surface-3" : "hover:bg-surface-3"),
+          dragMoveClass(drag),
         )}
-        onClick={() => {
+        onDoubleClick={onDoubleClick}
+        onContextMenu={onContextMenu}
+        onClick={(event) => {
+          onClick?.(event);
           if (!isHeaderRow && expandable && id) {
             table?.toggleRow(id);
           }

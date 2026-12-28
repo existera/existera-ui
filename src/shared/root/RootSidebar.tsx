@@ -169,6 +169,13 @@ export default function RootSidebar({ isOpen, onClosed }: RootSidebarProps) {
                 <ExLink
                   size="lg"
                   weight="medium"
+                  onClick={() => handleNavigate("/docs/components/context-menu")}
+                >
+                  Context Menu
+                </ExLink>
+                <ExLink
+                  size="lg"
+                  weight="medium"
                   onClick={() => handleNavigate("/docs/components/dropdown")}
                 >
                   Dropdown
