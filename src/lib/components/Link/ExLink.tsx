@@ -10,6 +10,7 @@ import {
   LinkWeightClass,
 } from "./class/ExLinkClass";
 import { cn } from "../../utils/Utils";
+import { isScriptUrl, openUrl } from "../../utils/openUrl";
 
 const ExLink = forwardRef<HTMLAnchorElement, ExLinkProps>(
   (
@@ -46,7 +47,7 @@ const ExLink = forwardRef<HTMLAnchorElement, ExLinkProps>(
       if (e.defaultPrevented) {
         return;
       }
-      if (navigate && to) {
+      if (navigate && to && !isScriptUrl(to)) {
         e.preventDefault();
         navigate(to);
         return;
@@ -54,11 +55,11 @@ const ExLink = forwardRef<HTMLAnchorElement, ExLinkProps>(
       switch (openMode) {
         case "tab":
           e.preventDefault();
-          window.open(finalHref, "_blank", "noopener,noreferrer");
+          openUrl(finalHref);
           break;
         case "window":
           e.preventDefault();
-          window.open(finalHref, "_blank", "popup=yes,width=1200,height=800");
+          openUrl(finalHref, "popup=yes,width=1200,height=800");
           break;
         case "self":
         default:
@@ -66,7 +67,7 @@ const ExLink = forwardRef<HTMLAnchorElement, ExLinkProps>(
       }
     };
     const computedTarget = openMode === "tab" ? "_blank" : target;
-    const computedRel = openMode === "tab" ? "noopener noreferrer" : rel;
+    const computedRel = openMode === "tab" ? "noopener noreferrer" : (rel ?? (target === "_blank" ? "noopener noreferrer" : undefined));
 
     return (
       <Component

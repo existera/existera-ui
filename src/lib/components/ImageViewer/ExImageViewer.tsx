@@ -5,6 +5,7 @@ import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Download, Image, RotateCcw, 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useFocusTrap } from "../../hooks/useFocusTrap";
+import { openUrl } from "../../utils/openUrl";
 import ExButton from "../Button/ExButton";
 import type { ExImageViewerProps } from "./props/ExImageViewerProps";
 
@@ -120,7 +121,7 @@ export default function ExImageViewer({
       URL.revokeObjectURL(objectUrl);
     } catch (error) {
       console.error(error);
-      window.open(imageUrl, "_blank");
+      openUrl(imageUrl);
     }
   };
 

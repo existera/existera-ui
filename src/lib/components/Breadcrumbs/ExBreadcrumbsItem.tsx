@@ -2,6 +2,7 @@
 
 import type { MouseEvent } from "react";
 import { cn } from "../../utils/Utils";
+import { isScriptUrl, openUrl } from "../../utils/openUrl";
 import type { ExBreadcrumbsItemProps } from "./props/ExBreadcrumbsItemProps";
 
 export default function ExBreadcrumbsItem({
@@ -28,7 +29,7 @@ export default function ExBreadcrumbsItem({
     if (active) return;
     onClick?.(e);
     if (e.defaultPrevented) return;
-    if (navigate && to) {
+    if (navigate && to && !isScriptUrl(to)) {
       e.preventDefault();
       navigate(to);
       return;
@@ -36,12 +37,12 @@ export default function ExBreadcrumbsItem({
     switch (openMode) {
       case "tab":
         e.preventDefault();
-        window.open(finalHref, "_blank", "noopener,noreferrer");
+        openUrl(finalHref);
         break;
 
       case "window":
         e.preventDefault();
-        window.open(finalHref, "_blank", "popup=yes,width=1200,height=800");
+        openUrl(finalHref, "popup=yes,width=1200,height=800");
         break;
 
       case "self":

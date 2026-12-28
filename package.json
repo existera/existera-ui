@@ -44,6 +44,7 @@
     "test:video": "node scripts/check-video-player.mjs",
     "test:thumbnail": "node scripts/check-thumbnail.mjs",
     "test:forms": "node scripts/check-form-controls.mjs",
+    "test:injection": "node scripts/check-injection.mjs",
     "test:security": "npm audit --audit-level=high",
     "test:a11y": "playwright test",
     "test:a11y:install": "playwright install chromium"
