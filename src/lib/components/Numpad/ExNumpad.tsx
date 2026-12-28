@@ -46,7 +46,7 @@ export default function ExNumpad({
             keySizes[size],
             key === "0" && "col-start-2",
             disabled
-              ? "cursor-not-allowed bg-surface-2 text-muted"
+              ? "cursor-not-allowed bg-field-disabled text-muted"
               : key === "backspace"
                 ? "cursor-pointer bg-danger-soft text-danger hover:bg-danger-soft/80 active:bg-danger-soft/80"
                 : "cursor-pointer bg-field text-foreground hover:border-field-hover hover:bg-surface-4",

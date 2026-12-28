@@ -51,7 +51,8 @@
 
   --color-border: #e2e8f0;
 
-  --color-field: #edf0f4;
+  --color-field: #f0f3f6;
+  --color-field-disabled: #dce1e8;
   --color-field-border: #cbd5e1;
   --color-field-hover: #94a3b8;
   --color-field-focus: var(--color-primary);
@@ -107,6 +108,7 @@
   --color-border: rgba(255, 255, 255, 0.075);
 
   --color-field: #17171a;
+  --color-field-disabled: var(--color-surface-4);
   --color-field-border: #2e2e35;
   --color-field-hover: #71717a;
   --color-field-focus: var(--color-primary);
@@ -152,7 +154,8 @@
   --color-foreground: #0f172a;
   --color-muted: #536176;
   --color-border: #e2e8f0;
-  --color-field: #edf0f4;
+  --color-field: #f0f3f6;
+  --color-field-disabled: #dce1e8;
   --color-field-border: #7d8798;
   --color-field-hover: #626e80;
   --color-field-focus: var(--color-primary);
@@ -191,6 +194,7 @@
   --color-muted: #a1a1aa;
   --color-border: rgba(255, 255, 255, 0.075);
   --color-field: #17171a;
+  --color-field-disabled: var(--color-surface-4);
   --color-field-border: #72727d;
   --color-field-hover: #8b8b98;
   --color-field-focus: var(--color-primary);
@@ -237,7 +241,8 @@
 
   --color-border: #e5e5e5;
 
-  --color-field: #ededed;
+  --color-field: #f1f1f1;
+  --color-field-disabled: #dddddd;
   --color-field-border: #d4d4d4;
   --color-field-hover: #a3a3a3;
   --color-field-focus: var(--color-primary);
@@ -273,6 +278,7 @@
   --color-border: rgba(255, 255, 255, 0.08);
 
   --color-field: #171717;
+  --color-field-disabled: var(--color-surface-4);
   --color-field-border: #2e2e2e;
   --color-field-hover: #737373;
   --color-field-focus: var(--color-primary);
