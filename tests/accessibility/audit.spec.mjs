@@ -513,6 +513,21 @@ test("Mention suggestions stand right above the text cursor and follow it",async
   await input.fill("Hi @a");
   await expect.poll(async()=>{const box=await popup.boundingBox(),at=await input.boundingBox();return box.y-(at.y+at.height);}).toBeGreaterThan(6);
 });
+test("An empty choice of a select shows instead of the placeholder",async({page})=>{
+  const field=page.getByLabel("Visibility",{exact:true}), clear=field.locator("..").getByRole("button",{name:"Clear selection"});
+  const shown=()=>field.evaluate(node=>node.selectedOptions[0].label);
+  await expect(field.locator("option")).toHaveText(["All","Public"]);
+  expect(await shown()).toBe("All");
+  await expect(clear).toHaveCount(0);
+  await field.selectOption("public");
+  await clear.click();
+  expect(await shown()).toBe("All");
+  await field.selectOption("public");
+  await field.selectOption("");
+  expect(await shown()).toBe("All");
+  await expect(page.getByLabel("Country",{exact:true}).locator("option").first()).toHaveText("Choose country");
+  await expect(page.getByLabel("Username",{exact:true})).toHaveAttribute("autocomplete","username");
+});
 for(const theme of ["light","dark"]){
   test(`${theme}: an open menu does not look like the panel behind it`,async({page},testInfo)=>{
     await page.evaluate(value=>{ document.documentElement.dataset.theme=value; },theme);

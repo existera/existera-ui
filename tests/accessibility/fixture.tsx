@@ -25,6 +25,8 @@ export default function Fixture() {
       <label htmlFor="email">Email</label><UI.ExInput id="email" type="email" state="error" aria-describedby="email-error" /><p id="email-error">Enter a valid email address.</p>
       <label htmlFor="notes">Notes</label><UI.ExTextarea id="notes" placeholder="Additional information" />
       <label htmlFor="country">Country</label><UI.ExSelect id="country" placeholder="Choose country" option={[{value:"id",label:"Indonesia"},{value:"sg",label:"Singapore"}]} />
+      <label htmlFor="visibility">Visibility</label><UI.ExSelect id="visibility" clearable option={[{value:"",label:"All"},{value:"public",label:"Public"}]} />
+      <label htmlFor="username">Username</label><UI.ExInput id="username" autoComplete="username" />
       <label htmlFor="team">Team</label><UI.ExComboBox id="team" placeholder="Choose team"><UI.ExComboBoxItem value="design" label="Design" /><UI.ExComboBoxItem value="engineering" label="Engineering" /></UI.ExComboBox>
       <label htmlFor="date">Start date</label><UI.ExDatePicker id="date" placeholder="Choose date" />
       <UI.ExDateRange id="range" aria-label="Date range" />
