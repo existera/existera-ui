@@ -15,7 +15,10 @@ export interface MentionState {
 }
 
 export interface PopupPosition {
-  top: number;
+  /** Set below the text cursor; `bottom` is set above it. */
+  top?: number;
+  bottom?: number;
   left: number;
   width: number;
+  maxHeight: number;
 }

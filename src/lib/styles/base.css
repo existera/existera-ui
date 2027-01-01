@@ -1,5 +1,6 @@
 @import "./theme.css";
 @import "./glass.css";
+@import "./popup.css";
 @import "../components/Calendar/ExCalendar.css";
 @import "../components/Widget/ExWidget.css";
 

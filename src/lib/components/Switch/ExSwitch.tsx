@@ -27,7 +27,7 @@ export default function ExSwitch({
   const currentChecked = isControlled ? checked : internalChecked;
 
   const buttonRef = useRef<HTMLButtonElement>(null);
-  useImperativeHandle(ref, () => buttonRef.current!);
+  useImperativeHandle(ref, () => buttonRef.current!, []);
   const inputRef = useNativeField<HTMLInputElement>(undefined, (element) => {
     const next = isControlled ? checked : defaultChecked;
     if (!isControlled) setInternalChecked(next);

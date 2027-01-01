@@ -1,0 +1,23 @@
+/*
+ * Menus, lists and pickers that open over the page. They get a surface of their own, because the
+ * panel or sidebar behind them has the color of every other surface.
+ */
+@layer components {
+  .ex-popup {
+    border-color: var(--color-popup-border);
+    box-shadow: var(--shadow-popup);
+  }
+
+  /* Glass has its own way to stand apart. */
+  :root:not([data-material="glass"]:not([data-contrast="more"])) .ex-popup {
+    --color-surface: var(--color-background);
+  }
+
+  /* On dark, what is closer is lighter; hovered and chosen entries move up with it. */
+  [data-theme="dark"]:not([data-material="glass"]:not([data-contrast="more"])) .ex-popup {
+    --color-surface: color-mix(in srgb, var(--color-foreground) 8%, var(--color-background));
+    --color-surface-2: color-mix(in srgb, var(--color-foreground) 12%, var(--color-background));
+    --color-surface-3: color-mix(in srgb, var(--color-foreground) 16%, var(--color-background));
+    --color-surface-4: color-mix(in srgb, var(--color-foreground) 21%, var(--color-background));
+  }
+}

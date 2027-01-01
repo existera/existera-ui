@@ -28,6 +28,7 @@ export default function ToastPage() {
       name: "Advance Usage",
       link: "#advance-usage",
     },
+    { name: "Action", link: "#action" },
   ];
 
   const toast = useToast();
@@ -400,6 +401,39 @@ export default function ToastPage() {
 >
   Custom
 </button>`}
+          </ExCodeBlock>
+        </section>
+
+        <section id="action" className="grid gap-5 section-anchor">
+          <div>
+            <h3 className="text-2xl font-semibold">Action</h3>
+            <p className="text-muted text-md">
+              An <code>action</code> puts a button in the toast, which closes once it is pressed. <code>show()</code> returns an id, so{" "}
+              <code>close(id)</code> can take a toast away from elsewhere.
+            </p>
+          </div>
+
+          <ExCanvas>
+            <ExButton
+              onClick={() =>
+                toast.show({
+                  type: "success",
+                  title: "Note deleted.",
+                  duration: 5000,
+                  action: { label: "Undo", onClick: () => toast.success("The note is back.") },
+                })
+              }>
+              Delete note
+            </ExButton>
+          </ExCanvas>
+
+          <ExCodeBlock language="tsx">
+            {`toast.show({
+  type: "success",
+  title: "Note deleted.",
+  duration: 5000,
+  action: { label: "Undo", onClick: restoreNote },
+});`}
           </ExCodeBlock>
         </section>
       </div>

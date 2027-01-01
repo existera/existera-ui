@@ -102,9 +102,8 @@ export default function ExContextMenu({ id, position, items, onClose, "aria-labe
         "fixed z-99999",
         "w-max min-w-30 max-w-[calc(100vw-16px)] grid gap-1",
         "max-h-[calc(100vh-16px)] overflow-y-auto",
-        "rounded-lg border border-border",
-        "ex-glass bg-panel",
-        "shadow-xl",
+        "rounded-lg border",
+        "ex-popup ex-glass bg-panel",
         "p-1",
       )}
       onClick={keepInside}

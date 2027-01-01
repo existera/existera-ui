@@ -226,7 +226,7 @@ export default function ExDatePickerCalendar({
         minWidth: Math.max(style.minWidth, 260),
         visibility: style.visibility,
       }}
-      className="rounded-lg ex-glass border border-border bg-panel shadow-lg overflow-hidden"
+      className="rounded-lg ex-popup ex-glass border bg-panel overflow-hidden"
       onMouseDown={(e) => {
         // Keep focus in the date input while picking with the pointer; clicks still fire.
         if ((e.target as HTMLElement).closest("select,input,textarea")) return;

@@ -9,11 +9,13 @@ import { forwardRef, useEffect, useId, useState } from "react";
 import { RadiusSizeClass } from "../../styles/Radius";
 import { cn } from "../../utils/Utils";
 import type { ExCheckboxProps } from "./props/ExCheckboxProps";
+import ExChoiceText from "../Choice/ExChoiceText";
 import { sizeMap } from "./class/ExCheckboxClass";
 
 const ExCheckbox = forwardRef<HTMLInputElement, ExCheckboxProps>(
   (
     {
+      icon,
       label,
       description,
       error,
@@ -22,6 +24,8 @@ const ExCheckbox = forwardRef<HTMLInputElement, ExCheckboxProps>(
       indeterminate = false,
       disabled = false,
       size = "md",
+      align = "start",
+      className,
       radius = "default",
       onChecked,
       onChange,
@@ -69,7 +73,12 @@ const ExCheckbox = forwardRef<HTMLInputElement, ExCheckboxProps>(
 
     return (
       <label
-        className={cn("group flex min-h-6 items-start select-none gap-2", disabled ? "cursor-not-allowed opacity-55" : "cursor-pointer")}>
+        className={cn(
+          "group flex min-h-6 select-none gap-2",
+          align === "center" ? "items-center" : "items-start",
+          disabled ? "cursor-not-allowed opacity-55" : "cursor-pointer",
+          className,
+        )}>
         <span className={cn("relative flex shrink-0 items-center justify-center", styles.box)}>
           <input
             {...nativeProps}
@@ -123,27 +132,16 @@ const ExCheckbox = forwardRef<HTMLInputElement, ExCheckboxProps>(
           </motion.span>
         </span>
 
-        {(label || description || error) && (
-          <span className="min-w-0 flex-1">
-            {label && (
-              <span
-                id={labelId}
-                className={cn("block leading-tight", styles.text, "font-medium", error ? "text-danger" : "text-foreground")}>
-                {label}
-              </span>
-            )}
-            {description && (
-              <span id={descriptionId} className="mt-1 block text-xs leading-relaxed text-muted">
-                {description}
-              </span>
-            )}
-            {error && (
-              <span id={errorId} className="mt-1 block text-xs leading-relaxed text-danger">
-                {error}
-              </span>
-            )}
-          </span>
-        )}
+        <ExChoiceText
+          icon={icon}
+          label={label}
+          description={description}
+          error={error}
+          textClass={styles.text}
+          labelId={labelId}
+          descriptionId={descriptionId}
+          errorId={errorId}
+        />
       </label>
     );
   },

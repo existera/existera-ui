@@ -654,7 +654,7 @@ export default function TablePage() {
         </section>
         <section id="cell-styles" className="section-anchor mt-8">
           <h2 className="mb-4 text-xl font-semibold">Cell styles</h2>
-          <p className="mb-4 text-sm text-muted">Cells and headers take a <code>className</code>: center them, cut off long text, or leave a column out on phones.</p>
+          <p className="mb-4 text-sm text-muted">Cells and headers take a <code>className</code>: center them, cut off long text, or leave a column out on phones. A component that renders one cell may stand in a row as well.</p>
           <ExTable variant="transparent" aria-label="Files">
             <ExTableRow><ExTableHeader>Name</ExTableHeader><ExTableHeader className="max-sm:hidden">Uploaded</ExTableHeader><ExTableHeader textAlign="right">Size</ExTableHeader></ExTableRow>
             <ExTableRow>

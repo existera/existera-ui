@@ -3,7 +3,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { JSDOM } from "jsdom";
 
-const fields = ["Input", "Select", "Textarea", "ComboBox", "DatePicker", "DateRange", "TimeSelector", "InputOperator"];
+const fields = ["Input", "Select", "Textarea", "ComboBox", "DatePicker", "DateRange", "DateTimePicker", "TimeSelector", "InputOperator"];
 for (const name of fields) {
   const { default: Component } = await import(`../dist/components/${name}/Ex${name}.js`);
   for (const state of ["default", "error", "success"]) {

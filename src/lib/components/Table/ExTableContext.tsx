@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext } from "react";
+import { createContext, type ReactNode } from "react";
 import type { ExTableContextValue } from "./props/ExTableProps";
 
 export const ExTableContext = createContext<ExTableContextValue>({
@@ -11,3 +11,6 @@ export const ExTableContext = createContext<ExTableContextValue>({
 });
 
 ExTableContext.displayName = "ExTableContext";
+
+/** The button that opens the details, for the first cell of an expandable row. */
+export const ExTableExpanderContext = createContext<ReactNode>(null);

@@ -138,7 +138,7 @@ export default function ExTreeViewItem({
           TreeViewSizeClass[size],
           selected === itemId && "bg-primary/15 font-semibold hover:bg-primary/20 dark:bg-primary/35 dark:hover:bg-primary/40",
         )}>
-        <span aria-hidden="true" className="flex size-4 shrink-0 items-center">
+        <span aria-hidden="true" data-tree-arrow className="flex size-4 shrink-0 items-center">
           {branch && <ChevronRight className={cn("size-4 transition-transform motion-reduce:transition-none", open && "rotate-90")} />}
         </span>
         {renderedIcon && (

@@ -1,14 +1,23 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { Check } from "lucide-react";
 import { cn } from "../../utils/Utils";
 import { DropdownIconSizeClass, DropdownItemSizeClass } from "./class/ExDropdownClass";
 import { useExDropdown } from "./ExDropdownProps";
 
+const itemColor = {
+  default: { text: "", hover: "hover:bg-surface-2" },
+  warning: { text: "text-warning", hover: "hover:bg-warning-soft" },
+  danger: { text: "text-danger", hover: "hover:bg-danger-soft" },
+};
+
 type Props = {
   children: ReactNode;
-  /** "danger" is for entries that delete or remove something. */
-  color?: "default" | "danger";
+  /** "danger" is for entries that delete or remove something, "warning" for ones to think about first. */
+  color?: "default" | "warning" | "danger";
+  /** For a menu that picks one of several: a check marks the chosen item. Leave it out for actions. */
+  selected?: boolean;
   leftIcon?: ReactNode;
   rightIcon?: ReactNode;
   onClick?: () => void;
@@ -21,6 +30,7 @@ type Props = {
 export default function ExDropdownItem({
   children,
   color = "default",
+  selected,
   leftIcon,
   rightIcon,
   onClick,
@@ -72,7 +82,8 @@ export default function ExDropdownItem({
       id={id}
       ref={itemRef}
       data-value={value}
-      role="menuitem"
+      role={selected === undefined ? "menuitem" : "menuitemradio"}
+      aria-checked={selected}
       aria-disabled={disabled || undefined}
       tabIndex={-1}
       onKeyDown={handleKeyDown}
@@ -81,13 +92,19 @@ export default function ExDropdownItem({
         "flex w-full cursor-pointer items-center transition-colors",
         "focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
         DropdownItemSizeClass[size],
-        color === "danger" && "text-danger",
-        disabled ? "cursor-not-allowed opacity-50" : color === "danger" ? "hover:bg-danger-soft" : "hover:bg-surface-2",
+        itemColor[color].text,
+        disabled ? "cursor-not-allowed opacity-50" : itemColor[color].hover,
       )}
     >
       {leftIcon && <span aria-hidden="true" className={cn("shrink-0", DropdownIconSizeClass[size])}>{leftIcon}</span>}
       {children}
       {rightIcon && <span aria-hidden="true" className={cn("ml-auto shrink-0 pl-2", DropdownIconSizeClass[size])}>{rightIcon}</span>}
+      {/* Takes its room in every item, so the menu keeps its width. */}
+      {selected !== undefined && (
+        <span aria-hidden="true" className={cn("ml-auto shrink-0 pl-2", DropdownIconSizeClass[size], !selected && "invisible")}>
+          <Check />
+        </span>
+      )}
     </div>
   );
 }

@@ -232,6 +232,13 @@ export default function RootSidebar({ isOpen, onClosed }: RootSidebarProps) {
                 <ExLink
                   size="lg"
                   weight="medium"
+                  onClick={() => handleNavigate("/docs/components/date-time-picker")}
+                >
+                  Date Time Picker
+                </ExLink>
+                <ExLink
+                  size="lg"
+                  weight="medium"
                   onClick={() =>
                     handleNavigate("/docs/components/time-selector")
                   }

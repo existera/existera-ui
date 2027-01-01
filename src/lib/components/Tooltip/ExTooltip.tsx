@@ -1,9 +1,13 @@
 "use client";
 
-import { useState, useRef, useEffect, useCallback, Fragment, useId, isValidElement, cloneElement, type HTMLAttributes } from "react";
+import { useState, useRef, useEffect, useLayoutEffect, useCallback, Fragment, useId, isValidElement, cloneElement, type HTMLAttributes } from "react";
 import { createPortal } from "react-dom";
 import { cn, usePrefersReducedMotion } from "../../utils/Utils";
 import type { ExTooltipProps } from "./props/ExTooltipProps";
+
+/** The least room between the tooltip and the edge of the window. */
+const EDGE = 8;
+const OPPOSITE = { top: "bottom", bottom: "top", left: "right", right: "left" } as const;
 
 // Focus that follows Tab navigation shows the tooltip; focus restored by a closing
 // flyout or modal (after Escape, Enter or a click) does not.
@@ -31,7 +35,8 @@ export default function ExTooltip({
   const childElement = isValidElement<HTMLAttributes<HTMLElement>>(children) && children.type !== Fragment ? children : null;
   const childIsControl = childElement && (typeof childElement.type !== "string" || ["button", "a", "input", "select", "textarea"].includes(childElement.type) || (childElement.props.tabIndex ?? -1) >= 0);
   const [open, setOpen] = useState(false);
-  const [coords, setCoords] = useState({ top: 0, left: 0 });
+  // `side` is `position`, or the opposite one where that has no room; `shift` keeps the tooltip off the window's edge.
+  const [{ top, left, side, shift }, setPlacement] = useState({ top: 0, left: 0, side: position, shift: 0 });
 
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const rafRef = useRef<number | null>(null);
@@ -99,11 +104,16 @@ export default function ExTooltip({
 
     const rect = wrapperRef.current.getBoundingClientRect();
     const gap = 10;
+    const width = tooltipRef.current?.offsetWidth ?? 0;
+    const height = tooltipRef.current?.offsetHeight ?? 0;
+    const room = { top: rect.top, bottom: window.innerHeight - rect.bottom, left: rect.left, right: window.innerWidth - rect.right };
+    const needed = (position === "top" || position === "bottom" ? height : width) + gap + EDGE;
+    const side = room[position] < needed && room[OPPOSITE[position]] >= needed ? OPPOSITE[position] : position;
 
     let top = 0;
     let left = 0;
 
-    if (position === "top" || position === "bottom") {
+    if (side === "top" || side === "bottom") {
       if (align === "start") {
         left = rect.left - 11;
       } else if (align === "center") {
@@ -112,14 +122,14 @@ export default function ExTooltip({
         left = rect.right + 11;
       }
 
-      top = position === "top" ? rect.top - gap : rect.bottom + gap + 2;
+      top = side === "top" ? rect.top - gap : rect.bottom + gap + 2;
 
-      if (position === "top") {
+      if (side === "top") {
         top = rect.top - gap - 2;
       }
     }
 
-    if (position === "left" || position === "right") {
+    if (side === "left" || side === "right") {
       if (align === "start") {
         top = rect.top;
       } else if (align === "center") {
@@ -128,16 +138,20 @@ export default function ExTooltip({
         top = rect.bottom;
       }
 
-      left = position === "left" ? rect.left - gap : rect.right + gap;
+      left = side === "left" ? rect.left - gap : rect.right + gap;
     }
 
-    setCoords((prev) => {
-      if (Math.abs(prev.top - top) < 1 && Math.abs(prev.left - left) < 1) {
-        return prev;
-      }
+    let shift = 0;
+    if (side === "top" || side === "bottom") {
+      const start = align === "start" ? left : align === "center" ? left - width / 2 : left - width;
+      shift = Math.max(EDGE, Math.min(start, window.innerWidth - width - EDGE)) - start;
+    }
 
-      return { top, left };
-    });
+    setPlacement((prev) =>
+      prev.side === side && Math.abs(prev.top - top) < 1 && Math.abs(prev.left - left) < 1 && Math.abs(prev.shift - shift) < 1
+        ? prev
+        : { top, left, side, shift },
+    );
   }, [position, align]);
 
   const startLoop = useCallback(() => {
@@ -202,6 +216,11 @@ export default function ExTooltip({
     return () => stopLoop();
   }, [open, startLoop, stopLoop]);
 
+  // Its size is only known once it is there.
+  useLayoutEffect(() => {
+    if (open) updatePosition();
+  }, [open, content, updatePosition]);
+
   useEffect(() => {
     if (!open) return;
 
@@ -231,19 +250,19 @@ export default function ExTooltip({
   }, [open, hide]);
 
   const transform =
-    position === "top"
+    side === "top"
       ? align === "start"
         ? "translate(0, -100%)"
         : align === "center"
           ? "translate(-50%, -100%)"
           : "translate(-100%, -100%)"
-      : position === "bottom"
+      : side === "bottom"
         ? align === "start"
           ? "translate(0, 0)"
           : align === "center"
             ? "translate(-50%, 0)"
             : "translate(-100%, 0)"
-        : position === "left"
+        : side === "left"
           ? align === "start"
             ? "translate(-100%, 0)"
             : align === "center"
@@ -258,19 +277,19 @@ export default function ExTooltip({
   const arrowBase = "absolute w-0 h-0";
 
   const arrowClass =
-    position === "top"
+    side === "top"
       ? align === "start"
         ? "bottom-[-6px] left-3 border-l-[6px] border-r-[6px] border-t-[6px] border-l-transparent border-r-transparent border-t-neutral-800/90"
         : align === "center"
           ? "bottom-[-6px] left-1/2 -translate-x-1/2 border-l-[6px] border-r-[6px] border-t-[6px] border-l-transparent border-r-transparent border-t-neutral-800/90"
           : "bottom-[-6px] right-3 border-l-[6px] border-r-[6px] border-t-[6px] border-l-transparent border-r-transparent border-t-neutral-800/90"
-      : position === "bottom"
+      : side === "bottom"
         ? align === "start"
           ? "top-[-6px] left-3 border-l-[6px] border-r-[6px] border-b-[6px] border-l-transparent border-r-transparent border-b-neutral-800/90"
           : align === "center"
             ? "top-[-6px] left-1/2 -translate-x-1/2 border-l-[6px] border-r-[6px] border-b-[6px] border-l-transparent border-r-transparent border-b-neutral-800/90"
             : "top-[-6px] right-3 border-l-[6px] border-r-[6px] border-b-[6px] border-l-transparent border-r-transparent border-b-neutral-800/90"
-        : position === "left"
+        : side === "left"
           ? align === "start"
             ? "right-[-6px] top-3 border-t-[6px] border-b-[6px] border-l-[6px] border-t-transparent border-b-transparent border-l-neutral-800/90"
             : align === "center"
@@ -335,21 +354,21 @@ export default function ExTooltip({
             onMouseEnter={() => { if (timeoutRef.current) clearTimeout(timeoutRef.current); }}
             onMouseLeave={() => { if (!clickable && !hasKeyboardFocus()) hide(); }}
             className={cn(
-              "ex-glass-blur fixed z-99999 w-fit rounded-md bg-neutral-800/90 px-2 py-1.5 text-xs text-white shadow-md",
+              "ex-glass-blur fixed z-99999 w-max max-w-[min(20rem,calc(100vw-1rem))] wrap-break-word rounded-md bg-neutral-800/90 px-2 py-1.5 text-xs text-white shadow-md",
               "will-change-transform",
               "pointer-events-auto",
               contentClassName,
             )}
             style={{
-              top: coords.top,
-              left: coords.left,
+              top,
+              left: left + shift,
               transform,
               transition: prefersReducedMotion ? "none" : undefined,
             }}
             role="tooltip"
             aria-hidden={!open}>
             {content}
-            <div className={cn(arrowBase, arrowClass)} />
+            <div className={cn(arrowBase, arrowClass)} style={{ transform: `translateX(${-shift}px)` }} />
           </div>,
           document.body,
         )}

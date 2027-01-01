@@ -20,7 +20,8 @@ export type ExDropdownCtxType = {
   toggle: () => void;
   close: () => void;
   setOpen: (v: boolean) => void;
-  setAlign: (v: ExDropdownAlign) => void;
+  /** Marks a press or focus as inside the menu, also when it is in a portal opened from it. */
+  keepOpenFor: (e: React.SyntheticEvent) => void;
   setArrowKeyNavigation: (v: boolean) => void;
   registerMenuItem: (el: HTMLDivElement | null) => void;
   unregisterMenuItem: (el: HTMLDivElement | null) => void;

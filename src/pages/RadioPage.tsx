@@ -1,3 +1,4 @@
+import { Archive, Inbox } from "lucide-react";
 import { useState } from "react";
 import ExRadio from "../lib/components/Radio/ExRadio";
 import ExCodeBlock from "../lib/components/CodeBlock/ExCodeBlock";
@@ -23,6 +24,7 @@ export default function RadioPage() {
       name: "Size",
       link: "#size",
     },
+    { name: "Icon & Alignment", link: "#icon-alignment" },
   ];
 
   const [selected, setSelected] = useState("active");
@@ -160,6 +162,32 @@ export default function RadioPage() {
 <ExRadio size="md" label="Medium" />
 
 <ExRadio size="lg" label="Large" />`}
+          </ExCodeBlock>
+        </section>
+
+        <section id="icon-alignment" className="grid gap-5 section-anchor">
+          <div>
+            <h3 className="text-2xl font-semibold">Icon &amp; Alignment</h3>
+            <p className="text-muted text-md">
+              An <code>icon</code> stands before the label, which may be any element. <code>align="center"</code> suits a label of one line, and{" "}
+              <code>className</code> styles the whole clickable area.
+            </p>
+          </div>
+
+          <ExCanvas>
+            <div className="max-w-60">
+              <ExRadio name="folder" align="center" className="min-h-9 rounded-lg px-2 hover:bg-surface-3" icon={<Inbox size={16} />} label="Inbox" />
+              <ExRadio name="folder" align="center" className="min-h-9 rounded-lg px-2 hover:bg-surface-3" icon={<Archive size={16} />} label="Archive" />
+            </div>
+          </ExCanvas>
+
+          <ExCodeBlock language="tsx">
+            {`<ExRadio
+  align="center"
+  className="min-h-9 rounded-lg px-2 hover:bg-surface-3"
+  icon={<Inbox size={16} />}
+  label="Inbox"
+/>`}
           </ExCodeBlock>
         </section>
       </div>

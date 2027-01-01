@@ -101,6 +101,8 @@ export default function ExToastProvider({ children }: ExToastProviderProps) {
           remove(id);
         }, toast.duration);
       }
+
+      return id;
     },
     [remove],
   );
@@ -108,8 +110,9 @@ export default function ExToastProvider({ children }: ExToastProviderProps) {
   const value = useMemo(
     () => ({
       show,
+      close: remove,
     }),
-    [show],
+    [show, remove],
   );
 
   return (

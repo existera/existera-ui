@@ -38,6 +38,8 @@ export type { ExOption } from "./components/ComboBox/props/ExComboBoxItemProps";
 export { default as ExComboBoxItem } from "./components/ComboBox/ExComboBoxItem";
 export { default as ExDatePicker } from "./components/DatePicker/ExDatePicker";
 export type { ExDatePickerProps } from "./components/DatePicker/props/ExDatePickerProps";
+export { default as ExDateTimePicker } from "./components/DateTimePicker/ExDateTimePicker";
+export type { ExDateTimePickerProps } from "./components/DateTimePicker/props/ExDateTimePickerProps";
 export { default as ExDateRange } from "./components/DateRange/ExDateRange";
 export { default as ExContextMenu } from "./components/ContextMenu/ExContextMenu";
 export type { ExContextMenuItem, ExContextMenuPosition, ExContextMenuProps } from "./components/ContextMenu/props/ExContextMenuProps";

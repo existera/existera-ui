@@ -85,6 +85,7 @@ export default function Fixture() {
       {badgeVisible && <UI.ExBadge dismissible onDismiss={()=>setBadgeVisible(false)}>Active filter</UI.ExBadge>}
       <UI.ExChatBubble media="/existera-ui-dark.svg" mediaType="image" mediaAlt="Existera logo" showAvatar={false} />
       <ToastTrigger />
+      <NewControls />
     </section>
     <section aria-labelledby="dialogs"><h2 id="dialogs">Dialogs and viewers</h2><div className="samples">
       <UI.ExButton onClick={() => setDialog("modal")}>Open modal</UI.ExButton>
@@ -125,8 +126,34 @@ function SelectableFiles() {
       onContextMenu={event => { event.preventDefault(); setSelected(name); setMenuAt({x:event.clientX,y:event.clientY}); }}><UI.ExTableCell><button type="button">{name}</button></UI.ExTableCell></UI.ExTableRow>)}
   </UI.ExTable><UI.ExContextMenu aria-label="Row actions" position={menuAt} onClose={() => setMenuAt(null)} items={[{label:"Download",onSelect:()=>{}},{label:"Clear",color:"danger",separator:true,onSelect:()=>setSelected("")}]} /></>;
 }
+const NameCell = ({ name }: { name: string }) => <UI.ExTableCell>{name}</UI.ExTableCell>;
+function NewControls() {
+  const [sort, setSort] = useState("name");
+  const [when, setWhen] = useState("");
+  const [alignRight, setAlignRight] = useState(false);
+  const [refCalls, setRefCalls] = useState(0);
+  const [countRef] = useState(() => (node: HTMLInputElement | null) => { if (node) setRefCalls(count => count + 1); });
+  return <>
+    <fieldset><legend>Move to</legend>
+      <UI.ExRadio size="sm" name="move" align="center" className="px-2" icon={<svg data-testid="radio-icon" width={16} height={16} />} label={<>Inbox <b>3</b></>} />
+      <UI.ExCheckbox size="sm" align="center" label={<em>Rich label</em>} description={<span>Rich details</span>} />
+    </fieldset>
+    <UI.ExDropdown size="sm" defaultAlign={alignRight ? "right" : "left"}><UI.ExDropdown.Trigger><UI.ExButton className="w-60">Sort files</UI.ExButton></UI.ExDropdown.Trigger><UI.ExDropdown.Content>
+      {["name","size"].map(key => <UI.ExDropdown.Item key={key} selected={sort === key} onSelect={() => setSort(key)}>By {key}</UI.ExDropdown.Item>)}
+      <UI.ExDropdown.Item color="warning">Report file</UI.ExDropdown.Item></UI.ExDropdown.Content></UI.ExDropdown>
+    <UI.ExButton onClick={() => setAlignRight(true)}>Align right</UI.ExButton>
+    <UI.ExDropdown><UI.ExDropdown.Trigger><UI.ExButton>Send later</UI.ExButton></UI.ExDropdown.Trigger><UI.ExDropdown.Content>
+      <UI.ExDropdown.Item>Tomorrow</UI.ExDropdown.Item><UI.ExDatePicker id="menu-date" aria-label="Send date" /></UI.ExDropdown.Content></UI.ExDropdown>
+    <div style={{position:"fixed",top:4,right:4}}><UI.ExTooltip content="A name near the edge"><UI.ExButton iconOnly aria-label="Edge">E</UI.ExButton></UI.ExTooltip></div>
+    <UI.ExDateTimePicker id="when" name="when" aria-label="Publish" min="2027-01-10T09:00" value={when} onChange={setWhen} /><p data-testid="when">{when}</p>
+    <UI.ExInput ref={countRef} aria-label="Counted" /><p data-testid="ref-calls">{refCalls}</p>
+    <UI.ExTable aria-label="Composed"><UI.ExTableRow><UI.ExTableHeader>Composed</UI.ExTableHeader></UI.ExTableRow>
+      <UI.ExTableRow id="composed" expandable><NameCell name="Composed cell" /><UI.ExTableCell>Plain cell</UI.ExTableCell><UI.ExTableExpand>Composed details</UI.ExTableExpand></UI.ExTableRow></UI.ExTable>
+    <UI.ExTreeView aria-label="Flat folders"><UI.ExTreeViewItem id="flat" name="Flat" icon="folder" /></UI.ExTreeView></>;
+}
 function ToastTrigger() {
   const { show } = UI.useToast();
-  return <UI.ExButton onClick={() => show({type:"success", title:"Saved", description:"Your changes were saved",duration:0})}>Show notification</UI.ExButton>;
+  const [undone, setUndone] = useState(0);
+  return <><UI.ExButton onClick={() => show({type:"success",title:"Note deleted",duration:0,action:{label:`Undo`,onClick:()=>setUndone(count=>count+1)}})}>Delete note</UI.ExButton><p data-testid="undone">{undone}</p><UI.ExButton onClick={() => show({type:"success", title:"Saved", description:"Your changes were saved",duration:0})}>Show notification</UI.ExButton></>;
 }
 createRoot(document.getElementById("root")!).render(<UI.ExToastProvider><UI.ExUploadProvider uploadButton><Fixture /></UI.ExUploadProvider></UI.ExToastProvider>);

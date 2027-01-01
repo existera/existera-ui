@@ -43,7 +43,7 @@ export default function MentionPage() {
         <section id="basic-usage" className="space-y-4">
           <div className="space-y-1">
             <h2 className="text-xl font-semibold">Basic Usage</h2>
-            <p className="text-sm text-muted">Type @ followed by a username to mention someone.</p>
+            <p className="text-sm text-muted">Type @ followed by a username to mention someone. The list opens right above the text cursor and follows it.</p>
           </div>
 
           <input
