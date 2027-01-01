@@ -50,6 +50,8 @@
   --color-muted: #59687f;
 
   --color-border: #e2e8f0;
+  --color-popup-border: #cbd5e1;
+  --shadow-popup: 0 12px 32px rgba(15, 23, 42, 0.2), 0 3px 8px rgba(15, 23, 42, 0.1);
 
   --color-field: #f0f3f6;
   --color-field-disabled: #dce1e8;
@@ -106,6 +108,9 @@
   --color-muted: #a1a1aa;
 
   --color-border: rgba(255, 255, 255, 0.075);
+  --color-popup-border: rgba(255, 255, 255, 0.18);
+  /* Black needs much more of it to show on a dark surface. */
+  --shadow-popup: 0 14px 36px rgba(0, 0, 0, 0.75), 0 3px 8px rgba(0, 0, 0, 0.5);
 
   --color-field: #17171a;
   --color-field-disabled: var(--color-surface-4);

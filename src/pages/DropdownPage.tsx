@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { ExInput } from "@/lib";
 import ExButton from "../lib/components/Button/ExButton";
 import ExCodeBlock from "../lib/components/CodeBlock/ExCodeBlock";
@@ -8,6 +9,7 @@ import PageContent from "../shared/documentation/PageContent";
 import { FolderInput, Search, SquarePen, Trash2 } from "lucide-react";
 
 export default function DropdownPage() {
+  const [sort, setSort] = useState("name");
   const section: OnThisPage[] = [
     {
       name: "Introduction",
@@ -29,6 +31,7 @@ export default function DropdownPage() {
       name: "Items",
       link: "#items",
     },
+    { name: "Choice", link: "#choice" },
   ];
 
   return (
@@ -208,7 +211,7 @@ export default function DropdownPage() {
             <h3 className="text-2xl font-semibold">Items</h3>
             <p className="text-md text-muted">
               <code>size</code> on the dropdown sets the size of its items. An item takes an icon on either side, and{" "}
-              <code>color="danger"</code> for deleting or removing.
+              <code>color="danger"</code> for deleting or removing, or <code>color="warning"</code> for what needs a second thought.
             </p>
           </div>
           <ExCanvas>
@@ -235,6 +238,35 @@ export default function DropdownPage() {
     <ExDropdown.Item color="danger" rightIcon={<Trash2 />}>Delete</ExDropdown.Item>
   </ExDropdown.Content>
 </ExDropdown>`}
+          </ExCodeBlock>
+        </section>
+
+        <section id="choice" className="grid gap-5 section-anchor">
+          <div>
+            <h3 className="text-2xl font-semibold">Choice</h3>
+            <p className="text-muted text-md">
+              With <code>selected</code> a menu picks one of several, and a check marks the chosen item. Fields such as a date picker may stand in the
+              menu too; it stays open while they are used.
+            </p>
+          </div>
+
+          <ExCanvas>
+            <ExDropdown size="sm">
+              <ExDropdown.Trigger>
+                <ExButton variant="outline" color="secondary">Sort by {sort}</ExButton>
+              </ExDropdown.Trigger>
+              <ExDropdown.Content>
+                {["name", "size", "date"].map((key) => (
+                  <ExDropdown.Item key={key} selected={sort === key} onSelect={() => setSort(key)}>By {key}</ExDropdown.Item>
+                ))}
+              </ExDropdown.Content>
+            </ExDropdown>
+          </ExCanvas>
+
+          <ExCodeBlock language="tsx">
+            {`<ExDropdown.Item selected={sort === "name"} onSelect={() => setSort("name")}>
+  By name
+</ExDropdown.Item>`}
           </ExCodeBlock>
         </section>
       </div>

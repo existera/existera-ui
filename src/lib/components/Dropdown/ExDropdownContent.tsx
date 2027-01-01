@@ -15,7 +15,7 @@ type Placement = "top" | "bottom";
 const GAP = 6;
 
 export default function ExDropdownContent({ children, id }: Props) {
-  const { open, triggerRef, contentRef, setContentRef, align, handleContentKeyDown, menuId, triggerId, setMenuId } = useExDropdown();
+  const { open, triggerRef, contentRef, setContentRef, align, keepOpenFor, handleContentKeyDown, menuId, triggerId, setMenuId } = useExDropdown();
   useEffect(() => { if (id) setMenuId(id); }, [id, setMenuId]);
   const registerPortalRef = useRegisterModalPortal<HTMLDivElement>();
 
@@ -142,7 +142,10 @@ export default function ExDropdownContent({ children, id }: Props) {
         transform,
         zIndex: 9999,
       }}
-      className="rounded-lg ex-glass border border-border bg-panel p-1 shadow-sm"
+      className="rounded-lg ex-popup ex-glass border bg-panel p-1"
+      // React passes the events of nested portals on to here, before `document` gets them.
+      onMouseDownCapture={keepOpenFor}
+      onFocusCapture={keepOpenFor}
       onKeyDown={(e) => {
         handleContentKeyDown(e);
       }}

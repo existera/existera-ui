@@ -6,20 +6,23 @@ import { useNativeField } from "../../hooks/useNativeField";
 import { AnimatePresence, motion } from "framer-motion";
 import { forwardRef, useEffect, useId, useState } from "react";
 import clsx from "clsx";
+import { cn } from "../../utils/Utils";
+import ExChoiceText, { type ExChoiceTextProps } from "../Choice/ExChoiceText";
 
-export interface ExRadioProps extends ExFormFieldProps<HTMLInputElement> {
+export interface ExRadioProps extends ExFormFieldProps<HTMLInputElement>, ExChoiceTextProps {
   id?: string;
   name?: string;
   value?: string;
   onChange?: (checked: boolean) => void;
-  label?: string;
-  description?: string;
-  error?: string;
   checked?: boolean;
   defaultChecked?: boolean;
   disabled?: boolean;
   size?: "xs" | "sm" | "md" | "lg";
   onChecked?: (checked: boolean) => void;
+  /** "center" suits a label of one line; the default keeps the box at the first line of a longer one. */
+  align?: "start" | "center";
+  /** Styles the whole clickable area, such as "min-h-9 rounded-lg px-2 hover:bg-surface-3". */
+  className?: string;
 }
 
 const sizeMap = {
@@ -52,6 +55,7 @@ const sizeMap = {
 const ExRadio = forwardRef<HTMLInputElement, ExRadioProps>(
   (
     {
+      icon,
       label,
       description,
       error,
@@ -59,6 +63,8 @@ const ExRadio = forwardRef<HTMLInputElement, ExRadioProps>(
       defaultChecked = false,
       disabled = false,
       size = "md",
+      align = "start",
+      className,
       onChecked,
       onChange,
       readOnly = false,
@@ -125,10 +131,12 @@ const ExRadio = forwardRef<HTMLInputElement, ExRadioProps>(
 
     return (
       <label
-        className={clsx(
-          "group flex min-h-6 select-none items-start",
+        className={cn(
+          "group flex min-h-6 select-none",
+          align === "center" ? "items-center" : "items-start",
           styles.gap,
           disabled ? "cursor-not-allowed opacity-55" : "cursor-pointer",
+          className,
         )}>
         <span className={clsx("relative flex shrink-0 items-center justify-center", styles.box)}>
           <input
@@ -182,27 +190,16 @@ const ExRadio = forwardRef<HTMLInputElement, ExRadioProps>(
           </motion.span>
         </span>
 
-        {(label || description || error) && (
-          <span className="min-w-0 flex-1">
-            {label && (
-              <span
-                id={labelId}
-                className={clsx("block leading-tight", styles.text, "font-medium", error ? "text-danger" : "text-foreground")}>
-                {label}
-              </span>
-            )}
-            {description && (
-              <span id={descriptionId} className="mt-1 block text-xs leading-relaxed text-muted">
-                {description}
-              </span>
-            )}
-            {error && (
-              <span id={errorId} className="mt-1 block text-xs leading-relaxed text-danger">
-                {error}
-              </span>
-            )}
-          </span>
-        )}
+        <ExChoiceText
+          icon={icon}
+          label={label}
+          description={description}
+          error={error}
+          textClass={styles.text}
+          labelId={labelId}
+          descriptionId={descriptionId}
+          errorId={errorId}
+        />
       </label>
     );
   },

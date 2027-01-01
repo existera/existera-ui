@@ -377,3 +377,159 @@ test("Standard visual palette and subtle unfocused borders are retained",async({
   }
   await expect(page.getByRole("link",{name:"Jump to forms",exact:true})).toHaveCSS("text-decoration-line","none");
 });
+
+test("Radio and checkbox take rich labels, an icon and centering",async({page})=>{
+  const radio=page.getByRole("radio",{name:"Inbox 3",exact:true});
+  await page.getByTestId("radio-icon").click({force:true});
+  await expect(radio).toBeChecked();
+  const middle=async locator=>{const box=await locator.boundingBox();return box.y+box.height/2;};
+  expect(Math.abs(await middle(radio)-await middle(page.getByTestId("radio-icon")))).toBeLessThan(1);
+  await expect(page.getByRole("checkbox",{name:"Rich label",exact:true})).toHaveAccessibleDescription("Rich details");
+});
+test("Dropdown marks the chosen item and follows a changed alignment",async({page},testInfo)=>{
+  const trigger=page.getByRole("button",{name:"Sort files",exact:true});
+  const item=name=>page.getByRole("menuitemradio",{name,exact:true});
+  await trigger.click();
+  await expect(item("By name")).toBeFocused();
+  await expect(item("By name")).toHaveAttribute("aria-checked","true");
+  await expect(page.getByRole("menuitem",{name:"Report file",exact:true})).toHaveClass(/text-warning/);
+  await scan(page,testInfo,"sort-menu",'[role="menu"]');
+  await page.keyboard.press("ArrowDown");await page.keyboard.press("Enter");
+  await page.getByRole("button",{name:"Align right",exact:true}).click();
+  await trigger.click();
+  await expect(item("By size")).toHaveAttribute("aria-checked","true");
+  const edge=async locator=>{const box=await locator.boundingBox();return box.x+box.width;};
+  await expect.poll(async()=>Math.abs(await edge(page.getByRole("menu"))-await edge(trigger))).toBeLessThan(2);
+});
+test("A date picker inside a dropdown keeps the menu open",async({page})=>{
+  await page.getByRole("button",{name:"Send later",exact:true}).click();
+  await expect(page.getByRole("menuitem",{name:"Tomorrow",exact:true})).toBeFocused();
+  await page.keyboard.press("Tab");
+  const date=page.locator("#menu-date");
+  await expect(date).toBeFocused();
+  const day=page.getByRole("dialog").locator("[data-calendar-day]:not(:disabled)").nth(10);
+  await day.click();
+  await expect(date).not.toHaveValue("");
+  await expect(page.getByRole("menu")).toBeVisible();
+  await date.click();await date.press("ArrowDown");
+  await expect.poll(()=>page.getByRole("dialog").evaluate(node=>node.contains(document.activeElement))).toBe(true);
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(()=>page.getByRole("dialog").evaluate(node=>node.contains(document.activeElement))).toBe(true);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(page.getByRole("menu")).toBeVisible();
+  await page.getByRole("heading",{level:1}).click();
+  await expect(page.getByRole("menu")).toHaveCount(0);
+});
+test("A tooltip at the corner stays in the window on one line",async({page})=>{
+  await page.getByRole("button",{name:"Edge",exact:true}).hover();
+  const tooltip=page.getByRole("tooltip");
+  await expect(tooltip).toBeVisible();
+  const box=await tooltip.boundingBox();
+  const {width}=page.viewportSize();
+  expect(box.y).toBeGreaterThanOrEqual(0);
+  expect(box.x+box.width).toBeLessThanOrEqual(width);
+  expect(box.height).toBeLessThan(36);
+});
+test("A toast action runs once and closes the toast",async({page})=>{
+  await page.getByRole("button",{name:"Delete note",exact:true}).click();
+  await page.getByRole("button",{name:"Undo",exact:true}).click();
+  await expect(page.getByText("Note deleted",{exact:true})).toHaveCount(0);
+  await expect(page.getByTestId("undone")).toHaveText("1");
+});
+test("Date and time share one field and one value",async({page},testInfo)=>{
+  const date=page.locator("#when");
+  const value=page.getByTestId("when");
+  await date.fill("10-01-2027");
+  await expect(value).toHaveText("");
+  await expect(date).toHaveValue("10-01-2027");
+  const hour=page.getByRole("combobox",{name:"Publish hour",exact:true});
+  await hour.click();
+  await page.getByRole("button",{name:"hour 08",exact:true}).click();
+  await expect(value).toHaveText("2027-01-10T08:00");
+  await expect(date).toHaveAttribute("aria-invalid","true");
+  await hour.click();
+  await page.getByRole("button",{name:"hour 14",exact:true}).click();
+  await expect(value).toHaveText("2027-01-10T14:00");
+  await expect(date).not.toHaveAttribute("aria-invalid");
+  await expect(page.locator('input[name="when"]')).toHaveValue("2027-01-10T14:00");
+  await page.keyboard.press("Escape");
+  await scan(page,testInfo,"date-time",'[role="group"][aria-label="Publish"]');
+  await date.fill("");
+  await expect(value).toHaveText("");
+  await expect(hour).toHaveValue("");
+});
+test("A stable ref is given the field once",async({page})=>{
+  const input=page.getByRole("textbox",{name:"Counted",exact:true});
+  await input.fill("abc");
+  await expect(page.getByTestId("ref-calls")).toHaveText("1");
+});
+test("Cells may be components, also the first one of an expandable row",async({page})=>{
+  const row=page.getByRole("row",{name:/Composed cell/});
+  await expect(row.getByRole("cell")).toHaveCount(2);
+  await expect(row.getByRole("button",{name:"Show details"})).toHaveCount(1);
+  await row.getByRole("button",{name:"Show details"}).click();
+  await expect(page.getByText("Composed details",{exact:true})).toBeVisible();
+});
+test("A tree without branches keeps no room for arrows",async({page})=>{
+  const arrow=name=>page.getByRole("treeitem",{name,exact:true}).locator("[data-tree-arrow]").first();
+  await expect(arrow("Flat")).toBeHidden();
+  await expect(arrow("Project")).toBeVisible();
+});
+test("Mention suggestions stand right above the text cursor and follow it",async({page})=>{
+  await page.evaluate(()=>{ document.body.style.paddingBottom="1000px"; document.querySelector("#mention").style.paddingLeft="0"; });
+  const popup=page.getByRole("listbox",{name:"Mention suggestions"}).locator("..");
+  const gapAbove=async top=>{const box=await popup.boundingBox();return top-(box.y+box.height);};
+  const toBottom=id=>page.locator(id).evaluate(node=>window.scrollBy(0,node.getBoundingClientRect().top-500));
+  const textWidth=(id,text)=>page.locator(id).evaluate((node,text)=>{
+    const context=document.createElement("canvas").getContext("2d");context.font=getComputedStyle(node).font;return context.measureText(text).width;
+  },text);
+
+  await toBottom("#mention");
+  const input=page.locator("#mention");
+  await input.fill("Thanks for the review @a");
+  await expect(page.getByRole("option",{name:/Alex Smith/})).toBeVisible();
+  const field=await input.boundingBox();
+  await expect.poll(async()=>Math.abs(await gapAbove(field.y)-8)).toBeLessThan(1.5);
+  const expected=field.x+await textWidth("#mention","Thanks for the review @a");
+  expect(Math.abs((await popup.boundingBox()).x-expected)).toBeLessThan(3);
+  await input.fill("@a");
+  await expect.poll(async()=>(await popup.boundingBox()).x).toBeLessThan(expected-50);
+  await page.keyboard.press("Escape");
+
+  await toBottom("#notes");
+  const notes=page.locator("#notes");
+  const lineTop=line=>notes.evaluate((node,line)=>{
+    const style=getComputedStyle(node);
+    return node.getBoundingClientRect().top+node.clientTop+parseFloat(style.paddingTop)+parseFloat(style.lineHeight)*line-node.scrollTop;
+  },line);
+  await notes.fill("One\n@a");
+  await expect(popup).toBeVisible();
+  // The cursor is a little shorter than its line.
+  await expect.poll(async()=>{const gap=await gapAbove(await lineTop(1));return gap>2&&gap<9;}).toBe(true);
+
+  await page.evaluate(()=>{ document.body.style.paddingBottom="0"; });
+  await input.evaluate(node=>window.scrollBy(0,node.getBoundingClientRect().top-60));
+  await input.fill("Hi @a");
+  await expect.poll(async()=>{const box=await popup.boundingBox(),at=await input.boundingBox();return box.y-(at.y+at.height);}).toBeGreaterThan(6);
+});
+for(const theme of ["light","dark"]){
+  test(`${theme}: an open menu does not look like the panel behind it`,async({page},testInfo)=>{
+    await page.evaluate(value=>{ document.documentElement.dataset.theme=value; },theme);
+    await page.getByRole("button",{name:"Sort files",exact:true}).click();
+    const menu=page.getByRole("menu");
+    const look=()=>menu.evaluate(node=>{
+      const panel=document.createElement("div");
+      panel.style.cssText="background:var(--color-surface);border:1px solid var(--color-border)";
+      document.body.append(panel);
+      const [a,b]=[getComputedStyle(node),getComputedStyle(panel)];
+      const result={background:a.backgroundColor!==b.backgroundColor,border:a.borderTopColor!==b.borderTopColor,shadow:a.boxShadow!=="none"};
+      panel.remove();
+      return result;
+    });
+    await expect.poll(look).toEqual({background:true,border:true,shadow:true});
+    await page.getByRole("menuitemradio",{name:"By size"}).hover();
+    await expect.poll(()=>page.getByRole("menuitemradio",{name:"By size"}).evaluate(node=>getComputedStyle(node).backgroundColor!==getComputedStyle(node.closest("[role=menu]")).backgroundColor)).toBe(true);
+    await scan(page,testInfo,`${theme}-popup`,'[role="menu"]');
+  });
+}

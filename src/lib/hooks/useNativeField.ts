@@ -9,7 +9,7 @@ export function useNativeField<T extends HTMLInputElement | HTMLTextAreaElement 
   useEffect(() => {
     resetRef.current = reset;
   });
-  useImperativeHandle(forwardedRef, () => ref.current!);
+  useImperativeHandle(forwardedRef, () => ref.current!, []);
   useEffect(() => {
     const element = ref.current;
     const form = element?.form;

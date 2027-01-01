@@ -96,6 +96,9 @@ export default function SidebarDocumentation() {
           <ExLink navigate={navigate} to="/docs/components/date-range">
             Date Range
           </ExLink>
+          <ExLink navigate={navigate} to="/docs/components/date-time-picker">
+            Date Time Picker
+          </ExLink>
           <ExLink navigate={navigate} to="/docs/components/time-selector">
             Time Selector
           </ExLink>

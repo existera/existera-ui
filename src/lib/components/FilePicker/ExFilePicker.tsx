@@ -19,7 +19,7 @@ export default function ExFilePicker({
   "aria-label": ariaLabel,
 }: ExFilePickerProps) {
   const inputRef = useRef<HTMLInputElement>(null);
-  useImperativeHandle(ref, () => inputRef.current!);
+  useImperativeHandle(ref, () => inputRef.current!, []);
   const hasFile = !!file;
   const fileName = typeof File !== "undefined" && file instanceof File ? file.name : file?.name;
   const handleClick = () => {

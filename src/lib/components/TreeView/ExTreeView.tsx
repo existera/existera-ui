@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import { ExTreeViewContext } from "./context/ExTreeViewContext";
+import { cn } from "../../utils/Utils";
 import type { ExTreeViewProps } from "./props/ExTreeViewProps";
 
 function visibleItems(root: HTMLUListElement) {
@@ -120,7 +121,11 @@ export default function ExTreeView({
         aria-label={labelledBy ? undefined : label}
         aria-labelledby={labelledBy}
         onKeyDown={handleKeyDown}
-        className="m-0 flex min-w-0 list-none flex-col gap-1 p-1 text-foreground">
+        className={cn(
+          "m-0 flex min-w-0 list-none flex-col gap-1 p-1 text-foreground",
+          // Without a single branch there is no arrow to keep room for.
+          "[&:not(:has([aria-expanded]))_[data-tree-arrow]]:hidden",
+        )}>
         {children}
       </ul>
     </ExTreeViewContext.Provider>

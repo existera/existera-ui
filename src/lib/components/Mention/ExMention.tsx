@@ -6,12 +6,10 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Search, UserRound } from "lucide-react";
 import { cn } from "../../utils/Utils";
 
+import { popupPosition } from "./utils/popupPosition";
 import type { ExMentionProps } from "./props/ExMentionProps";
 import type { ExMentionUser, MentionTarget, MentionState, PopupPosition } from "./types/ExMentionType";
 
-const POPUP_WIDTH = 280;
-const POPUP_HEIGHT = 300;
-const POPUP_GAP = 8;
 const EMPTY_USERS: ExMentionUser[] = [];
 
 function isMentionInput(target: EventTarget | null): target is MentionTarget {
@@ -39,21 +37,6 @@ function getMention(element: MentionTarget): MentionState | null {
   };
 }
 
-function getPosition(element: MentionTarget): PopupPosition {
-  const rect = element.getBoundingClientRect();
-  const width = Math.min(POPUP_WIDTH, Math.max(200, window.innerWidth - 16));
-  const left = Math.max(8, Math.min(rect.left, window.innerWidth - width - 8));
-  const below = window.innerHeight - rect.bottom;
-  const above = rect.top;
-  const showAbove = below < POPUP_HEIGHT + POPUP_GAP && above > below;
-
-  return {
-    top: showAbove ? Math.max(8, rect.top - Math.min(POPUP_HEIGHT, above - POPUP_GAP) - POPUP_GAP) : rect.bottom + POPUP_GAP,
-    left,
-    width,
-  };
-}
-
 export default function ExMention({
   users = EMPTY_USERS,
   onSearch,
@@ -73,7 +56,7 @@ export default function ExMention({
     maxResults: number;
     results: ExMentionUser[];
   } | null>(null);
-  const [position, setPosition] = useState<PopupPosition>({ top: 0, left: 0, width: POPUP_WIDTH });
+  const [position, setPosition] = useState<PopupPosition>({ left: 0, width: 0, maxHeight: 0 });
   const [selectedIndex, setSelectedIndex] = useState(0);
   const canSearch = mention !== null && mention.query.length >= minQueryLength;
   const currentResult =
@@ -113,7 +96,7 @@ export default function ExMention({
     selectedIndexRef.current = 0;
 
     if (next) {
-      setPosition(getPosition(next.element));
+      setPosition(popupPosition(next.element, next.end));
     } else {
       setSearchResult(null);
     }
@@ -133,6 +116,27 @@ export default function ExMention({
 
     updateMention(null);
   }, [updateMention]);
+
+  const reposition = useCallback(() => {
+    const current = mentionRef.current;
+
+    if (!current) return;
+
+    if (!current.element.isConnected || document.activeElement !== current.element) {
+      closeMention();
+      return;
+    }
+
+    setPosition(popupPosition(current.element, current.end));
+  }, [closeMention]);
+
+  // A field that grows with its text moves the cursor after the key was handled.
+  useEffect(() => {
+    if (!mention) return;
+    const observer = new ResizeObserver(reposition);
+    observer.observe(mention.element);
+    return () => observer.disconnect();
+  }, [mention, reposition]);
 
   const detectMention = useCallback(
     (target: EventTarget | null) => {
@@ -288,19 +292,6 @@ export default function ExMention({
       }
     };
 
-    const reposition = () => {
-      const current = mentionRef.current;
-
-      if (!current) return;
-
-      if (!current.element.isConnected || document.activeElement !== current.element) {
-        closeMention();
-        return;
-      }
-
-      setPosition(getPosition(current.element));
-    };
-
     document.addEventListener("input", handleInput);
     document.addEventListener("click", handleClick);
     document.addEventListener("focusout", handleBlur);
@@ -320,7 +311,7 @@ export default function ExMention({
       window.removeEventListener("resize", reposition);
       window.removeEventListener("scroll", reposition, true);
     };
-  }, [detectMention, closeMention]);
+  }, [detectMention, closeMention, reposition]);
 
   useEffect(() => {
     if (!mention || mention.query.length < minQueryLength) return;
@@ -378,18 +369,20 @@ export default function ExMention({
   }, [mention, minQueryLength, popupId, loading, results, selectedIndex]);
 
   if (typeof document === "undefined") return null;
+  // Slides in from the side of the cursor.
+  const offset = position.bottom === undefined ? -4 : 4;
   return createPortal(
     <AnimatePresence>
       {mention && mention.query.length >= minQueryLength && (
         <motion.div
           ref={popupRef}
-          initial={reducedMotion ? false : { opacity: 0, y: -4, scale: 0.98 }}
+          initial={reducedMotion ? false : { opacity: 0, y: offset, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={reducedMotion ? undefined : { opacity: 0, y: -4, scale: 0.98 }}
+          exit={reducedMotion ? undefined : { opacity: 0, y: offset, scale: 0.98 }}
           transition={{ duration: 0.16, ease: "easeOut" }}
-          style={{ position: "fixed", top: position.top, left: position.left, width: position.width, zIndex: 9999 }}
-          className={cn("overflow-hidden rounded-lg ex-glass border border-border bg-panel shadow-lg", className)}>
-          <div id={popupId} role="listbox" aria-label="Mention suggestions" aria-busy={loading} className="ex-textarea-scroll max-h-64 overflow-y-auto scroll-smooth p-1 motion-reduce:scroll-auto">
+          style={{ position: "fixed", top: position.top, bottom: position.bottom, left: position.left, width: position.width, zIndex: 9999 }}
+          className={cn("overflow-hidden rounded-lg ex-popup ex-glass border bg-panel", className)}>
+          <div id={popupId} role="listbox" aria-label="Mention suggestions" aria-busy={loading} style={{ maxHeight: position.maxHeight }} className="ex-textarea-scroll overflow-y-auto scroll-smooth p-1 motion-reduce:scroll-auto">
             {loading ? (
               <div role="status" className="flex items-center justify-center gap-2 px-3 py-4 text-xs text-muted">
                 <Search className="size-3.5 animate-pulse" />

@@ -15,13 +15,12 @@ export default function ExDropdownRoot({ children, defaultAlign = "left", disabl
   const [menuId, setMenuId] = useState(baseId + "-menu");
   const [triggerId, setTriggerId] = useState(baseId + "-trigger");
   const [open, setOpen] = useState(false);
-  const [align, setAlign] = useState<ExDropdownAlign>(defaultAlign);
   const [arrowKeyNavigation, setArrowKeyNavigation] = useState(false);
   const triggerRef = useRef<HTMLDivElement | null>(null);
   const contentRef = useRef<HTMLDivElement | null>(null);
   const menuItemsRef = useRef<Array<HTMLDivElement | null>>([]);
   const pendingFocus = useRef<"first" | "last" | null>(null);
-  const items = useCallback(() => Array.from(contentRef.current?.querySelectorAll<HTMLDivElement>('[role="menuitem"]:not([aria-disabled="true"])') ?? [])
+  const items = useCallback(() => Array.from(contentRef.current?.querySelectorAll<HTMLDivElement>('[role^="menuitem"]:not([aria-disabled="true"])') ?? [])
     .filter(item => item.closest('[role="menu"]') === contentRef.current), []);
   const focusTrigger = useCallback(() => {
     const trigger = triggerRef.current;
@@ -51,8 +50,16 @@ export default function ExDropdownRoot({ children, defaultAlign = "left", disabl
   };
   const handleContentKeyDown = (e: React.KeyboardEvent) => {
     if (e.defaultPrevented) return;
-    if (e.key === "Tab") { close(); return; }
+    const target = e.target as Element;
+    // A calendar or menu opened from in here is a portal, whose keys arrive here as well.
+    if (!contentRef.current?.contains(target)) return;
     if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(); return; }
+    if (e.key === "Tab") {
+      // With fields in the menu, Tab goes on to them.
+      if (!contentRef.current.querySelector("input, select, textarea, button, a[href]")) close();
+      return;
+    }
+    if (target.closest("input, select, textarea, [contenteditable]")) return;
     const list = items();
     const index = list.indexOf(document.activeElement as HTMLDivElement);
     if (["ArrowDown", "ArrowUp", "Home", "End"].includes(e.key)) {
@@ -65,9 +72,12 @@ export default function ExDropdownRoot({ children, defaultAlign = "left", disabl
       if (match) { e.preventDefault(); match.focus(); }
     }
   };
+  const insideEvent = useRef<Event | null>(null);
+  const keepOpenFor = useCallback((e: React.SyntheticEvent) => { insideEvent.current = e.nativeEvent; }, []);
   useEffect(() => {
     if (!open) return;
     const outside = (e: Event) => {
+      if (insideEvent.current === e) return;
       if (triggerRef.current?.contains(e.target as Node) || contentRef.current?.contains(e.target as Node)) return;
       setOpen(false); setArrowKeyNavigation(false);
     };
@@ -75,7 +85,7 @@ export default function ExDropdownRoot({ children, defaultAlign = "left", disabl
     document.addEventListener("focusin", outside);
     return () => { document.removeEventListener("mousedown", outside); document.removeEventListener("focusin", outside); };
   }, [open]);
-  return <ExDropdownCtx.Provider value={{ size, open: open && !disabled, setOpen, toggle, close, disabled, align, setAlign,
+  return <ExDropdownCtx.Provider value={{ size, open: open && !disabled, setOpen, toggle, close, disabled, align: defaultAlign, keepOpenFor,
     menuId, triggerId, setMenuId, setTriggerId, arrowKeyNavigation, setArrowKeyNavigation,
     triggerRef, contentRef, setContentRef, registerMenuItem, unregisterMenuItem, menuItemsRef, handleTriggerKeyDown, handleContentKeyDown }}>{children}</ExDropdownCtx.Provider>;
 }

@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 export type ExContextMenuItem = {
   label: string;
   icon?: ReactNode;
-  color?: "secondary" | "danger";
+  color?: "secondary" | "warning" | "danger";
   /** Draws a line above this entry. */
   separator?: boolean;
   onSelect: () => void;

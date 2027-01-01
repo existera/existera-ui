@@ -1,8 +1,15 @@
 "use client";
 
 import { useContext, type ReactNode } from "react";
-import { ToastContext } from "./props/ExToastProps";
+import { ToastContext, type ToastContextType } from "./props/ExToastProps";
+import type { ToastType } from "./types/ExToastType";
 
+const helper =
+  (show: ToastContextType["show"], type: ToastType, defaultTitle: string) =>
+  (description: string, title = defaultTitle, duration = 3000, content?: ReactNode) =>
+    show({ title, description, duration, type, content });
+
+/** Every way to show a toast returns its id, for `close`. */
 export default function useToast() {
   const context = useContext(ToastContext);
 
@@ -10,63 +17,13 @@ export default function useToast() {
     throw new Error("useToast must be used inside ExToastProvider.");
   }
 
+  const { show, close } = context;
   return {
-    show: context.show,
-    success(
-      description: string,
-      title = "Success",
-      duration = 3000,
-      content: ReactNode,
-    ) {
-      context.show({
-        title,
-        description,
-        duration,
-        type: "success",
-        content,
-      });
-    },
-    error(
-      description: string,
-      title = "Error",
-      duration = 3000,
-      content: ReactNode,
-    ) {
-      context.show({
-        title,
-        description,
-        duration,
-        type: "danger",
-        content,
-      });
-    },
-    warning(
-      description: string,
-      title = "Warning",
-      duration = 3000,
-      content: ReactNode,
-    ) {
-      context.show({
-        title,
-        description,
-        duration,
-        type: "warning",
-        content,
-      });
-    },
-    info(
-      description: string,
-      title = "Information",
-      duration = 3000,
-      content: ReactNode,
-    ) {
-      context.show({
-        title,
-        description,
-        duration,
-        type: "info",
-        content,
-      });
-    },
+    show,
+    close,
+    success: helper(show, "success", "Success"),
+    error: helper(show, "danger", "Error"),
+    warning: helper(show, "warning", "Warning"),
+    info: helper(show, "info", "Information"),
   };
 }

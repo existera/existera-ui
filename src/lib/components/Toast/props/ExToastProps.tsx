@@ -9,6 +9,8 @@ export interface ToastItemProps {
   title?: string;
   description?: string;
   content?: ReactNode;
+  /** A button in the toast, such as Undo. The toast closes when it is pressed. */
+  action?: { label: string; onClick: () => void };
 
   type: ToastType;
   duration?: number;
@@ -23,7 +25,9 @@ export interface ExToastProps {
 }
 
 export interface ToastContextType {
-  show: (toast: Omit<ToastItemProps, "id">) => void;
+  /** Returns the id, which `close` takes. */
+  show: (toast: Omit<ToastItemProps, "id">) => string;
+  close: (id: string) => void;
 }
 
 export interface ExToastProviderProps {

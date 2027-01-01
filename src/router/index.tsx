@@ -26,6 +26,7 @@ import ExExplorerItemPage from "../pages/ExplorerItemPage";
 import UploadProviderPage from "../pages/UploadProviderPage";
 import ExUploadProvider from "../lib/components/UploadProvider/ExUploadProvider";
 import DatePickerPage from "../pages/DatePickerPage";
+import DateTimePickerPage from "../pages/DateTimePickerPage";
 import DateRangePage from "../pages/DateRangePage";
 import TimeSelectorPage from "../pages/TimeSelectorPage";
 import CodeBlockPage from "../pages/CodeBlockPage";
@@ -144,6 +145,10 @@ export const router = createBrowserRouter([
               {
                 path: "date-range",
                 element: <DateRangePage />,
+              },
+              {
+                path: "date-time-picker",
+                element: <DateTimePickerPage />,
               },
               {
                 path: "time-selector",

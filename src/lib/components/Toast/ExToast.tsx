@@ -4,6 +4,7 @@ import { CircleAlert, CircleCheck, Info, TriangleAlert, X } from "lucide-react";
 
 import type { ExToastProps } from "./props/ExToastProps";
 import { cn } from "../../utils/Utils";
+import ExButton from "../Button/ExButton";
 
 const ICONS = {
   default: null,
@@ -32,7 +33,7 @@ export default function ExToast({ toast, onClose }: ExToastProps) {
       aria-atomic="true">
       {icon && <icon.Icon size={20} aria-hidden="true" className={cn("shrink-0", icon.color)} />}
 
-      <div className="min-w-0 flex-1 pr-6 text-sm leading-snug wrap-break-word text-foreground">
+      <div className={cn("min-w-0 flex-1 text-sm leading-snug wrap-break-word text-foreground", !toast.action && "pr-6")}>
         {toast.content ?? (
           <>
             {toast.title && <h4 className="font-semibold">{toast.title}</h4>}
@@ -40,6 +41,20 @@ export default function ExToast({ toast, onClose }: ExToastProps) {
           </>
         )}
       </div>
+
+      {toast.action && (
+        <ExButton
+          size="xs"
+          variant="outline"
+          color="secondary"
+          className="mr-7 shrink-0"
+          onClick={() => {
+            toast.action?.onClick();
+            onClose(toast.id);
+          }}>
+          {toast.action.label}
+        </ExButton>
+      )}
 
       <button
         type="button"

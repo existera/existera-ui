@@ -27,7 +27,7 @@ export default function ExInputRange({
 }: ExInputRangeProps) {
   const [internalValue, setInternalValue] = useState(defaultValue);
   const trackRef = useRef<HTMLDivElement>(null);
-  useImperativeHandle(ref, () => trackRef.current!);
+  useImperativeHandle(ref, () => trackRef.current!, []);
   const inputRef = useNativeField<HTMLInputElement>(undefined, element => {
     if (value === undefined) setInternalValue(defaultValue);
     element.value = String(Math.min(safeMax, Math.max(safeMin, value ?? defaultValue)));
