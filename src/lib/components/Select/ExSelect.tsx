@@ -60,7 +60,9 @@ const ExSelect: CompoundSelect = (props) => {
   const initial = "defaultValue" in props ? defaultValue : defaultSelected;
   const [internalValue, setInternalValue] = useState<string | null>(initial?.value ?? null);
   const selectedValue = controlled ? selected?.value : internalValue;
-  const selectedOption = option.find((item) => item.value === selectedValue) ?? null;
+  /** A choice with an empty value, such as "All", takes the place of the placeholder and shows while nothing is selected. */
+  const hasEmptyOption = option.some((item) => item.value === "");
+  const selectedOption = option.find((item) => item.value === (selectedValue ?? "")) ?? null;
 
   const inputRef = useNativeField<HTMLSelectElement>(ref, (element) => {
     const next = controlled ? selected?.value : initial?.value;
@@ -162,9 +164,11 @@ const ExSelect: CompoundSelect = (props) => {
           )}
           style={{ textAlign }}
           autoComplete={autoComplete}>
-          <option value="" disabled className="bg-surface text-muted">
-            {placeholder}
-          </option>
+          {!hasEmptyOption && (
+            <option value="" disabled className="bg-surface text-muted">
+              {placeholder}
+            </option>
+          )}
 
           {option.map((item) => (
             <option key={item.value} value={item.value} className="bg-surface text-foreground">
@@ -179,7 +183,7 @@ const ExSelect: CompoundSelect = (props) => {
           </div>
         )}
 
-        {clearable && selectedOption && !disabled && !readOnly && (
+        {clearable && selectedOption?.value && !disabled && !readOnly && (
           <button
             type="button"
             tabIndex={-1}

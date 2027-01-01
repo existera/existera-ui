@@ -25,6 +25,7 @@ export interface ExSelectProps extends ExFormFieldProps<HTMLSelectElement>, Pick
   defaultSelected?: SelectOption | null;
   /** Called for user changes and clear actions; null means no selection. */
   onChange?: (option: SelectOption | null) => void;
+  /** An option with an empty value, such as "All", replaces the placeholder and shows while nothing is selected. */
   option?: SelectOption[];
   children?: ReactNode;
   state?: SelectState;
